@@ -1,0 +1,158 @@
+{
+  "repository": "teamprotofelix/teamprotofelix.github.io",
+  "commit": "a238bef4bf3f9bf289cc433b300ed16c1ba11d4a",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "size": 1,
+      "git_blob_sha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    {
+      "path": "404.html",
+      "size": 5540,
+      "git_blob_sha": "574dbef94d297940cd3ef2a62a7e2b65439c0da2"
+    },
+    {
+      "path": "OWMlogo.jpg",
+      "size": 101441,
+      "git_blob_sha": "8cb08fdd22a0263fd8155840014364a3174fefb5"
+    },
+    {
+      "path": "QAlogo.jpg",
+      "size": 139231,
+      "git_blob_sha": "7b33fe447b5f47a5ba749529cff289e386f6cbdb"
+    },
+    {
+      "path": "TPFlogo.jpg",
+      "size": 58777,
+      "git_blob_sha": "31ee4eaec013c82bb8adc7ce12c4377a8e652b8f"
+    },
+    {
+      "path": "aicenter.jpg",
+      "size": 258524,
+      "git_blob_sha": "98ae12e87eb1e98e6e2a077b07de64a9d6587a9d"
+    },
+    {
+      "path": "aiconnect.jpg",
+      "size": 147188,
+      "git_blob_sha": "8fbce8b4fd565d596fb4d01f246cc4b9126bff54"
+    },
+    {
+      "path": "caipexlogo.jpg",
+      "size": 43767,
+      "git_blob_sha": "b1064ef2d323f041e8e2b7e01f605d9a1720bd91"
+    },
+    {
+      "path": "claimsbotlogo.jpg",
+      "size": 149603,
+      "git_blob_sha": "c86cc9df8ebe58b151031467e7857395a684e0c8"
+    },
+    {
+      "path": "consultation.jpg",
+      "size": 202123,
+      "git_blob_sha": "978c281665d9b38694a6b61ef854dc9956eb9aae"
+    },
+    {
+      "path": "contestlogo.jpg",
+      "size": 261489,
+      "git_blob_sha": "7222da0a398308aea9c9b2160a31f8ced9324c75"
+    },
+    {
+      "path": "icons/moip-ai-192.png",
+      "size": 10903,
+      "git_blob_sha": "1a9e77b7c91b40f34b6e880a6fc54b3fb2a5ae54"
+    },
+    {
+      "path": "icons/moip-ai-512.png",
+      "size": 31800,
+      "git_blob_sha": "bc66fa6eea8a2607806737a90f549c51f46410bc"
+    },
+    {
+      "path": "images/agent_card.jpg",
+      "size": 203634,
+      "git_blob_sha": "4cd536736a0642e18b0ebf5bfef367b9c0597bf2"
+    },
+    {
+      "path": "images/ai-diagnosis-process.webp",
+      "size": 79936,
+      "git_blob_sha": "fcb188b4a8e899648292a4413741dc0ac2c0bcf4"
+    },
+    {
+      "path": "images/eqai_card.jpg",
+      "size": 150721,
+      "git_blob_sha": "1af08bdf12b556e2502200c3616cf65a84449711"
+    },
+    {
+      "path": "images/github-mark.webp",
+      "size": 248,
+      "git_blob_sha": "c298b7361e23d1b8aad6a1bf179fcf02bf495df5"
+    },
+    {
+      "path": "images/peqrule_card.jpg",
+      "size": 181109,
+      "git_blob_sha": "d221518661056a7c6a2b208836500ef4595877bd"
+    },
+    {
+      "path": "images/portal_hero.jpg",
+      "size": 110315,
+      "git_blob_sha": "04388f96097e09caf93462a5a96d3652daec5dcf"
+    },
+    {
+      "path": "index.html",
+      "size": 35527,
+      "git_blob_sha": "988ce115308ce3a967b7db77e9f93639910e36e7"
+    },
+    {
+      "path": "manifest.json",
+      "size": 616,
+      "git_blob_sha": "a5386ceb8e9d819bbcc3785223f545e434a592c2"
+    },
+    {
+      "path": "notice.jpg",
+      "size": 88626,
+      "git_blob_sha": "e6a7791fca9cf4105a33b5209f007446d5d8736c"
+    },
+    {
+      "path": "pmlogo.jpg",
+      "size": 236343,
+      "git_blob_sha": "5d5ba3bfaba446caa371de7a90ae601fb20256b4"
+    },
+    {
+      "path": "quality.html",
+      "size": 68647,
+      "git_blob_sha": "a487d5c78723cd48bb1bb95029508cd4d2258423"
+    },
+    {
+      "path": "searchlogo.jpg",
+      "size": 207210,
+      "git_blob_sha": "db27d746d4bf1f9e83c3075a6e41162101a13994"
+    },
+    {
+      "path": "sw.js",
+      "size": 1479,
+      "git_blob_sha": "e92ce5af7bb62f6b3722779ccbe29e97a1842208"
+    },
+    {
+      "path": "trademarkbotlogo.jpg",
+      "size": 108387,
+      "git_blob_sha": "fce0ff5f06769c9a5516028dcc9da163186ca382"
+    },
+    {
+      "path": "welcomebotlogo.jpg",
+      "size": 159117,
+      "git_blob_sha": "b14ff40d9ec64152b4c1cb1b430386fa09ee38d9"
+    }
+  ],
+  "excluded_unreferenced": [
+    "board.jpg",
+    "edubotlogo.jpg",
+    "futures01.jpg",
+    "futures02.jpg",
+    "hashbot.jpg",
+    "images/portal_og.jpg"
+  ],
+  "excluded_config": [
+    ".gitignore",
+    "CNAME"
+  ]
+}

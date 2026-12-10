@@ -1,0 +1,3 @@
+# Preserve original site bytes during Git upload/checkout (including CRLF).
+* text=auto
+site/** -text

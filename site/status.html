@@ -5,6 +5,21 @@
     <a class="button" href="/api/services.json">{{t:catalog}}</a>
   </div>
 </section>
+<section class="wrap section" id="observatory" aria-label="{{t:obs.title}}">
+  <p id="obs-notice" role="status">{{t:obs.not_checked}}</p>
+  <div id="obs-summary" class="obs-summary"></div>
+  <div class="obs-filters">
+    <label>{{t:obs.filter}} <input id="obs-search" type="search"></label>
+    <label>{{t:obs.status}} <select id="obs-state"><option value="all">{{t:obs.all}}</option></select></label>
+    <label>{{t:obs.area}} <select id="obs-area"><option value="all">{{t:obs.all}}</option></select></label>
+    <label>{{t:obs.lifecycle}} <select id="obs-life"><option value="all">{{t:obs.all}}</option></select></label>
+    <button type="button" class="button" id="obs-reset">{{t:obs.reset}}</button>
+  </div>
+  <p id="obs-count" role="status"></p>
+  <div id="obs-list"></div>
+  <section class="section"><h2>{{t:obs.incidents}}</h2><div id="obs-incidents"></div></section>
+  <section class="section"><h2>{{t:obs.policy}}</h2><p>{{t:obs.policyText}}</p></section>
+</section>
 <section class="wrap section" aria-label="{{t:status}}">
   <div class="table-scroll" role="region" aria-label="{{t:status}}" tabindex="0">
     <table>

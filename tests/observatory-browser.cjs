@@ -20,15 +20,24 @@ await c.setOffline(true);await p.reload();await p.locator('#monitor-g-eqai').wai
 // Inject test-only fixture into an isolated context; never publish synthetic data.
 const mock=await b.newContext({serviceWorkers:'block'}),mp=await mock.newPage();
 const config=await p.evaluate(()=>globalThis.MOIP_OBSERVATORY);
-const at=new Date(Date.now()-60000).toISOString(),rid=at.slice(0,13),target=config.targets.find(x=>x.monitorId==='g-eqai');
-const row={monitorId:target.monitorId,observedAt:at,status:'reachable',attempts:1,httpStatus:200,responseMs:100,error:null,redirects:0,finalUrl:target.endpoint,certificate:{state:'verified',expiresAt:new Date(Date.now()+7*86400000).toISOString(),issuer:'Test CA'}};
-const fixture={schemaVersion:1,environment:config.environment,lastSuccessfulRunAt:at,runs:[{id:rid,at,rows:[row]}],incidents:[],daily:[]};
-await mp.route('**/monitoring/latest.json',r=>r.fulfill({json:fixture}));
+const target=config.targets.find(x=>x.monitorId==='g-eqai'),anchor=Date.now();
+function snapshot(minutes,ms){const at=new Date(anchor-minutes*60000).toISOString(),rid=at.slice(0,13);const row={monitorId:target.monitorId,observedAt:at,status:ms>target.slowThresholdMs?'degraded':'reachable',attempts:1,httpStatus:200,responseMs:ms,error:null,redirects:0,finalUrl:target.endpoint,certificate:{state:'verified',expiresAt:new Date(anchor+7*86400000).toISOString(),issuer:'Test CA'}};return {schemaVersion:1,environment:config.environment,lastSuccessfulRunAt:at,runs:[{id:rid,at,rows:[row]}],incidents:[],daily:[]};}
+const fixture=snapshot(110,100),manual=snapshot(55,3000),automatic=snapshot(1,150);
+let reply=fixture,requests=0;
+await mp.clock.install({time:new Date(anchor)});
+await mp.route('**/monitoring/latest.json',r=>{requests++;return typeof reply==='string'?r.fulfill({body:reply,contentType:'application/json'}):r.fulfill({json:reply});});
 await mp.goto(origin+'/status.html');await mp.locator('#monitor-g-eqai summary .obs-state.obs-reachable').waitFor();
 await mp.locator('#monitor-g-eqai summary').click();await mp.locator('#monitor-g-eqai svg').first().waitFor();
-await mp.waitForFunction(async()=>{const c=await caches.open('moip-observatory-v1-'+MOIP_OBSERVATORY.environment);return !!(await c.match('/monitoring/latest.json'));});
-await mp.unroute('**/monitoring/latest.json');await mp.route('**/monitoring/latest.json',r=>r.fulfill({body:'{broken',contentType:'application/json'}));
-await mp.reload();await mp.locator('#monitor-g-eqai summary .obs-state.obs-historical').waitFor();assert.equal(await mp.locator('#monitor-g-eqai summary .obs-state.obs-reachable').count(),0);
+await mp.locator('#obs-search').fill('EQAI');
+reply=manual;await mp.locator('#obs-refresh').click();await mp.locator('#monitor-g-eqai summary .obs-state.obs-degraded').waitFor();
+assert.equal(await mp.locator('#monitor-g-eqai').getAttribute('open'),'');assert.equal(await mp.locator('#obs-search').inputValue(),'EQAI');
+reply=automatic;const before=requests;await mp.clock.fastForward(60000);await mp.locator('#monitor-g-eqai summary .obs-state.obs-reachable').waitFor();assert.ok(requests>before);
+await mp.waitForFunction(async expected=>{const c=await caches.open('moip-observatory-v1-'+MOIP_OBSERVATORY.environment),r=await c.match('/monitoring/latest.json');return r&&(await r.json()).lastSuccessfulRunAt===expected;},automatic.lastSuccessfulRunAt);
+const bad=structuredClone(automatic);bad.runs[0].rows[0].httpStatus=299;reply=bad;
+await mp.locator('#obs-refresh').click();await mp.locator('#monitor-g-eqai summary .obs-state.obs-historical').waitFor();assert.equal(await mp.locator('#monitor-g-eqai summary .obs-state.obs-reachable').count(),0);
+const stored=await mp.evaluate(async()=>{const c=await caches.open('moip-observatory-v1-'+MOIP_OBSERVATORY.environment);return (await c.match('/monitoring/latest.json')).json();});assert.deepEqual(stored,automatic);
+reply=manual;await mp.locator('#obs-refresh').click();await mp.waitForFunction(()=>!document.querySelector('#obs-refresh').disabled);assert.equal(await mp.locator('#monitor-g-eqai summary .obs-state.obs-historical').count(),1);
+reply='{broken';await mp.reload();await mp.locator('#monitor-g-eqai summary .obs-state.obs-historical').waitFor();
 await mock.close();
 console.log('Observatory browser checks passed');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

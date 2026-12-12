@@ -6,3 +6,6 @@ test('stats exclude restricted and failures from latency',()=>{const s=E.stats([
 test('TLS boundaries',()=>{assert.equal(E.tls({state:'verified',expiresAt:at},now),'expired');assert.equal(E.tls({state:'verified',expiresAt:new Date(now+14*86400000).toISOString()},now),'critical');});
 test('invalid or cross-environment snapshots rejected',()=>{const d={schemaVersion:1,environment:'preview',runs:[],incidents:[],daily:[],lastSuccessfulRunAt:null};assert.equal(E.validate(d,config,now),d);assert.throws(()=>E.validate({...d,environment:'production'},config,now));assert.throws(()=>E.validate({...d,runs:[{id:'bad',at,rows:[]}]},config,now));});
 test('missing slots not zero',()=>{assert.deepEqual(E.slots([],3,now),[null,null,null]);});
+
+const fixtures=require('./observatory-evidence-fixtures.json'),policy=require('../registry/monitoring.json');
+for(const c of fixtures.cases)test('evidence contract: '+c.name,()=>{const check=()=>E.validate(c.snapshot,{environment:'preview',targets:policy.targets},Date.parse(fixtures.now));if(c.expected)assert.equal(check(),c.snapshot);else assert.throws(check);});

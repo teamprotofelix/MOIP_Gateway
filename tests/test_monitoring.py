@@ -1,4 +1,6 @@
 import copy
+import json
+from datetime import datetime, timezone
 import socket
 import tempfile
 import unittest
@@ -44,7 +46,7 @@ class ObservatoryTests(unittest.TestCase):
         with patch('tools.monitor.probe',return_value=failure) as p: self.assertEqual(monitor.observe(self.target,p)['attempts'],2)
     def row(self,h,status):
         at=f'2026-01-01T{h:02}:17:00+00:00'
-        row=dict(monitorId=self.target['monitorId'],observedAt=at,status=status,attempts=2 if status=='unavailable' else 1,httpStatus=503 if status=='unavailable' else 200,responseMs=100,error=None,redirects=0,finalUrl=self.target['endpoint'],certificate=dict(state='unknown',expiresAt=None,issuer=None))
+        row=dict(monitorId=self.target['monitorId'],observedAt=at,status=status,attempts=2 if status=='unavailable' else 1,httpStatus=503 if status=='unavailable' else 200,responseMs=100,error=None,redirects=0,finalUrl=self.target['endpoint'],certificate=dict(state='verified',expiresAt='2027-01-01T00:00:00+00:00',issuer='Test CA'))
         return dict(id=at[:13],at=at,rows=[row])
     def test_incidents_and_gap(self):
         d=M.empty('preview')
@@ -73,3 +75,12 @@ class ObservatoryTests(unittest.TestCase):
             self.assertEqual((p/'a/sw.js').read_bytes(),(p/'b/sw.js').read_bytes())
             self.assertNotEqual((p/'a/monitoring/latest.json').read_bytes(),(p/'b/monitoring/latest.json').read_bytes())
             self.assertNotIn('monitoring/latest.json',(p/'a/sw.js').read_text())
+
+    def test_shared_evidence_contract(self):
+        fixture=json.loads((Path(__file__).parent/'observatory-evidence-fixtures.json').read_text())
+        now=datetime.fromisoformat(fixture['now'])
+        for case in fixture['cases']:
+            with self.subTest(case=case['name']):
+                if case['expected']: M.validate(case['snapshot'],'preview',self.targets,now=now)
+                else:
+                    with self.assertRaises(ValueError): M.validate(case['snapshot'],'preview',self.targets,now=now)

@@ -1,3 +1,5 @@
+const ORIGIN=process.env.GATEWAY_TEST_ORIGIN||'http://localhost:8000';
+if(!['http://localhost:8000','https://gateway-pr.moip.ai.kr'].includes(ORIGIN))throw Error('Unsupported test origin');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
@@ -6,7 +8,7 @@ const assert=require('node:assert/strict');
   const context=await browser.newContext();
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://localhost:8000/');
+  await page.goto(ORIGIN+'/');
   await page.locator('a[href="/navigator.html"]').first().click();
   await page.locator('#nav-app').waitFor({state:'visible'});
   for(const width of [320,390,768,1024,1440]){

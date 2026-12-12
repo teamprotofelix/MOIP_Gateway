@@ -30,3 +30,7 @@ Navigator 변경 후 `python -m unittest discover -s tests` 및 `node --test tes
 ## Ecosystem integration
 
 [스냅샷, 연합형 매핑, 데이터 경계 및 갱신 절차](ECOSYSTEM.md). 기존 추천 점수·공개 API는 변경하지 않습니다.
+
+### Preview-only post-deployment verification
+
+After Pages deployment in MOIP_Gateway_PR, the workflow checks the exact checkout, rebuilds preview, waits for the candidate version and content-hashed worker, compares all non-hidden artifact bytes against the deployed HTTPS origin and runs both Chromium suites on that origin. This job never runs against production. Its failure means live preview verification is incomplete, even if Pages deployment succeeded.

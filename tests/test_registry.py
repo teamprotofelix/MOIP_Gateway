@@ -6,8 +6,8 @@ import unittest
 from html import escape
 from pathlib import Path
 
-from tools import registry
-from tools.build import SITE, build
+from tools import pages, registry
+from tools.build import PRODUCTION, SITE, build
 
 
 class RegistryTests(unittest.TestCase):
@@ -57,11 +57,11 @@ class RegistryTests(unittest.TestCase):
         home['url'] = 'https://example.org/?test=1&next=2'
         directory = next(s for s in services if s['id'] == 'quality')
         directory['url'] = 'https://example.org/diagnosis'
-        pages = registry.render_pages(SITE, services)
+        rendered = dict(pages.render_pages(SITE, services, origin=PRODUCTION))
         for name in ('index.html', '404.html'):
-            self.assertIn(escape(home['title']['ko']), pages[name])
-            self.assertIn(escape(home['url']), pages[name])
-        self.assertEqual(pages['quality.html'].count(directory['url']), 2)
+            self.assertIn(escape(home['title']['ko']), rendered[name])
+            self.assertIn(escape(home['url']), rendered[name])
+        self.assertEqual(rendered['quality.html'].count(directory['url']), 2)
 
     def test_build_outputs_follow_the_catalog(self):
         dist = self.root / 'dist'

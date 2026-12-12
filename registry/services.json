@@ -7,11 +7,13 @@
       "url": "/",
       "title": {
         "ko": "MOIP Gateway",
-        "en": "MOIP Gateway"
+        "en": "MOIP Gateway",
+        "ja": "MOIP Gateway"
       },
       "description": {
         "ko": "심사품질 관련 AI 서비스와 연구를 연결하는 관문입니다.",
-        "en": "Gateway to AI services and research for examination quality."
+        "en": "Gateway to AI services and research for examination quality.",
+        "ja": "審査品質に関わるAIサービスと研究をつなぐ入口です。"
       },
       "stage": "unspecified",
       "access": "public"
@@ -22,11 +24,13 @@
       "url": "https://eqai.moip.ai.kr/",
       "title": {
         "ko": "심사품질(EQ) AI 센터",
-        "en": "Examination Quality AI Center"
+        "en": "Examination Quality AI Center",
+        "ja": "審査品質（EQ）AIセンター"
       },
       "description": {
         "ko": "심사품질 관련 AI 서비스의 중심 허브와 안내 공간입니다.",
-        "en": "Hub for AI services for examination quality."
+        "en": "Hub for AI services for examination quality.",
+        "ja": "審査品質に関するAIサービスの総合案内ハブです。"
       },
       "stage": "unspecified",
       "access": "unspecified",
@@ -49,11 +53,13 @@
       "url": "https://peqrule.moip.ai.kr/",
       "title": {
         "ko": "PEQ Rule Engine",
-        "en": "PEQ Rule Engine"
+        "en": "PEQ Rule Engine",
+        "ja": "PEQ Rule Engine"
       },
       "description": {
         "ko": "심사품질 진단 Rule Engine의 개념, 구조, 시연 페이지를 제공하는 전문 소개 사이트입니다.",
-        "en": "Introduction and demonstrations of the examination quality Rule Engine."
+        "en": "Introduction and demonstrations of the examination quality Rule Engine.",
+        "ja": "審査品質診断のルールエンジンの仕組みとデモを紹介します。"
       },
       "stage": "unspecified",
       "access": "unspecified",
@@ -76,11 +82,13 @@
       "url": "https://agent.moip.ai.kr/",
       "title": {
         "ko": "Marie AI Control Center",
-        "en": "Marie AI Control Center"
+        "en": "Marie AI Control Center",
+        "ja": "Marie AI Control Center"
       },
       "description": {
         "ko": "PEQ Rule Engine과 KIPRIS PLUS 연계를 바탕으로 실제 심사품질 관리를 수행하는 운영형 AI 환경입니다.",
-        "en": "AI environment for examination quality diagnosis and management."
+        "en": "AI environment for examination quality diagnosis and management.",
+        "ja": "PEQ Rule EngineとKIPRIS Plusを用いた審査品質管理のためのAI運用環境です。"
       },
       "stage": "unspecified",
       "access": "unspecified",
@@ -103,11 +111,13 @@
       "url": "https://welcome.moip.ai.kr",
       "title": {
         "ko": "심사사례 관리 시스템",
-        "en": "Case Management"
+        "en": "Case Management",
+        "ja": "審査事例管理システム"
       },
       "description": {
         "ko": "AI 기반 심사·진단 사례를 관리하고 공유합니다.",
-        "en": "Manage and share AI-assisted examination cases."
+        "en": "Manage and share AI-assisted examination cases.",
+        "ja": "AIを用いた審査・診断の事例を管理・共有できます。"
       },
       "stage": "live",
       "access": "unspecified",
@@ -116,7 +126,8 @@
         "label": "Case Hub",
         "audience": {
           "ko": "진단·연구",
-          "en": "QA & research"
+          "en": "QA & research",
+          "ja": "品質診断・研究"
         },
         "keywords": "case consultation welcome 사례 관리"
       }
@@ -127,11 +138,13 @@
       "url": "https://quality.moip.ai.kr",
       "title": {
         "ko": "진단관 지원 AI",
-        "en": "Diagnosis Support AI"
+        "en": "Diagnosis Support AI",
+        "ja": "診断担当者支援AI"
       },
       "description": {
         "ko": "심사품질 진단을 위한 전용 AI 업무 동반자입니다.",
-        "en": "Dedicated AI companion for examination quality diagnosis."
+        "en": "Dedicated AI companion for examination quality diagnosis.",
+        "ja": "審査品質診断を支援する専用AIです。"
       },
       "stage": "live",
       "access": "unspecified",
@@ -140,7 +153,8 @@
         "label": "EQAI Core",
         "audience": {
           "ko": "진단관",
-          "en": "QA officers"
+          "en": "QA officers",
+          "ja": "診断担当者"
         },
         "keywords": "quality diagnosis 진단관 지원"
       }
@@ -151,11 +165,13 @@
       "url": "https://claims.moip.ai.kr/",
       "title": {
         "ko": "특허청구범위 리뷰 시스템",
-        "en": "Claims Review System"
+        "en": "Claims Review System",
+        "ja": "特許請求の範囲レビューシステム"
       },
       "description": {
         "ko": "특허 청구범위 작성·검토를 AI로 지원합니다.",
-        "en": "AI-assisted patent claim drafting and review."
+        "en": "AI-assisted patent claim drafting and review.",
+        "ja": "特許請求の範囲の作成と確認をAIで支援します。"
       },
       "stage": "live",
       "access": "unspecified",
@@ -164,7 +180,8 @@
         "label": "Claims Bot",
         "audience": {
           "ko": "특허 실무",
-          "en": "Patent practice"
+          "en": "Patent practice",
+          "ja": "特許実務"
         },
         "keywords": "claims patent 청구범위 리뷰"
       }
@@ -175,11 +192,13 @@
       "url": "https://lulu.moip.ai.kr",
       "title": {
         "ko": "Open Weights LLM Model",
-        "en": "Open Weights LLM"
+        "en": "Open Weights LLM",
+        "ja": "オープンウェイトLLM"
       },
       "description": {
         "ko": "오픈 웨이트 모델을 활용한 실험·추론 환경입니다.",
-        "en": "Experiment and reason with open-weight language models."
+        "en": "Experiment and reason with open-weight language models.",
+        "ja": "オープンウェイトモデルを使った実験・推論の環境です。"
       },
       "stage": "live",
       "access": "unspecified",
@@ -188,7 +207,8 @@
         "label": "Open Model",
         "audience": {
           "ko": "연구·개발",
-          "en": "R&D"
+          "en": "R&D",
+          "ja": "研究・開発"
         },
         "keywords": "open model llm lulu owm weights"
       }
@@ -199,11 +219,13 @@
       "url": "https://patent.moip.ai.kr",
       "title": {
         "ko": "특실 검색 에이전트",
-        "en": "Patent Search Agent"
+        "en": "Patent Search Agent",
+        "ja": "特許・実用新案検索エージェント"
       },
       "description": {
         "ko": "특허청구범위를 넣으면 AI가 유사 선행기술을 찾아 순위를 매기는 검색 서비스입니다.",
-        "en": "Paste claims—AI finds and ranks similar prior art."
+        "en": "Paste claims—AI finds and ranks similar prior art.",
+        "ja": "請求項を入力すると、AIが類似する先行技術を検索して順位付けします。"
       },
       "stage": "beta",
       "access": "unspecified",
@@ -212,7 +234,8 @@
         "label": "Prior-Art Search",
         "audience": {
           "ko": "특허 실무",
-          "en": "Patent practice"
+          "en": "Patent practice",
+          "ja": "特許実務"
         },
         "keywords": "search agent prior art 특실 검색 선행기술 청구범위 patent"
       }
@@ -223,11 +246,13 @@
       "url": "https://pm.moip.ai.kr",
       "title": {
         "ko": "특실심사-PromptManager",
-        "en": "Patent Exam Prompt Manager"
+        "en": "Patent Exam Prompt Manager",
+        "ja": "特許審査プロンプトマネージャー"
       },
       "description": {
         "ko": "특허·실용신안 심사에 쓰는 프롬프트를 저장·관리하는 서비스입니다.",
-        "en": "Store and manage prompts used in patent & utility model examination."
+        "en": "Store and manage prompts used in patent & utility model examination.",
+        "ja": "特許・実用新案の審査で使用するプロンプトを保存・管理できます。"
       },
       "stage": "beta",
       "access": "unspecified",
@@ -236,7 +261,8 @@
         "label": "Prompt Manager",
         "audience": {
           "ko": "특허 실무",
-          "en": "Patent practice"
+          "en": "Patent practice",
+          "ja": "特許実務"
         },
         "keywords": "prompt manager pm 특실심사 프롬프트 특허 실용신안"
       }
@@ -247,11 +273,13 @@
       "url": "/quality.html",
       "title": {
         "ko": "심사품질 서비스 디렉터리",
-        "en": "Examination Quality Service Directory"
+        "en": "Examination Quality Service Directory",
+        "ja": "審査品質サービス一覧"
       },
       "description": {
         "ko": "심사품질 관련 서비스를 검색하고 분류별로 둘러볼 수 있습니다.",
-        "en": "Search and filter examination quality services."
+        "en": "Search and filter examination quality services.",
+        "ja": "審査品質サービスを検索し、カテゴリごとに閲覧できます。"
       },
       "stage": "unspecified",
       "access": "public"
@@ -262,11 +290,13 @@
       "url": "https://skill.inwardis.chatgpt.site/",
       "title": {
         "ko": "EQAI Skills",
-        "en": "EQAI Skills"
+        "en": "EQAI Skills",
+        "ja": "EQAI Skills"
       },
       "description": {
         "ko": "심사품질 관련 AI 스킬 안내입니다.",
-        "en": "Directory of examination quality AI skills."
+        "en": "Directory of examination quality AI skills.",
+        "ja": "審査品質に関するAIスキルの導入と使い方を案内します。"
       },
       "stage": "unspecified",
       "access": "unspecified",
@@ -278,11 +308,13 @@
       "url": "https://research.caipex.site/",
       "title": {
         "ko": "심사품질 진단 고도화 연구",
-        "en": "Examination Quality Research"
+        "en": "Examination Quality Research",
+        "ja": "審査品質診断高度化研究"
       },
       "description": {
         "ko": "심사품질 진단 고도화 연구를 소개합니다.",
-        "en": "Research on advances in examination quality diagnosis."
+        "en": "Research on advances in examination quality diagnosis.",
+        "ja": "審査品質診断の精度向上に関する研究を紹介します。"
       },
       "stage": "unspecified",
       "access": "unspecified"
@@ -293,11 +325,13 @@
       "url": "https://markush.caipex.site/",
       "title": {
         "ko": "마쿠쉬 화학 청구항 심사 연구",
-        "en": "Markush Claim Examination Research"
+        "en": "Markush Claim Examination Research",
+        "ja": "マーカッシュ化学請求項の審査研究"
       },
       "description": {
         "ko": "마쿠쉬 화학 청구항 심사 연구를 소개합니다.",
-        "en": "Research on examining Markush chemical claims."
+        "en": "Research on examining Markush chemical claims.",
+        "ja": "マーカッシュ形式の化学請求項の審査に関する研究です。"
       },
       "stage": "unspecified",
       "access": "unspecified"
@@ -308,11 +342,13 @@
       "url": "https://moipharmony.caipex.site/",
       "title": {
         "ko": "한·일 심사품질 조율 연구",
-        "en": "Korea–Japan Examination Quality Research"
+        "en": "Korea–Japan Examination Quality Research",
+        "ja": "韓日審査品質調整研究"
       },
       "description": {
         "ko": "한국과 일본의 심사품질 조율 연구를 소개합니다.",
-        "en": "Comparative research on examination quality in Korea and Japan."
+        "en": "Comparative research on examination quality in Korea and Japan.",
+        "ja": "韓国と日本の審査品質調整に関する比較研究です。"
       },
       "stage": "unspecified",
       "access": "unspecified"
@@ -323,11 +359,13 @@
       "url": "https://caipex.site",
       "title": {
         "ko": "CAIPEX",
-        "en": "CAIPEX"
+        "en": "CAIPEX",
+        "ja": "CAIPEX"
       },
       "description": {
         "ko": "관련 연구 프로젝트를 안내합니다.",
-        "en": "Related research projects."
+        "en": "Related research projects.",
+        "ja": "関連する研究プロジェクトを案内します。"
       },
       "stage": "unspecified",
       "access": "unspecified"
@@ -338,11 +376,13 @@
       "url": "https://protofelix.moip.ai.kr",
       "title": {
         "ko": "TeamProtoFelix",
-        "en": "TeamProtoFelix"
+        "en": "TeamProtoFelix",
+        "ja": "TeamProtoFelix"
       },
       "description": {
         "ko": "게이트웨이와 관련된 팀 프로젝트를 안내합니다.",
-        "en": "Projects from the team behind the gateway."
+        "en": "Projects from the team behind the gateway.",
+        "ja": "ゲートウェイに関連するチームのプロジェクトを案内します。"
       },
       "stage": "unspecified",
       "access": "unspecified"

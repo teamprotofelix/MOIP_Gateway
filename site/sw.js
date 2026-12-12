@@ -37,7 +37,8 @@ self.addEventListener('fetch', event => {
 
   // Opening parameters change page behavior, but the HTML is identical.
   if (request.mode === 'navigate') url.search = '';
-  const key = url.href === scope.href ? new URL('index.html', scope).href : url.href;
+  const index = url.pathname.endsWith('/') ? new URL('index.html', url).href : url.href;
+  const key = precache.has(index) ? index : url.href;
   if (!precache.has(key) && request.mode !== 'navigate') return;
 
   event.respondWith(networkFirst(request, key));

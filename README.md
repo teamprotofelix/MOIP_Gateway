@@ -3,7 +3,7 @@
 **AI Examination Quality Gateway · Connect to Futures**
 
 [![Pages](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 
 [웹 서비스 접속](https://moip.ai.kr/) · [서비스 디렉터리](resources/SERVICES.md) · [운영 가이드](docs/OPERATIONS.md) · [마이그레이션](docs/MIGRATION.md)
 
@@ -23,7 +23,8 @@ MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, �
 
 | 경로 | 내용 |
 | --- | --- |
-| `site/` | 정적 웹사이트 소스 |
+| `site/`, `templates/` | 페이지 템플릿, 공통 레이아웃 및 정적 자산 |
+| `locales/` | 한국어·영어·일본어 UI 번역 |
 | `docs/` | 운영·배포·마이그레이션·아키텍처 안내 |
 | `registry/`, `schemas/` | 서비스 카탈로그와 JSON Schema |
 | `resources/` | 생성된 서비스 디렉터리 및 자료 안내 |
@@ -34,7 +35,7 @@ MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, �
 
 ## 빌드 및 배포
 
-정적 소스는 `site/`에 있습니다. Python 3.12과 Node.js 22를 사용합니다.
+빌드는 기본 한국어 페이지와 `/en/`, `/ja/`의 번역 페이지를 같은 템플릿에서 생성합니다. 언어 전환은 페이지와 섹션을 유지하며, 테마는 시스템 설정을 따르거나 라이트·다크로 지정할 수 있습니다. Python 3.12과 Node.js 22를 사용합니다.
 
 ```sh
 python -m pip install -r requirements-build.txt
@@ -51,6 +52,7 @@ python -m http.server 8000 --directory dist
 - v0.1.0: 기존 웹사이트 보존 및 저장소 역할 분리
 - v0.2.0: 레거시 경로 정리, PWA 안정화, 회귀 테스트, 검토 환경 구성
 - v0.3.0: 공통 서비스 카탈로그, JSON Schema 검사, 페이지·문서·JSON 생성
+- v0.4.0: 홈페이지 개편, 공통 반응형 디자인, 테마 및 한·영·일 UI
 - 이후 검토 대상: 기술자료 확충, 링크 상태 검증, 변경 이력 및 기여 가이드 개선
 
 운영 지침과 자료는 점진적으로 추가합니다. 실제 심사자료, 개인정보, 개인 API 키, 내부 인증 정보는 공개 저장소에 올리지 않습니다. 별도의 라이선스는 소유자가 결정하기 전 임의로 부여하지 않습니다.

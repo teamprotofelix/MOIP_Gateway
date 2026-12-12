@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | MOIP Gateway</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#112746">
+<meta property="og:title" content="{{title}} | MOIP Gateway">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{origin}}/images/portal_hero.jpg">
+<meta property="og:url" content="{{origin}}{{current}}">
+<link rel="canonical" href="{{origin}}{{current}}">
+{{alternates}}
+<link rel="icon" href="/icons/moip-ai-192.png">
+<link rel="apple-touch-icon" href="/icons/moip-ai-192.png">
+<link rel="manifest" href="/manifest.json">
+<script src="/gateway-theme.js"></script>
+<link rel="stylesheet" href="/gateway.css">
+<script src="/gateway.js" defer></script>
+<script src="/register-sw.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">{{t:skip}}</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{page:index}}"><span class="brand-icon" aria-hidden="true">M</span>MOIP Gateway</a>
+    <nav aria-label="{{t:navLabel}}" class="nav">
+      {{navigation}}
+    </nav>
+    <div class="preferences">
+      <details class="language">
+        <summary aria-label="{{t:language}}">{{languageName}}</summary>
+        <ul aria-label="{{t:language}}">{{languages}}</ul>
+      </details>
+      <label class="theme" hidden><span class="visually-hidden">{{t:theme}}</span>
+        <select id="theme">
+          <option value="system">{{t:system}}</option>
+          <option value="light">{{t:light}}</option>
+          <option value="dark">{{t:dark}}</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="{{page:index}}">MOIP Gateway</a>
+    <nav aria-label="{{t:footerLabel}}" class="nav">
+      <a href="{{page:quality}}#guide">{{t:guide}}</a>
+      <a href="{{page:index}}#research">{{t:research}}</a>
+      <a href="/api/services.json">{{t:catalog}}</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

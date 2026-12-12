@@ -81,6 +81,8 @@ test('offline pages and assets come from the current release', async () => {
   assert.equal(app.data.has('moip-gateway-v4'), true);
   assert.equal(await (await app.fetch('?opening=1')).text(), '/gateway/index.html');
   assert.equal(await (await app.fetch('quality.html')).text(), '/gateway/quality.html');
+  assert.equal(await (await app.fetch('en/?lang=en')).text(), '/gateway/en/index.html');
+  assert.equal(await (await app.fetch('ja/status.html')).text(), '/gateway/ja/status.html');
   assert.equal(await (await app.fetch('QAlogo.jpg', { mode: 'no-cors' })).text(), '/gateway/QAlogo.jpg');
   assert.equal((await app.fetch('missing')).status, 503);
 });

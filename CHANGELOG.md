@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — Ecosystem Integration
+
+- 공개 정책에 고정된 생태계 스냅샷과 보수적인 서비스 ID 매핑.
+- 6개 영역, 정적 생태계 안내 및 Navigator 양방향 연결.
+- 기존 추천 알고리즘 및 API 보존.
+
 ## 0.5.0 — Intelligent Service Navigator
 
 - 업무 목적 12개 및 17개 서비스의 다국어 통합 탐색.

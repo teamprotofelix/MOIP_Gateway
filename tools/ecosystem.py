@@ -96,6 +96,7 @@ def render(data,mappings,meta,services,intents,lang,msg,prefix):
     names={d:msg['eco.'+d] for d in DOMAINS}
     verified={m['ecosystemServiceId']:m['gatewayServiceId'] for m in mappings['mappings'] if m['mappingStatus']=='verified'}
     gw={s['id']:s for s in services}
+    verified={s['id']:verified[s['id']] for s in data['services'] if s['id'] in verified and verified[s['id']] in gw and gw[verified[s['id']]]['url'].rstrip('/')==s['url'].rstrip('/')}
     graph_svg='<svg aria-hidden="true" viewBox="0 0 600 340" preserveAspectRatio="none"><path d="M300 170L300 32 M300 170L535 95 M300 170L535 245 M300 170L300 308 M300 170L65 245 M300 170L65 95"/></svg>'
     def graph(home=False):
         base=prefix+'/ecosystem.html' if home else ''

@@ -6,10 +6,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 if __package__:
-    from . import ecosystem, navigator
+    from . import ecosystem, navigator, registry
 else:
     import ecosystem
     import navigator
+    import registry
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = {'ko': '한국어', 'en': 'English', 'ja': '日本語'}
@@ -99,7 +100,7 @@ def status_row(service, lang, messages):
     return f'<tr><th scope="row"><a href="{url}">{title}</a></th>{fields}</tr>'
 
 
-def render_pages(site, services, *, origin, preview=False):
+def render_pages(site, services, *, origin, preview=False, ecosystem_bundle=None):
     locales = load_locales()
     layout = (ROOT / 'templates/layout.html').read_text(encoding='utf-8')
     by_id = {service['id']: service for service in services}
@@ -107,7 +108,7 @@ def render_pages(site, services, *, origin, preview=False):
     directory = sorted((s for s in services if 'directory' in s), key=lambda s: s['stage'] != 'live')
     research = [s for s in services if s['category'] == 'research' and 'home' not in s]
     sources = {page: (site / f'{page}.html').read_text(encoding='utf-8') for page in PAGES}
-    eco_data, eco_mappings, eco_meta = ecosystem.load(services)
+    eco_data, eco_mappings, eco_meta = ecosystem_bundle if ecosystem_bundle is not None else ecosystem.load(registry.load_registry(site)['services'])
     intents = navigator.load_intents(services)['intents']
     for lang, messages in locales.items():
         eco_home, eco_overview = ecosystem.render(eco_data, eco_mappings, eco_meta, services, intents, lang, messages, '' if lang == 'ko' else '/'+lang)

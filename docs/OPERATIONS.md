@@ -26,3 +26,7 @@ python -m http.server 8000 --directory dist
 검토 환경만 먼저 되돌리려면 검토 저장소에서 문제가 있는 변경 커밋을 revert하고 배포 결과를 확인합니다. 운영 롤백도 같은 방식으로 운영 저장소의 PR을 통해 진행합니다.
 
 Navigator 변경 후 `python -m unittest discover -s tests` 및 `node --test tests/*.test.cjs`를 실행하고 preview 빌드를 확인합니다. 운영 전환은 별도 승인 후 PR 병합으로 수행합니다.
+
+## Ecosystem integration
+
+[스냅샷, 연합형 매핑, 데이터 경계 및 갱신 절차](ECOSYSTEM.md). 기존 추천 점수·공개 API는 변경하지 않습니다.

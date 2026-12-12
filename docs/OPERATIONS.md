@@ -12,6 +12,7 @@
 ## 로컬 검증
 
 ```sh
+python -m pip install -r requirements-build.txt
 python tools/build.py --preview
 python -m unittest discover -s tests
 node --test tests/service-worker.test.cjs

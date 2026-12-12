@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MOIP Gateway service registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "services"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/service"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$"
+    },
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ko",
+        "en"
+      ],
+      "properties": {
+        "ko": {
+          "$ref": "#/$defs/text"
+        },
+        "en": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "url",
+        "title",
+        "description",
+        "stage",
+        "access"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "category": {
+          "enum": [
+            "hub",
+            "operations",
+            "daily",
+            "diagnosis",
+            "model",
+            "research",
+            "resources",
+            "partners"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^(https://[^\\s]+|/(?!/)[A-Za-z0-9/_.-]*)$"
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "description": {
+          "$ref": "#/$defs/localized"
+        },
+        "stage": {
+          "enum": [
+            "live",
+            "beta",
+            "unspecified"
+          ]
+        },
+        "access": {
+          "enum": [
+            "public",
+            "restricted",
+            "unspecified"
+          ]
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+/?$"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\\.(?:jpg|jpeg|png|webp)$"
+        },
+        "home": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "badge",
+            "tag",
+            "imageAlt",
+            "features",
+            "summary"
+          ],
+          "properties": {
+            "badge": {
+              "$ref": "#/$defs/text"
+            },
+            "tag": {
+              "$ref": "#/$defs/text"
+            },
+            "imageAlt": {
+              "$ref": "#/$defs/text"
+            },
+            "features": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "summary": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "directory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "audience",
+            "keywords"
+          ],
+          "properties": {
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "audience": {
+              "$ref": "#/$defs/localized"
+            },
+            "keywords": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      },
+      "dependentRequired": {
+        "home": [
+          "image"
+        ],
+        "directory": [
+          "image"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "directory"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "daily",
+                  "diagnosis",
+                  "model"
+                ]
+              },
+              "stage": {
+                "enum": [
+                  "live",
+                  "beta"
+                ]
+              },
+              "url": {
+                "pattern": "^https://"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

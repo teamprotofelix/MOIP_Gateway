@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.build import PREVIEW, SITE, build, check
+from tools.build import PREVIEW, SITE, build
+from tools import registry
 
 
 class BuildTests(unittest.TestCase):
@@ -18,12 +19,13 @@ class BuildTests(unittest.TestCase):
         preview = self.root / 'preview'
         build(dist=production)
         build(dist=preview, preview=True)
-        for page in ('index.html', 'quality.html'):
+        for page in ('index.html', 'quality.html', 'status.html'):
             live_html = (production / page).read_text()
             review_html = (preview / page).read_text()
             self.assertNotIn('noindex', live_html)
             self.assertIn('content="noindex, nofollow"', review_html)
-            self.assertIn(PREVIEW, review_html)
+            if page != 'status.html':
+                self.assertIn(PREVIEW, review_html)
             self.assertNotIn(PREVIEW, live_html)
         self.assertEqual(json.loads((preview / 'version.json').read_text())['environment'], 'preview')
         self.assertEqual(json.loads((production / 'version.json').read_text())['environment'], 'production')
@@ -48,16 +50,16 @@ class BuildTests(unittest.TestCase):
         site = self.root / 'site'
         shutil.copytree(SITE, site)
         (site / 'consultation.jpg').unlink()
-        with self.assertRaisesRegex(ValueError, 'quality.html → consultation.jpg missing'):
-            check(site)
+        with self.assertRaisesRegex(ValueError, 'cases: missing service image consultation.jpg'):
+            build(site, self.root / 'dist')
 
     def test_removed_routes_are_invalid_in_directory(self):
         site = self.root / 'site'
         shutil.copytree(SITE, site)
         quality = site / 'quality.html'
-        quality.write_text(quality.read_text().replace('https://lulu.moip.ai.kr', 'https://moip.ai.kr/contest/'))
+        quality.write_text(quality.read_text().replace('{{service:openmodel:url}}', 'https://moip.ai.kr/contest/'))
         with self.assertRaisesRegex(ValueError, 'quality.html → https://moip.ai.kr/contest/ missing'):
-            check(site)
+            build(site, self.root / 'dist')
 
 
 if __name__ == '__main__':

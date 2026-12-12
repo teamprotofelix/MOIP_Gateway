@@ -9,12 +9,13 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:
-    from . import pages, registry, navigator, ecosystem
+    from . import pages, registry, navigator, ecosystem, monitoring
 else:
     import pages
     import registry
     import navigator
     import ecosystem
+    import monitoring
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -89,11 +90,12 @@ def check(site):
         raise ValueError('\n'.join(sorted(set(errors))))
 
 
-def build(site=SITE, dist=DIST, *, preview=False):
+def build(site=SITE, dist=DIST, *, preview=False, observations=None):
     catalog = registry.load_registry(site)
     services = catalog['services']
     origin = PREVIEW if preview else PRODUCTION
-    rendered = dict(pages.render_pages(site, services, origin=origin, preview=preview, ecosystem_bundle=ecosystem.load(services)))
+    eco_bundle=ecosystem.load(services)
+    rendered = dict(pages.render_pages(site, services, origin=origin, preview=preview, ecosystem_bundle=eco_bundle))
     markdown = registry.render_markdown(services)
     if registry.SERVICE_DOC.read_text(encoding='utf-8') != markdown:
         raise ValueError('Service directory is out of date. Run python tools/build.py --update-service-docs')
@@ -123,9 +125,10 @@ def build(site=SITE, dist=DIST, *, preview=False):
     )
     navigator.write_data(dist, services, pages.load_locales())
     ecosystem.write_data(dist, services, pages.load_locales())
+    monitoring.build_data(dist,services,*eco_bundle[:2],pages.load_locales(),'preview' if preview else 'production',observations)
     check(dist)
     worker = dist / 'sw.js'
-    files = sorted(path for path in dist.rglob('*') if path.is_file())
+    files = sorted(path for path in dist.rglob('*') if path.is_file() and not path.relative_to(dist).as_posix().startswith('monitoring/'))
     digest = hashlib.sha256()
     for path in files:
         digest.update(path.relative_to(dist).as_posix().encode('utf-8') + b'\0')
@@ -146,12 +149,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview', action='store_true', help='Build for gateway-pr.moip.ai.kr')
     parser.add_argument('--update-service-docs', action='store_true', help='Regenerate resources/SERVICES.md')
+    parser.add_argument('--observations', type=Path, help='Validated environment-specific snapshot')
     args = parser.parse_args()
     try:
         if args.update_service_docs:
             services = registry.load_registry(SITE)['services']
             registry.SERVICE_DOC.write_text(registry.render_markdown(services), encoding='utf-8')
         else:
-            build(preview=args.preview)
+            build(preview=args.preview, observations=args.observations)
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{exc}\n')

@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "environment",
+    "lastSuccessfulRunAt",
+    "runs",
+    "incidents",
+    "daily"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "environment": {
+      "enum": [
+        "preview",
+        "production"
+      ]
+    },
+    "lastSuccessfulRunAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runs": {
+      "type": "array",
+      "maxItems": 768,
+      "items": {
+        "$ref": "#/$defs/run"
+      }
+    },
+    "incidents": {
+      "type": "array",
+      "maxItems": 20000,
+      "items": {
+        "$ref": "#/$defs/incident"
+      }
+    },
+    "daily": {
+      "type": "array",
+      "maxItems": 45500,
+      "items": {
+        "$ref": "#/$defs/day"
+      }
+    }
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "at",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monitorId",
+        "observedAt",
+        "status",
+        "attempts",
+        "httpStatus",
+        "responseMs",
+        "error",
+        "redirects",
+        "certificate",
+        "finalUrl"
+      ],
+      "properties": {
+        "monitorId": {
+          "type": "string"
+        },
+        "observedAt": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "reachable",
+            "degraded",
+            "restricted",
+            "unavailable",
+            "rate_limited",
+            "unknown"
+          ]
+        },
+        "attempts": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "httpStatus": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "responseMs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "error": {
+          "enum": [
+            null,
+            "tls",
+            "dns",
+            "timeout",
+            "policy",
+            "connection"
+          ]
+        },
+        "redirects": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "certificate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "expiresAt",
+            "issuer"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "verified",
+                "unknown",
+                "error"
+              ]
+            },
+            "expiresAt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "issuer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 240
+            }
+          }
+        },
+        "finalUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        }
+      }
+    },
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "incidentId",
+        "monitorId",
+        "firstFailureAt",
+        "confirmedAt",
+        "lastFailureAt",
+        "firstRecoveryAt",
+        "resolvedAt",
+        "failureCategory",
+        "incidentState",
+        "evidenceCount"
+      ],
+      "properties": {
+        "incidentId": {
+          "type": "string"
+        },
+        "monitorId": {
+          "type": "string"
+        },
+        "firstFailureAt": {
+          "type": "string"
+        },
+        "confirmedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastFailureAt": {
+          "type": "string"
+        },
+        "firstRecoveryAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolvedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "failureCategory": {
+          "enum": [
+            "http",
+            "tls",
+            "dns",
+            "timeout",
+            "connection"
+          ]
+        },
+        "incidentState": {
+          "enum": [
+            "suspected",
+            "confirmed",
+            "recovering",
+            "resolved",
+            "dismissed"
+          ]
+        },
+        "evidenceCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monitorId",
+        "day",
+        "samples",
+        "valid",
+        "successRate",
+        "medianMs",
+        "p95Ms"
+      ],
+      "properties": {
+        "monitorId": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successRate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "medianMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p95Ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -18,3 +18,7 @@ Navigator는 별도 intent registry와 schema를 검증해 서비스 카탈로�
 ## Ecosystem integration
 
 [스냅샷, 연합형 매핑, 데이터 경계 및 갱신 절차](ECOSYSTEM.md). 기존 추천 점수·공개 API는 변경하지 않습니다.
+
+## Observatory
+
+The approved policy and independent observation history are built into an environment-specific static snapshot. See [OBSERVATORY.md](OBSERVATORY.md).

@@ -34,3 +34,7 @@ Navigator 변경 후 `python -m unittest discover -s tests` 및 `node --test tes
 ### Preview-only post-deployment verification
 
 After Pages deployment in MOIP_Gateway_PR, the workflow checks the exact checkout, rebuilds preview, waits for the candidate version and content-hashed worker, compares all non-hidden artifact bytes against the deployed HTTPS origin and runs both Chromium suites on that origin. This job never runs against production. Its failure means live preview verification is incomplete, even if Pages deployment succeeded.
+
+## Observatory operations
+
+The shared Pages workflow schedules only production main; preview can dispatch manually with observe=true. See [OBSERVATORY.md](OBSERVATORY.md) for recovery and retention.

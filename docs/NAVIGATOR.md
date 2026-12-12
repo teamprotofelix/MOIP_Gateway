@@ -27,3 +27,5 @@ URL·도메인·등록된 저장소 경로(owner/repo, .git 포함)는 서비스
 ## Ecosystem integration
 
 [스냅샷, 연합형 매핑, 데이터 경계 및 갱신 절차](ECOSYSTEM.md). 기존 추천 점수·공개 API는 변경하지 않습니다.
+
+Observatory badges are advisory only, never alter recommendation scores or remove results. See [OBSERVATORY.md](OBSERVATORY.md).

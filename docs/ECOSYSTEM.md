@@ -17,3 +17,5 @@ The tool rejects dirty source inputs, checks policy hashes, writes a new directo
 
 ## UI and rollback
 Six domain links filter a single service list. Navigator extra links are metadata-only, exclude all mapped or unresolved identities and paused services, and use shared domains, not recommendation scoring. Without JavaScript, all cards and domain descriptions are visible. CSS animation is finite, pauses while hidden and respects reduced motion. New pages and assets enter existing precache; origin and storage keys are unchanged. Offline metadata is not external service availability. Explorer capabilities link to the main entry point rather than guessing subpaths. Roll back by reverting the change in a reviewed PR; preview can be reverted independently. No production deployment before approval.
+
+Gateway observation state remains separate from upstream runtimeHealth; unresolved mappings stay separate. See [OBSERVATORY.md](OBSERVATORY.md).

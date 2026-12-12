@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 1,
+  "intervalMinutes": 60,
+  "targets": [
+    {
+      "monitorId": "g-gateway",
+      "gatewayServiceId": "gateway",
+      "ecosystemServiceId": null,
+      "platform": null,
+      "endpoint": "https://moip.ai.kr/",
+      "lifecycle": "unspecified",
+      "access": "public",
+      "domains": [],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-eqai",
+      "gatewayServiceId": "eqai",
+      "ecosystemServiceId": null,
+      "platform": null,
+      "endpoint": "https://eqai.moip.ai.kr/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [],
+      "enabled": true,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": null
+    },
+    {
+      "monitorId": "g-peq-rule",
+      "gatewayServiceId": "peq-rule",
+      "ecosystemServiceId": "peq-rule-engine",
+      "platform": null,
+      "endpoint": "https://peqrule.moip.ai.kr/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [
+        "knowledge",
+        "intelligence",
+        "research"
+      ],
+      "enabled": true,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": null
+    },
+    {
+      "monitorId": "g-marie-control",
+      "gatewayServiceId": "marie-control",
+      "ecosystemServiceId": null,
+      "platform": null,
+      "endpoint": "https://agent.moip.ai.kr/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [],
+      "enabled": true,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": null
+    },
+    {
+      "monitorId": "g-cases",
+      "gatewayServiceId": "cases",
+      "ecosystemServiceId": "cases",
+      "platform": null,
+      "endpoint": "https://welcome.moip.ai.kr/",
+      "lifecycle": "live",
+      "access": "unspecified",
+      "domains": [
+        "work",
+        "knowledge"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-quality",
+      "gatewayServiceId": "quality",
+      "ecosystemServiceId": "quality",
+      "platform": null,
+      "endpoint": "https://quality.moip.ai.kr/",
+      "lifecycle": "live",
+      "access": "unspecified",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-claims",
+      "gatewayServiceId": "claims",
+      "ecosystemServiceId": "claims",
+      "platform": null,
+      "endpoint": "https://claims.moip.ai.kr/",
+      "lifecycle": "live",
+      "access": "unspecified",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-openmodel",
+      "gatewayServiceId": "openmodel",
+      "ecosystemServiceId": "openmodel",
+      "platform": null,
+      "endpoint": "https://lulu.moip.ai.kr/",
+      "lifecycle": "live",
+      "access": "unspecified",
+      "domains": [
+        "intelligence",
+        "research"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-search-agent",
+      "gatewayServiceId": "search-agent",
+      "ecosystemServiceId": "search-agent",
+      "platform": null,
+      "endpoint": "https://patent.moip.ai.kr/",
+      "lifecycle": "beta",
+      "access": "unspecified",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-prompt-manager",
+      "gatewayServiceId": "prompt-manager",
+      "ecosystemServiceId": "prompt-manager",
+      "platform": null,
+      "endpoint": "https://pm.moip.ai.kr/",
+      "lifecycle": "beta",
+      "access": "unspecified",
+      "domains": [
+        "knowledge",
+        "work"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-quality-directory",
+      "gatewayServiceId": "quality-directory",
+      "ecosystemServiceId": null,
+      "platform": null,
+      "endpoint": "https://moip.ai.kr/quality.html",
+      "lifecycle": "unspecified",
+      "access": "public",
+      "domains": [],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-eqai-skills",
+      "gatewayServiceId": "eqai-skills",
+      "ecosystemServiceId": "skill-archive",
+      "platform": null,
+      "endpoint": "https://skill.inwardis.chatgpt.site/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [
+        "knowledge",
+        "intelligence"
+      ],
+      "enabled": true,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": null
+    },
+    {
+      "monitorId": "g-research",
+      "gatewayServiceId": "research",
+      "ecosystemServiceId": "examination-quality-future",
+      "platform": null,
+      "endpoint": "https://research.caipex.site/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-markush",
+      "gatewayServiceId": "markush",
+      "ecosystemServiceId": "markush-research",
+      "platform": null,
+      "endpoint": "https://markush.caipex.site/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [
+        "research",
+        "knowledge"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-moip-harmony",
+      "gatewayServiceId": "moip-harmony",
+      "ecosystemServiceId": null,
+      "platform": null,
+      "endpoint": "https://moipharmony.caipex.site/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "g-caipex",
+      "gatewayServiceId": "caipex",
+      "ecosystemServiceId": "caipex",
+      "platform": null,
+      "endpoint": "https://caipex.site/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [
+        "network",
+        "research"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "partner-review"
+    },
+    {
+      "monitorId": "g-team-protofelix",
+      "gatewayServiceId": "team-protofelix",
+      "ecosystemServiceId": "teamprotofelix",
+      "platform": null,
+      "endpoint": "https://protofelix.moip.ai.kr/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [
+        "network",
+        "intelligence"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "partner-review"
+    },
+    {
+      "monitorId": "e-diagnosis-criteria-archive",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "diagnosis-criteria-archive",
+      "platform": null,
+      "endpoint": "https://eqrules.moip.ai.kr/",
+      "lifecycle": "live",
+      "access": "unknown",
+      "domains": [
+        "knowledge",
+        "work"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-diagnosis-sheet",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "diagnosis-sheet",
+      "platform": null,
+      "endpoint": "https://sheet.eqai-6414.chatgpt.site/",
+      "lifecycle": "live",
+      "access": "unknown",
+      "domains": [
+        "work"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-ai-quality-survey",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "ai-quality-survey",
+      "platform": null,
+      "endpoint": "https://query.eqai-6414.chatgpt.site/",
+      "lifecycle": "live",
+      "access": "unknown",
+      "domains": [
+        "work",
+        "knowledge"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-marie-control",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "marie-control",
+      "platform": null,
+      "endpoint": "https://marie-control-center.inwardis.chatgpt.site/",
+      "lifecycle": "new",
+      "access": "unknown",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-ambient-ai",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "ambient-ai",
+      "platform": null,
+      "endpoint": "https://eqai.moip.ai.kr/ambient-ai.html",
+      "lifecycle": "new",
+      "access": "unknown",
+      "domains": [
+        "work",
+        "research"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-claimscheck",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "claimscheck",
+      "platform": null,
+      "endpoint": "https://cc.moip.ai.kr/",
+      "lifecycle": "beta",
+      "access": "unknown",
+      "domains": [
+        "intelligence",
+        "work"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-quri-reviewer",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "quri-reviewer",
+      "platform": null,
+      "endpoint": "https://aireviewer.moip.ai.kr/",
+      "lifecycle": "beta",
+      "access": "unknown",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-quri-checklist",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "quri-checklist",
+      "platform": null,
+      "endpoint": "https://checklist.moip.ai.kr/",
+      "lifecycle": "beta",
+      "access": "unknown",
+      "domains": [
+        "learning",
+        "work"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-arcade",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "arcade",
+      "platform": null,
+      "endpoint": "https://enter.moip.ai.kr/",
+      "lifecycle": "new",
+      "access": "unknown",
+      "domains": [
+        "learning"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-contest",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "contest",
+      "platform": null,
+      "endpoint": "https://idealab.moip.ai.kr/",
+      "lifecycle": "new",
+      "access": "unknown",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-cafe-bara",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "cafe-bara",
+      "platform": null,
+      "endpoint": "https://cafe-bara.inwardis.chatgpt.site/cafe-bara",
+      "lifecycle": "new",
+      "access": "unknown",
+      "domains": [
+        "work",
+        "learning"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-trademarkbot",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "trademarkbot",
+      "platform": null,
+      "endpoint": "https://eqai.moip.ai.kr/trademarkbot/",
+      "lifecycle": "paused",
+      "access": "unknown",
+      "domains": [
+        "work",
+        "research"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "paused"
+    },
+    {
+      "monitorId": "e-notice",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "notice",
+      "platform": null,
+      "endpoint": "https://eqai.moip.ai.kr/notice",
+      "lifecycle": "paused",
+      "access": "unknown",
+      "domains": [
+        "learning",
+        "knowledge"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "paused"
+    },
+    {
+      "monitorId": "e-noema-portal",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "noema-portal",
+      "platform": null,
+      "endpoint": "https://creative-lab.moip.ai.kr/",
+      "lifecycle": "research",
+      "access": "unknown",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-continuity-dummy",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "continuity-dummy",
+      "platform": null,
+      "endpoint": "https://dummy.moip.ai.kr/",
+      "lifecycle": "experimental",
+      "access": "unknown",
+      "domains": [
+        "research",
+        "work"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-ai-spacetime-lab",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "ai-spacetime-lab",
+      "platform": null,
+      "endpoint": "https://spacetime.moip.ai.kr/",
+      "lifecycle": "research",
+      "access": "unknown",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "not-approved"
+    },
+    {
+      "monitorId": "e-ai-invention-office",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": "ai-invention-office",
+      "platform": null,
+      "endpoint": "https://invention.moip.ai.kr/",
+      "lifecycle": "partner",
+      "access": "unknown",
+      "domains": [
+        "network",
+        "research"
+      ],
+      "enabled": false,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": "partner-review"
+    },
+    {
+      "monitorId": "p-ecosystem",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": null,
+      "platform": "ecosystem",
+      "endpoint": "https://ecosystem.moip.ai.kr/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [],
+      "enabled": true,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": null
+    },
+    {
+      "monitorId": "p-hq",
+      "gatewayServiceId": null,
+      "ecosystemServiceId": null,
+      "platform": "hq",
+      "endpoint": "https://teamprotofelix.github.io/",
+      "lifecycle": "unspecified",
+      "access": "unspecified",
+      "domains": [],
+      "enabled": true,
+      "expectedStatusCodes": [
+        200,
+        201,
+        202,
+        204,
+        206
+      ],
+      "timeoutSeconds": 10,
+      "slowThresholdMs": 2000,
+      "tlsCheck": true,
+      "redirectPolicy": "same-endpoint",
+      "checkPolicy": "public-entry-get",
+      "exclusionReason": null
+    }
+  ]
+}

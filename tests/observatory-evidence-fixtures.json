@@ -1,0 +1,2330 @@
+{
+  "now": "2026-01-03T00:00:00Z",
+  "cases": [
+    {
+      "name": "valid reachable",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "unapproved code",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 299,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "wrong latency state",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 9000,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing URL",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": null,
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "unapproved URL",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://evil.example/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "redirect query",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/?x=1",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "invalid TLS",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "error",
+                  "expiresAt": null,
+                  "issuer": null
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "expired TLS",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2026-01-01T00:17:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing HTTP",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": null,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "unexpected error",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": "timeout",
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "incorrect restricted state",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "restricted",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "future observation",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2027-01-01T00:00:00Z",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "observation before run",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:16:00Z",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid degraded",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "degraded",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 2001,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid restricted",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "restricted",
+                "attempts": 1,
+                "httpStatus": 403,
+                "responseMs": 50,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid rate limited",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "rate_limited",
+                "attempts": 1,
+                "httpStatus": 429,
+                "responseMs": 50,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid unexpected 299",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unknown",
+                "attempts": 1,
+                "httpStatus": 299,
+                "responseMs": 50,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid policy error",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unknown",
+                "attempts": 1,
+                "httpStatus": null,
+                "responseMs": null,
+                "error": "policy",
+                "redirects": 0,
+                "finalUrl": null,
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid resolved",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing confirmation",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": null,
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "single failure count",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 1
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing resolution",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": null,
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "recovery before failure",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T00:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "confirmation without adjacent failure",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T00:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "wrong incident id",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "fake",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "wrong failure category",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "tls",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "fabricated recovery",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T03:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "untracked failures",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [],
+        "daily": []
+      }
+    },
+    {
+      "name": "overlapping incidents",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          },
+          {
+            "incidentId": "duplicate",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing retry",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 1,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing adjacent failure",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T02",
+            "at": "2026-01-01T02:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T02:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "missing adjacent recovery",
+      "expected": false,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T03:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T01",
+            "at": "2026-01-01T01:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T01:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          },
+          {
+            "id": "2026-01-01T03",
+            "at": "2026-01-01T03:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T03:17:00+00:00",
+                "status": "reachable",
+                "attempts": 1,
+                "httpStatus": 200,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": "2026-01-01T01:17:00+00:00",
+            "lastFailureAt": "2026-01-01T01:17:00+00:00",
+            "firstRecoveryAt": "2026-01-01T02:17:00+00:00",
+            "resolvedAt": "2026-01-01T03:17:00+00:00",
+            "failureCategory": "http",
+            "incidentState": "resolved",
+            "evidenceCount": 2
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid single failure",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": 503,
+                "responseMs": 100,
+                "error": null,
+                "redirects": 0,
+                "finalUrl": "https://eqai.moip.ai.kr/",
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": null,
+            "lastFailureAt": "2026-01-01T00:17:00+00:00",
+            "firstRecoveryAt": null,
+            "resolvedAt": null,
+            "failureCategory": "http",
+            "incidentState": "suspected",
+            "evidenceCount": 1
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid TLS failure",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": null,
+                "responseMs": null,
+                "error": "tls",
+                "redirects": 0,
+                "finalUrl": null,
+                "certificate": {
+                  "state": "error",
+                  "expiresAt": null,
+                  "issuer": null
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": null,
+            "lastFailureAt": "2026-01-01T00:17:00+00:00",
+            "firstRecoveryAt": null,
+            "resolvedAt": null,
+            "failureCategory": "tls",
+            "incidentState": "suspected",
+            "evidenceCount": 1
+          }
+        ],
+        "daily": []
+      }
+    },
+    {
+      "name": "valid timeout after TLS",
+      "expected": true,
+      "snapshot": {
+        "schemaVersion": 1,
+        "environment": "preview",
+        "lastSuccessfulRunAt": "2026-01-01T00:17:00+00:00",
+        "runs": [
+          {
+            "id": "2026-01-01T00",
+            "at": "2026-01-01T00:17:00+00:00",
+            "rows": [
+              {
+                "monitorId": "g-eqai",
+                "observedAt": "2026-01-01T00:17:00+00:00",
+                "status": "unavailable",
+                "attempts": 2,
+                "httpStatus": null,
+                "responseMs": null,
+                "error": "timeout",
+                "redirects": 0,
+                "finalUrl": null,
+                "certificate": {
+                  "state": "verified",
+                  "expiresAt": "2027-01-01T00:00:00+00:00",
+                  "issuer": "Test CA"
+                }
+              }
+            ]
+          }
+        ],
+        "incidents": [
+          {
+            "incidentId": "g-eqai@2026-01-01T00",
+            "monitorId": "g-eqai",
+            "firstFailureAt": "2026-01-01T00:17:00+00:00",
+            "confirmedAt": null,
+            "lastFailureAt": "2026-01-01T00:17:00+00:00",
+            "firstRecoveryAt": null,
+            "resolvedAt": null,
+            "failureCategory": "timeout",
+            "incidentState": "suspected",
+            "evidenceCount": 1
+          }
+        ],
+        "daily": []
+      }
+    }
+  ]
+}

@@ -233,5 +233,8 @@
   "obs.attempts": "Attempts",
   "obs.redirects": "Redirects",
   "obs.unknownAccess": "Unverified",
-  "obs.observedDuration": "Observed span"
+  "obs.observedDuration": "Observed span",
+  "obs.refresh": "Refresh observation data",
+  "obs.refreshing": "Refreshing",
+  "obs.refreshPolicy": "The visible page checks published data every minute. Refresh does not initiate external service probes."
 }

@@ -8,19 +8,27 @@ const value=x=>x===null||x===undefined?t('none'):String(x),date=x=>x?new Date(x)
 const stage=x=>M['stage.'+x]||M['ecoStage.'+x]||x,access=x=>M['access.'+x]||t('unknownAccess');
 const targets=C.targets,byId=new Map(targets.map(x=>[x.monitorId,x])),byService=new Map(targets.filter(x=>x.gatewayServiceId).map(x=>[x.gatewayServiceId,x])),byEco=new Map(targets.filter(x=>x.ecosystemServiceId).map(x=>[x.ecosystemServiceId,x]));
 const empty={schemaVersion:1,environment:C.environment,runs:[],incidents:[],daily:[],lastSuccessfulRunAt:null};
-let data=empty,offline=false,rows=new Map(),now=Date.now();
+let data=empty,offline=false,rows=new Map(),now=Date.now(),pending=null,generation=0;
 const cacheName='moip-observatory-v1-'+C.environment, path='/monitoring/latest.json',limit=12*1024*1024;
 async function decode(response){if(!response.ok)throw Error('HTTP');const raw=await response.text();if(raw.length>limit)throw Error('size');return E.validate(JSON.parse(raw),C);}
-async function load(){
- let cache;try{cache=await caches.open(cacheName);}catch{}
- let previous;try{const response=await cache?.match(path);if(response)previous=await decode(response);}catch{}
- try{
-  const response=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)}),fresh=await decode(response.clone());
-  if(previous&&Date.parse(previous.lastSuccessfulRunAt)>Date.parse(fresh.lastSuccessfulRunAt||'1970-01-01'))throw Error('older snapshot');
-  data=fresh;offline=false;
-  try{await cache?.put(path,response);}catch{}
- }catch{data=previous||empty;offline=true;}
- rows=E.latest(data);now=Date.now();render();
+function newest(a,b){if(!a)return b;if(!b)return a;return Date.parse(a.lastSuccessfulRunAt||'1970-01-01')>=Date.parse(b.lastSuccessfulRunAt||'1970-01-01')?a:b;}
+function busy(value){const button=$('obs-refresh');if(button){button.disabled=value;button.textContent=t(value?'refreshing':'refresh');}}
+function load(){
+ if(pending)return pending;
+ const epoch=generation;busy(true);
+ pending=(async()=>{
+  let cache;try{cache=await caches.open(cacheName);}catch{}
+  let previous=data;try{const response=await cache?.match(path);if(response)previous=newest(previous,await decode(response));}catch{}
+  try{
+   const response=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)}),fresh=await decode(response.clone());
+   if(newest(previous,fresh)===previous&&Date.parse(previous.lastSuccessfulRunAt||'1970-01-01')>Date.parse(fresh.lastSuccessfulRunAt||'1970-01-01'))throw Error('older snapshot');
+   if(epoch!==generation)return;
+   data=fresh;offline=false;
+   try{await cache?.put(path,response);}catch{}
+  }catch{if(epoch!==generation)return;data=previous||empty;offline=true;}
+  rows=E.latest(data);now=Date.now();render();
+ })().finally(()=>{pending=null;busy(false);if(epoch!==generation&&navigator.onLine)load();});
+ return pending;
 }
 function state(x){return E.status(x,rows.get(x.monitorId),now,offline);}
 function badge(x){const s=state(x),r=rows.get(x.monitorId);return el('span',t(s)+(s==='historical'&&r?' · '+t(r.status):''),'obs-state obs-'+s);}
@@ -42,14 +50,19 @@ function item(x){const r=rows.get(x.monitorId),n=el('details',undefined,'obs-ite
  const actions=el('div',undefined,'actions');actions.append(link(x.endpoint,t('open')));if(x.repository)actions.append(link(x.repository,'GitHub'));n.append(actions);return n;}
 function options(node,values,label){for(const v of values){const o=el('option',label(v));o.value=v;node.append(o);}}
 function dashboard(){if(!$('obs-list'))return;const q=$('obs-search'),s=$('obs-state'),a=$('obs-area'),l=$('obs-life'),p=new URL(location.href);if(s.options.length===1){options(s,[...E.states,'not_checked','excluded','historical','confirmed','tlsWarning'],t);options(a,['work','knowledge','intelligence','research','learning','network'],x=>M['eco.'+x]);options(l,[...new Set(targets.map(x=>x.lifecycle))],stage);for(const [n,k] of [[q,'q'],[s,'state'],[a,'area'],[l,'life']])if(p.searchParams.has(k))n.value=p.searchParams.get(k);for(const n of [s,a,l])if(!n.value)n.value='all';}
- const openIds=new Set([...document.querySelectorAll('#obs-list details[open]')].map(n=>n.id));const list=targets.map(item);for(const n of list)if(openIds.has(n.id))n.open=true;$('obs-list').replaceChildren(...list);$('obs-incidents').replaceChildren(incidents(data.incidents));
+ const focused=document.activeElement?.closest('#obs-list details');const focusedSummary=focused&&document.activeElement===focused.querySelector('summary')?focused.id:null;const openIds=new Set([...document.querySelectorAll('#obs-list details[open]')].map(n=>n.id));const list=targets.map(item);for(const n of list)if(openIds.has(n.id))n.open=true;$('obs-list').replaceChildren(...list);$('obs-incidents').replaceChildren(incidents(data.incidents));
  function filter(){let count=0;const url=new URL(location.href);for(const [n,k] of [[q,'q'],[s,'state'],[a,'area'],[l,'life']]){if(n.value&&n.value!=='all')url.searchParams.set(k,n.value);else url.searchParams.delete(k);}history.replaceState(null,'',url);for(const x of document.querySelectorAll('.language a')){const u=new URL(x.href);u.search=url.search;x.href=u;}for(const n of list){const x=byId.get(n.dataset.monitorId),status=state(x),match=s.value==='all'||s.value===status||s.value==='confirmed'&&data.incidents.some(i=>i.monitorId===x.monitorId&&['confirmed','recovering'].includes(i.incidentState))||s.value==='tlsWarning'&&warnings([x])>0;n.hidden=!(match&&(a.value==='all'||x.domains.includes(a.value))&&(l.value==='all'||x.lifecycle===l.value)&&[x.title[lang],x.endpoint].join(' ').toLowerCase().includes(q.value.toLowerCase()));if(!n.hidden)count++;}$('obs-count').textContent=t('count')+': '+count;}
- for(const n of [q,s,a,l])n.oninput=filter;$('obs-reset').onclick=()=>{q.value='';s.value=a.value=l.value='all';filter();};filter();const id=p.searchParams.get('monitor');if(byId.has(id)){const node=$('monitor-'+id);if(node&&!openIds.has(node.id)){node.open=true;node.scrollIntoView({block:'nearest'});}}
+ for(const n of [q,s,a,l])n.oninput=filter;$('obs-reset').onclick=()=>{q.value='';s.value=a.value=l.value='all';filter();};filter();if(focusedSummary)$(focusedSummary)?.querySelector('summary')?.focus({preventScroll:true});const id=p.searchParams.get('monitor');if(byId.has(id)){const node=$('monitor-'+id);if(node&&!openIds.has(node.id)){node.open=true;node.scrollIntoView({block:'nearest'});}}
 }
 function cards(){for(const card of document.querySelectorAll('#nav-app [data-service-id],[data-ecosystem-id]')){if(card.querySelector('.obs-link'))continue;const x=card.dataset.ecosystemId?byEco.get(card.dataset.ecosystemId):byService.get(card.dataset.serviceId);if(!x)continue;const box=el('div',undefined,'obs-link');box.append(el('span',t('status')+': '),badge(x),el('small',' · '+date(rows.get(x.monitorId)?.observedAt)),link(prefix+'/status.html?monitor='+x.monitorId,t('view')));(card.querySelector('.card-body')||card).append(box);}
  for(const area of document.querySelectorAll('.eco-areas [id^="area-"]')){area.querySelector('.obs-area-summary')?.remove();const d=area.id.slice(5),a=active().filter(x=>x.domains.includes(d));area.append(el('div',metrics(a).filter(([k])=>['targets','reachable','unknown'].includes(k)).map(([k,v])=>t(k)+': '+v).join(' · '),'obs-area-summary'));}
 }
 function render(){document.querySelectorAll('.obs-link').forEach(n=>n.remove());renderSummary();dashboard();cards();}
 const nav=$('nav-app');if(nav)new MutationObserver(()=>{cards();}).observe(nav,{childList:true,subtree:true});
-load();setInterval(()=>{now=Date.now();render();},60000);window.addEventListener('online',load);window.addEventListener('offline',()=>{offline=true;now=Date.now();document.querySelectorAll('.obs-link').forEach(n=>n.remove());render();});
+if($('obs-refresh'))$('obs-refresh').onclick=load;
+load();
+setInterval(()=>{now=Date.now();if(document.visibilityState==='visible'&&navigator.onLine)load();else render();},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});
+window.addEventListener('online',load);
+window.addEventListener('offline',()=>{generation++;offline=true;now=Date.now();render();});
 })();

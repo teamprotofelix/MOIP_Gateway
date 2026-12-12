@@ -233,5 +233,8 @@
   "obs.attempts": "요청 시도",
   "obs.redirects": "리디렉션",
   "obs.unknownAccess": "미확인",
-  "obs.observedDuration": "관측 구간"
+  "obs.observedDuration": "관측 구간",
+  "obs.refresh": "관측 데이터 새로고침",
+  "obs.refreshing": "갱신 중",
+  "obs.refreshPolicy": "화면이 활성화되어 있으면 1분마다 게시된 관측 데이터를 조회합니다. 새로고침은 외부 서비스 관측을 실행하지 않습니다."
 }

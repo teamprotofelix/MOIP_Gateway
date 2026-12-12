@@ -233,5 +233,8 @@
   "obs.attempts": "試行回数",
   "obs.redirects": "リダイレクト",
   "obs.unknownAccess": "未確認",
-  "obs.observedDuration": "観測区間"
+  "obs.observedDuration": "観測区間",
+  "obs.refresh": "観測データを更新",
+  "obs.refreshing": "更新中",
+  "obs.refreshPolicy": "表示中は1分ごとに公開データを取得します。更新操作は外部サービスの観測を実行しません。"
 }

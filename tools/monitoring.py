@@ -66,12 +66,83 @@ def timestamp(value):
 def empty(environment):
     return {'schemaVersion':1,'environment':environment,'lastSuccessfulRunAt':None,'runs':[],'incidents':[],'daily':[]}
 
-def validate(data,environment,targets):
+def validate_row(row,target):
+    """Cross-check evidence, not merely the asserted status."""
+    code,ms,error,final=row['httpStatus'],row['responseMs'],row['error'],row['finalUrl']
+    cert=row['certificate']; at=timestamp(row['observedAt'])
+    if cert['state']=='verified':
+        if timestamp(cert['expiresAt'])<=at: raise ValueError('expired at observation')
+    elif cert['expiresAt'] is not None or cert['issuer'] is not None:
+        raise ValueError('invalid unverified certificate')
+    if error is None:
+        if code is None or ms is None or final is None or cert['state']!='verified':
+            raise ValueError('missing HTTP/TLS evidence')
+        if ms>target['timeoutSeconds']*1000 or code in (301,302,303,307,308):
+            raise ValueError('invalid final HTTP evidence')
+        if monitor.allowed_redirect(target['endpoint'],target['endpoint'],final)!=final:
+            raise ValueError('invalid final URL')
+    elif code is not None or ms is not None or final is not None or (error=='tls')!=(cert['state']=='error'):
+        raise ValueError('inconsistent failed probe')
+    if row['status']!=monitor.classify(row,target) or (row['status']=='unavailable' and row['attempts']!=2):
+        raise ValueError('status contradicts evidence')
+
+def validate_incidents(data,now):
+    # Reconcile every retained failure with exactly one non-overlapping incident.
+    runs=data['runs']; by_monitor={}; covered=set(); last_end={}
+    cutoff=timestamp(runs[-1]['at']).replace(hour=0,minute=0,second=0,microsecond=0)-timedelta(days=30) if runs else now
+    for run in runs:
+        for row in run['rows']:
+            by_monitor.setdefault(row['monitorId'],[]).append((run,row))
+    ordered=sorted(data['incidents'],key=lambda i:timestamp(i['firstFailureAt']))
+    for i in ordered:
+        mid=i['monitorId']; state=i['incidentState']; first=timestamp(i['firstFailureAt']); last=timestamp(i['lastFailureAt'])
+        c,r,z=(timestamp(i[k]) if i[k] else None for k in ('confirmedAt','firstRecoveryAt','resolvedAt'))
+        if not runs or first>last or last>now or any(x is not None and x>now for x in (c,r,z)):
+            raise ValueError('invalid incident time')
+        if (mid in last_end and (last_end[mid] is None or first<=last_end[mid])): raise ValueError('overlapping incidents')
+        last_end[mid]=z
+        if (state in ('confirmed','recovering','resolved'))!=(c is not None) or (state in ('recovering','resolved'))!=(r is not None) or (state in ('resolved','dismissed'))!=(z is not None):
+            raise ValueError('invalid incident state fields')
+        if c is not None and (not first<c<=last or i['evidenceCount']<2): raise ValueError('invalid confirmation')
+        if r is not None and r<=last or z is not None and (z<=last or r is not None and z<=r): raise ValueError('invalid recovery')
+        entries=[(run,row) for run,row in by_monitor.get(mid,[]) if first<=timestamp(row['observedAt']) and (z is None or timestamp(row['observedAt'])<=z)]
+        failures=[(run,row) for run,row in entries if row['status']=='unavailable']
+        for run,row in failures:
+            key=(mid,run['id'])
+            if key in covered: raise ValueError('duplicate failure evidence')
+            covered.add(key)
+        # Retention removes whole UTC run days. Evidence before the retained
+        # boundary can only be checked structurally; surviving anchors still match.
+        if first>=cutoff and (first>=cutoff+timedelta(minutes=10) or any(row['observedAt']==i['firstFailureAt'] for _,row in entries)):
+            replay={'runs':[],'incidents':[]}
+            for run,row in entries:
+                single=dict(run,rows=[row]); update_incidents(replay,single); replay['runs'].append(single)
+            if replay['incidents']!=[i]: raise ValueError('incident disagrees with retained evidence')
+        else:
+            if len(failures)>i['evidenceCount']: raise ValueError('excess failure evidence')
+            anchors={row['observedAt']:(run,row) for run,row in entries}
+            for key,wanted in [('firstFailureAt',{'unavailable'}),('lastFailureAt',{'unavailable'}),('confirmedAt',{'unavailable'}),('firstRecoveryAt',SUCCESS),('resolvedAt',SUCCESS)]:
+                at=i[key]
+                if at and timestamp(at)>=cutoff+timedelta(minutes=10) and (at not in anchors or anchors[at][1]['status'] not in wanted):
+                    raise ValueError('missing retained incident anchor')
+            for key,wanted in [('confirmedAt',{'unavailable'}),('resolvedAt',SUCCESS)]:
+                at=i[key]
+                if at and (key!='resolvedAt' or state=='resolved') and timestamp(at)>=cutoff+timedelta(hours=1,minutes=10):
+                    run,_=anchors[at]
+                    prior=timestamp(run['at']).replace(minute=0,second=0,microsecond=0)-timedelta(hours=1)
+                    if not any(timestamp(x['at']).replace(minute=0,second=0,microsecond=0)==prior and row['status'] in wanted for x,row in entries):
+                        raise ValueError('missing adjacent evidence')
+    if covered!={(mid,run['id']) for mid,entries in by_monitor.items() for run,row in entries if row['status']=='unavailable'}:
+        raise ValueError('untracked failure evidence')
+
+def validate(data,environment,targets,now=None):
+    now=now or datetime.now(timezone.utc)
     Draft202012Validator(ecosystem.read(ROOT/'schemas/observations.schema.json')).validate(data)
     if data['environment']!=environment: raise ValueError('environment mismatch')
     ids={t['monitorId']:t for t in targets}; previous=None; known=set()
     for run in data['runs']:
         at=timestamp(run['at'])
+        if at>now: raise ValueError('future run')
         if previous and at<=previous: raise ValueError('unordered observations')
         previous=at
         if run['id'] in known or run['id']!=at.strftime('%Y-%m-%dT%H'): raise ValueError('duplicate or invalid run')
@@ -80,13 +151,9 @@ def validate(data,environment,targets):
             if row['monitorId'] not in ids or row['monitorId'] in seen: raise ValueError('invalid row identity')
             seen.add(row['monitorId'])
             target=ids[row['monitorId']]
-            if row['finalUrl'] is not None and monitor.allowed_redirect(target['endpoint'],target['endpoint'],row['finalUrl'])!=row['finalUrl']: raise ValueError('invalid final URL')
-            if row['status'] in SUCCESS and row['httpStatus'] not in target['expectedStatusCodes']: raise ValueError('unexpected successful status')
-            if abs((timestamp(row['observedAt'])-at).total_seconds())>600: raise ValueError('invalid observation time')
-            cert=row['certificate']
-            if cert['state']=='verified': timestamp(cert['expiresAt'])
-            elif cert['expiresAt'] is not None: raise ValueError('invalid certificate')
-            if row['status'] in SUCCESS and (row['responseMs'] is None or row['httpStatus'] is None or row['error'] is not None): raise ValueError('invalid success')
+            observed=timestamp(row['observedAt'])
+            if not at<=observed<=min(now,at+timedelta(minutes=10)): raise ValueError('invalid observation time')
+            validate_row(row,target)
     if data['lastSuccessfulRunAt']!=(data['runs'][-1]['at'] if data['runs'] else None): raise ValueError('invalid last run')
     incident_ids=set()
     for i in data['incidents']:
@@ -96,6 +163,7 @@ def validate(data,environment,targets):
         if last<first: raise ValueError('invalid incident order')
         for k in ('confirmedAt','firstRecoveryAt','resolvedAt'):
             if i[k] is not None and timestamp(i[k])<first: raise ValueError('invalid incident time')
+    validate_incidents(data,now)
     daily_ids=set()
     for d in data['daily']:
         key=(d['monitorId'],d['day'])

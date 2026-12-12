@@ -184,6 +184,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     concurrency:
@@ -197,7 +198,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ github.sha }}
-        run: test "$(gh api \"repos/$GITHUB_REPOSITORY/branches/main\" --jq .commit.sha)" = "$EXPECTED_SHA"
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_SHA"
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

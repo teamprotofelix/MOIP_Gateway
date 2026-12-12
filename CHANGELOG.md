@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — Service Observatory
+
+- Explicit HTTPS monitoring policy, observation history, certificate and incident tracking.
+- Localized observatory and linked home, Navigator and ecosystem views.
+- Separate persistent data branch, serialized Pages workflow and validated offline snapshot.
+
 ## 0.6.0 — Ecosystem Integration
 
 - 공개 정책에 고정된 생태계 스냅샷과 보수적인 서비스 ID 매핑.

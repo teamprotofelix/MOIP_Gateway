@@ -68,3 +68,17 @@ python -m http.server 8000 --directory dist
 ## Ecosystem Integration
 
 [연합형 생태계 안내](docs/ECOSYSTEM.md) · [Ecosystem](https://moip.ai.kr/ecosystem.html)
+
+## Service Observatory (v0.7.0)
+
+```text
+Gateway registry + approved Ecosystem snapshot
+          | explicit monitoring policy
+          v
+GitHub Actions HTTPS/TLS probes --> observatory-data branch
+          | validated snapshot + source main
+          v
+Pages --> Observatory / Navigator / Ecosystem / Home
+```
+
+See [Observatory policy and operations](docs/OBSERVATORY.md). External HTTP observations are not a guarantee of internal service functionality.

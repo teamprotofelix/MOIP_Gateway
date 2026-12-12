@@ -85,7 +85,8 @@
         "responseMs",
         "error",
         "redirects",
-        "certificate"
+        "certificate",
+        "finalUrl"
       ],
       "properties": {
         "monitorId": {
@@ -171,6 +172,13 @@
               "maxLength": 240
             }
           }
+        },
+        "finalUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
         }
       }
     },

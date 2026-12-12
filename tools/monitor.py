@@ -81,7 +81,7 @@ def probe(target):
                     if not loc or redirects>=5: raise PolicyError('redirect limit')
                     current=allowed_redirect(target['endpoint'],current,loc); redirects+=1
                     continue
-                return {'httpStatus':code,'responseMs':round((time.monotonic()-start)*1000),'error':None,'redirects':redirects,'certificate':cert}
+                return {'httpStatus':code,'responseMs':round((time.monotonic()-start)*1000),'error':None,'redirects':redirects,'certificate':cert,'finalUrl':current}
             finally:
                 conn.close()
     except ssl.SSLError:
@@ -90,7 +90,7 @@ def probe(target):
     except TimeoutError: error='timeout'
     except PolicyError: error='policy'
     except (OSError,http.client.HTTPException): error='connection'
-    return {'httpStatus':None,'responseMs':None,'error':error,'redirects':redirects,'certificate':cert}
+    return {'httpStatus':None,'responseMs':None,'error':error,'redirects':redirects,'certificate':cert,'finalUrl':None}
 
 def classify(result,target):
     code=result['httpStatus']; error=result['error']

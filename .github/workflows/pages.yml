@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   monitor:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.repository == 'teamprotofelix/MOIP_Gateway') || (github.event_name == 'workflow_dispatch' && inputs.observe && (github.repository == 'teamprotofelix/MOIP_Gateway' || github.repository == 'teamprotofelix/MOIP_Gateway_PR')))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.repository == 'teamprotofelix/MOIP_Gateway') || (github.event_name == 'push' && github.repository == 'teamprotofelix/MOIP_Gateway_PR' && contains(github.event.head_commit.message, '[observe-preview]')) || (github.event_name == 'workflow_dispatch' && inputs.observe && (github.repository == 'teamprotofelix/MOIP_Gateway' || github.repository == 'teamprotofelix/MOIP_Gateway_PR')))
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:

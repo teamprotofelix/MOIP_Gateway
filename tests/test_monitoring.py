@@ -42,7 +42,7 @@ class ObservatoryTests(unittest.TestCase):
         with patch('tools.monitor.probe',return_value=failure) as p: self.assertEqual(monitor.observe(self.target,p)['attempts'],2)
     def row(self,h,status):
         at=f'2026-01-01T{h:02}:17:00+00:00'
-        row=dict(monitorId=self.target['monitorId'],observedAt=at,status=status,attempts=2 if status=='unavailable' else 1,httpStatus=503 if status=='unavailable' else 200,responseMs=100,error=None,redirects=0,certificate=dict(state='unknown',expiresAt=None,issuer=None))
+        row=dict(monitorId=self.target['monitorId'],observedAt=at,status=status,attempts=2 if status=='unavailable' else 1,httpStatus=503 if status=='unavailable' else 200,responseMs=100,error=None,redirects=0,finalUrl=self.target['endpoint'],certificate=dict(state='unknown',expiresAt=None,issuer=None))
         return dict(id=at[:13],at=at,rows=[row])
     def test_incidents_and_gap(self):
         d=M.empty('preview')
@@ -58,6 +58,10 @@ class ObservatoryTests(unittest.TestCase):
         bad=copy.deepcopy(d);bad['runs'][0]['rows']*=2
         with self.assertRaises(ValueError):M.validate(bad,'preview',self.targets)
         with self.assertRaises(ValueError):M.validate(d,'production',self.targets)
+    def test_certificate_and_allowed_redirect(self):
+        cert={'notAfter':'Jan  2 00:00:00 2027 GMT','issuer':((('commonName','Example CA'),),)}
+        self.assertEqual(monitor.certificate(cert)['expiresAt'],'2027-01-02T00:00:00+00:00')
+        self.assertEqual(monitor.allowed_redirect('https://example.org/path','https://example.org/path','/path/'),'https://example.org/path/')
     def test_worker_stable_across_data_updates(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);d=M.empty('preview');M.append(d,self.row(0,'reachable'));M.write(p/'data.json',d)

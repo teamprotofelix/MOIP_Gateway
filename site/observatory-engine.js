@@ -6,7 +6,7 @@ const validTime=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const freshness=(at,now=Date.now())=>{if(!validTime(at)||Date.parse(at)>now)return 'not_checked';const age=now-Date.parse(at);return age<=7200000?'fresh':age<=21600000?'delayed':'stale';};
 function validate(d,config,now=Date.now()){
- const ids=new Set(config.targets.map(t=>t.monitorId)),check=(c)=>{if(!c)throw Error('Invalid observation snapshot');};
+ const ids=new Set(config.targets.map(t=>t.monitorId)),targets=new Map(config.targets.map(t=>[t.monitorId,t])),check=(c)=>{if(!c)throw Error('Invalid observation snapshot');};
  check(d&&d.schemaVersion===1&&d.environment===config.environment&&Array.isArray(d.runs)&&d.runs.length<=768&&Array.isArray(d.incidents)&&d.incidents.length<=20000&&Array.isArray(d.daily)&&d.daily.length<=45500);
  let prev=-Infinity;const slots=new Set();
  for(const run of d.runs){
@@ -16,6 +16,7 @@ function validate(d,config,now=Date.now()){
    check(r&&ids.has(r.monitorId)&&!seen.has(r.monitorId)&&validTime(r.observedAt)&&Date.parse(r.observedAt)<=now&&Math.abs(Date.parse(r.observedAt)-prev)<=600000&&states.includes(r.status)&&integer(r.attempts,1,2)&&integer(r.redirects,0,5)&&(r.httpStatus===null||integer(r.httpStatus,100,599))&&(r.responseMs===null||integer(r.responseMs,0,10000))&&[null,'tls','dns','timeout','policy','connection'].includes(r.error));
    check(r.certificate&&['verified','unknown','error'].includes(r.certificate.state)&&(r.certificate.state==='verified'?validTime(r.certificate.expiresAt):r.certificate.expiresAt===null)&&(r.certificate.issuer===null||typeof r.certificate.issuer==='string'&&r.certificate.issuer.length<=240));
    check(!success(r.status)||(r.httpStatus>=200&&r.httpStatus<300&&r.responseMs!==null&&r.error===null));
+   check(r.finalUrl===null||typeof r.finalUrl==='string'&&r.finalUrl.replace(/\/+$/,'')===targets.get(r.monitorId).endpoint?.replace(/\/+$/,''));
    seen.add(r.monitorId);
   }
  }

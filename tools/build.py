@@ -9,8 +9,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:
-    from . import registry
+    from . import pages, registry
 else:
+    import pages
     import registry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ DIST = ROOT / 'dist'
 PRODUCTION = 'https://moip.ai.kr'
 PREVIEW = 'https://gateway-pr.moip.ai.kr'
 LOCAL_HOSTS = {'moip.ai.kr', 'www.moip.ai.kr', 'gateway-pr.moip.ai.kr'}
-REQUIRED = ('index.html', 'quality.html', '404.html', 'manifest.json', 'sw.js', 'register-sw.js')
+REQUIRED = ('index.html', 'quality.html', '404.html', 'status.html', 'manifest.json', 'sw.js', 'register-sw.js')
 CSS_URL = re.compile(r"""url\(\s*["']?([^"'()]+?)["']?\s*\)""", re.I)
 INLINE_STYLE = re.compile(r'<style\b[^>]*>(.*?)</style\s*>', re.I | re.S)
 
@@ -89,7 +90,8 @@ def check(site):
 def build(site=SITE, dist=DIST, *, preview=False):
     catalog = registry.load_registry(site)
     services = catalog['services']
-    pages = registry.render_pages(site, services)
+    origin = PREVIEW if preview else PRODUCTION
+    rendered = dict(pages.render_pages(site, services, origin=origin, preview=preview))
     markdown = registry.render_markdown(services)
     if registry.SERVICE_DOC.read_text(encoding='utf-8') != markdown:
         raise ValueError('Service directory is out of date. Run python tools/build.py --update-service-docs')
@@ -98,20 +100,16 @@ def build(site=SITE, dist=DIST, *, preview=False):
         shutil.rmtree(dist)
     shutil.copytree(site, dist, ignore=shutil.ignore_patterns('CNAME', '.git', '__pycache__'))
     (dist / '.nojekyll').touch()
-    pages['status.html'] = registry.render_status(services)
-    for name, page in pages.items():
-        (dist / name).write_text(page, encoding='utf-8')
+    for name, html in rendered.items():
+        page = dist / name
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(html, encoding='utf-8')
     api = dist / 'api'
     api.mkdir(exist_ok=True)
     (api / 'services.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (dist / 'services.md').write_text(markdown, encoding='utf-8')
 
     if preview:
-        for name in pages:
-            page = dist / name
-            html = page.read_text(encoding='utf-8').replace(PRODUCTION + '/', PREVIEW + '/')
-            html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>', 1)
-            page.write_text(html, encoding='utf-8')
         manifest = dist / 'manifest.json'
         data = json.loads(manifest.read_text(encoding='utf-8'))
         data.update(name='MOIP Gateway 검토', short_name='MOIP 검토')

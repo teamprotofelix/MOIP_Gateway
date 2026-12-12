@@ -5,7 +5,6 @@ import unittest
 from pathlib import Path
 
 from tools.build import PREVIEW, SITE, build
-from tools import registry
 
 
 class BuildTests(unittest.TestCase):
@@ -19,13 +18,12 @@ class BuildTests(unittest.TestCase):
         preview = self.root / 'preview'
         build(dist=production)
         build(dist=preview, preview=True)
-        for page in ('index.html', 'quality.html', 'status.html'):
+        for page in ('index.html', 'quality.html', 'status.html', 'en/index.html', 'ja/quality.html'):
             live_html = (production / page).read_text()
             review_html = (preview / page).read_text()
             self.assertNotIn('noindex', live_html)
             self.assertIn('content="noindex, nofollow"', review_html)
-            if page != 'status.html':
-                self.assertIn(PREVIEW, review_html)
+            self.assertIn(PREVIEW, review_html)
             self.assertNotIn(PREVIEW, live_html)
         self.assertEqual(json.loads((preview / 'version.json').read_text())['environment'], 'preview')
         self.assertEqual(json.loads((production / 'version.json').read_text())['environment'], 'production')

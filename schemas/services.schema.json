@@ -29,13 +29,17 @@
       "additionalProperties": false,
       "required": [
         "ko",
-        "en"
+        "en",
+        "ja"
       ],
       "properties": {
         "ko": {
           "$ref": "#/$defs/text"
         },
         "en": {
+          "$ref": "#/$defs/text"
+        },
+        "ja": {
           "$ref": "#/$defs/text"
         }
       }

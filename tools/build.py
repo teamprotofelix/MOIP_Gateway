@@ -9,11 +9,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:
-    from . import pages, registry, navigator
+    from . import pages, registry, navigator, ecosystem
 else:
     import pages
     import registry
     import navigator
+    import ecosystem
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -121,6 +122,7 @@ def build(site=SITE, dist=DIST, *, preview=False):
         encoding='utf-8',
     )
     navigator.write_data(dist, services, pages.load_locales())
+    ecosystem.write_data(dist, services, pages.load_locales())
     check(dist)
     worker = dist / 'sw.js'
     files = sorted(path for path in dist.rglob('*') if path.is_file())

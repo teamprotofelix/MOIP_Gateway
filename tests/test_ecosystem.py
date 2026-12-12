@@ -31,3 +31,10 @@ class EcosystemTests(unittest.TestCase):
         d=copy.deepcopy(self.data);d['relations'][0]['target']='domain:unknown'
         m=copy.deepcopy(self.meta);m['snapshotSha256']=ecosystem.digest(ecosystem.canonical(d))
         with self.assertRaises(ValueError): ecosystem.validate(d,self.mappings,m,self.services)
+    def test_display_translation_completeness(self):
+        translations=ecosystem.display_data(self.data)
+        self.assertEqual(len(translations),len(self.data['services']))
+    def test_stale_verified_url_rejected(self):
+        gateway=copy.deepcopy(self.services)
+        next(s for s in gateway if s['id']=='quality')['url']='https://example.invalid/'
+        with self.assertRaises(ValueError):ecosystem.validate(self.data,self.mappings,self.meta,gateway)

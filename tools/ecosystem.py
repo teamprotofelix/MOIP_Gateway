@@ -82,11 +82,24 @@ def validate(data,mappings,meta,services):
 def load(services,directory=ROOT/'registry'):
     return validate(*(read(directory/n) for n in ('ecosystem.json','ecosystem-mappings.json','ecosystem-snapshot.json')),services)
 
+def display_data(data):
+    items=read(ROOT/'registry/ecosystem-display.json')
+    translations=items['translations']
+    if items['schemaVersion']!=1 or set(translations)!={s['id'] for s in data['services']}:
+        raise ValueError('Display translation IDs differ from snapshot')
+    for row in translations.values():
+        if set(row)!={'ja','en'} or set(row['ja'])!={'name','description'} or set(row['en'])!={'description'} or not all(isinstance(v,str) and v.strip() for x in row.values() for v in x.values()):
+            raise ValueError('Incomplete display translation')
+    return translations
+
 def write_data(dist,services,locales):
     data,mappings,_=load(services)
     ids={s['id']:s for s in data['services']}
     verified={m['gatewayServiceId']:ids[m['ecosystemServiceId']]['domains'] for m in mappings['mappings'] if m['mappingStatus']=='verified'}
-    (dist/'ecosystem-data.js').write_text('globalThis.MOIP_ECOSYSTEM = '+json.dumps({'verified':verified},ensure_ascii=True)+';\n',encoding='utf-8')
+    translations=display_data(data)
+    mapped={m['ecosystemServiceId'] for m in mappings['mappings']}
+    extra=[{'id':s['id'],'domains':s['domains'],'status':s['status'],'title':{**s['name'],'ja':translations[s['id']]['ja']['name']}} for s in data['services'] if s['id'] not in mapped and s['status']!='paused']
+    (dist/'ecosystem-data.js').write_text('globalThis.MOIP_ECOSYSTEM = '+json.dumps({'verified':verified,'extra':extra},ensure_ascii=True)+';\n',encoding='utf-8')
 
 def link(url,label,external=True):
     attr=' target="_blank" rel="noopener noreferrer"' if external else ''
@@ -104,12 +117,12 @@ def render(data,mappings,meta,services,intents,lang,msg,prefix):
         return f'<div class="eco-map">{graph_svg}<span class="eco-hub">MOIP Gateway</span>{buttons}</div>'
     actions=link(prefix+'/ecosystem.html',msg['ecoOverview'],False)+link('https://ecosystem.moip.ai.kr/',msg['ecoExplorer'])+link(SOURCE,'GitHub')
     home=f'<section class="wrap section" id="ecosystem"><h2>{escape(msg["ecosystemTitle"])}</h2><p>{escape(msg["ecosystemDescription"])}</p>{graph(True)}<p class="muted">{escape(msg["ecoDisclaimer"])}</p><div class="actions">{actions}</div></section>'
+    translations=display_data(data)
     cards=[]
     for s in data['services']:
         gid=verified.get(s['id'])
-        title=gw[gid]['title'][lang] if gid else s['name'].get(lang,s['name']['en'])
-        desc=gw[gid]['description'][lang] if gid else s['summaryKo']
-        if not gid and lang!='ko': desc=msg['ecoOriginal']+': '+desc
+        title=s['name'][lang] if lang in s['name'] else translations[s['id']]['ja']['name']
+        desc=s['summaryKo'] if lang=='ko' else translations[s['id']][lang]['description']
         badges=' · '.join(names[d] for d in s['domains'])
         stage=msg['ecoStage.'+s['status']]
         links=link(gw[gid]['url'] if gid else s['url'],msg['open'])
@@ -121,7 +134,7 @@ def render(data,mappings,meta,services,intents,lang,msg,prefix):
                     break
         links+=link(s['sourceUrl'],msg['ecoSource'])
         tags=' '.join(s['domains'])
-        cards.append(f'<article class="service-card eco-card" data-ecosystem-id="{escape(s["id"])}" data-eco-domains="{escape(tags)}"><div class="card-body"><h3>{escape(title)}</h3><p>{escape(desc)}</p><p class="muted">{escape(badges)} · {escape(stage)} · {escape(msg["ecoAccess"])} · {escape(msg["ecoHealth"])}</p><div class="actions">{links}</div></div></article>')
+        cards.append(f'<article class="service-card eco-card" id="service-{escape(s["id"])}" data-ecosystem-id="{escape(s["id"])}" data-eco-domains="{escape(tags)}"><div class="card-body"><h3>{escape(title)}</h3><p>{escape(desc)}</p><p class="muted">{escape(badges)} · {escape(stage)} · {escape(msg["ecoAccess"])} · {escape(msg["ecoHealth"])}</p><div class="actions">{links}</div></div></article>')
     areas=''.join(f'<li id="area-{d}"><strong>{escape(names[d])}</strong> — {escape(msg["ecoRole."+d])}</li>' for d in DOMAINS)
     platforms=[]
     for key,href in [('gateway',prefix+'/'),('eqai','https://eqai.moip.ai.kr/'),('ecosystem','https://ecosystem.moip.ai.kr/'),('hq',HQ),('peq','https://peqrule.moip.ai.kr/'),('marie','https://agent.moip.ai.kr/')]:
@@ -131,8 +144,9 @@ def render(data,mappings,meta,services,intents,lang,msg,prefix):
     for e in data['relations']:
         if e['predicate']=='belongs_to': continue
         a,b=(by_id[e[k][8:]] for k in ('source','target'))
-        label=lambda s:s['name'].get(lang,s['name']['en'])
+        label=lambda s:s['name'].get(lang,translations[s['id']]['ja']['name'])
         relation_rows.append(f'<li>{escape(label(a))} → {escape(label(b))}: {escape(msg["ecoRelation."+e["predicate"]])} ({escape(msg["ecoRegistered"])}) {link(e["reference"],msg["ecoSource"])}</li>')
+    hq_intro={'ko':'AI와 코딩을 탐구 도구로 활용하는 범학문적 연구·창작팀입니다. HQ는 대표 연구 본부이고 protofelix.moip.ai.kr은 독립 AI 공동창조 연구 프로젝트입니다.','en':'A transdisciplinary research and creation team using AI and code as tools for inquiry. HQ is the research headquarters; protofelix.moip.ai.kr is a separate human–AI co-creation research project.','ja':'AIとコーディングを探究の道具とする分野横断型の研究・創作チームです。HQは研究本部であり、protofelix.moip.ai.krは独立したAI共同創造研究プロジェクトです。'}[lang]
     roadmap=' · '.join(['v0.2 Structured Knowledge','v0.3 Explorer','v0.4 Knowledge Intelligence','v0.5 Connected Intelligence','v0.6 Knowledge Reasoning','v0.7 Collaborative Intelligence','v0.8 Contextual Intelligence','v0.9 Adaptive Intelligence','v1.0 Ambient AI Ecosystem'])
-    overview=f'<section class="wrap section"><h1>{escape(msg["ecosystemTitle"])}</h1><p>{escape(msg["ecosystemDescription"])}</p><h2>{escape(msg["ecoPlatforms"])}</h2><div class="card-grid">{"".join(platforms)}</div><h2>Living Ecosystem Map</h2><p>{escape(msg["ecoDisclaimer"])}</p>{graph()}<ul class="eco-areas">{areas}</ul><p><a class="button" href="#all-areas" data-eco-select="all">{escape(msg["all"])}</a></p><p id="eco-selection" role="status" aria-live="polite"></p><div id="all-areas" class="card-grid">{"".join(cards)}</div><h2 class="eco-heading">{escape(msg["ecoRelations"])}</h2><ul>{"".join(relation_rows)}</ul><h2 class="eco-heading">{escape(msg["ecoResearch"])}</h2><p>{escape(msg["ecoResearchNote"])}</p><div class="actions">{link(HQ,"TeamProtoFelix HQ")}{link("https://github.com/teamprotofelix/teamprotofelix.github.io","GitHub")}{link(prefix+"/navigator.html",msg["navigator"],False)}</div><h2 class="eco-heading">EQAI Ecosystem · {escape(meta["ecosystemVersion"])}</h2><p>{escape(roadmap)}</p><div class="actions">{link("https://ecosystem.moip.ai.kr/",msg["ecoExplorer"])}{link(SOURCE,"GitHub")}</div><h2 class="eco-heading">{escape(msg["ecoSource"])}</h2><p>{escape(msg["ecoHashNote"])}</p><p>Commit: <code class="eco-hash">{escape(meta["sourceCommit"])}</code></p><p>SHA-256: <code class="eco-hash">{escape(meta["snapshotSha256"])}</code></p><p>{escape(meta["createdOn"])} · {meta["serviceCount"]} services · {meta["relationCount"]} relations</p>{link(SOURCE+"/tree/"+meta["sourceCommit"],msg["ecoSource"])}</section>'
+    overview=f'<section class="wrap section"><h1>{escape(msg["ecosystemTitle"])}</h1><p>{escape(msg["ecosystemDescription"])}</p><h2>{escape(msg["ecoPlatforms"])}</h2><div class="card-grid">{"".join(platforms)}</div><h2>Living Ecosystem Map</h2><p>{escape(msg["ecoDisclaimer"])}</p>{graph()}<ul class="eco-areas">{areas}</ul><p><a class="button" href="#all-areas" data-eco-select="all">{escape(msg["all"])}</a></p><p id="eco-selection" role="status" aria-live="polite"></p><div id="all-areas" class="card-grid">{"".join(cards)}</div><h2 class="eco-heading">{escape(msg["ecoRelations"])}</h2><ul>{"".join(relation_rows)}</ul><h2 class="eco-heading">{escape(msg["ecoResearch"])}</h2><p>{escape(msg["ecoResearchNote"])}</p><div class="eco-hq"><img src="/TPFlogo.jpg" width="80" alt=""><p>{escape(hq_intro)}</p></div><div class="actions">{link(HQ,"TeamProtoFelix HQ")}{link("https://github.com/teamprotofelix/teamprotofelix.github.io","GitHub")}{link(prefix+"/navigator.html",msg["navigator"],False)}</div><h2 class="eco-heading">EQAI Ecosystem · {escape(meta["ecosystemVersion"])}</h2><p>{escape(roadmap)}</p><div class="actions">{link("https://ecosystem.moip.ai.kr/",msg["ecoExplorer"])}{link(SOURCE,"GitHub")}</div><h2 class="eco-heading">{escape(msg["ecoSource"])}</h2><p>{escape(msg["ecoHashNote"])}</p><p>Commit: <code class="eco-hash">{escape(meta["sourceCommit"])}</code></p><p>SHA-256: <code class="eco-hash">{escape(meta["snapshotSha256"])}</code></p><p>{escape(meta["createdOn"])} · {meta["serviceCount"]} services · {meta["relationCount"]} relations</p>{link(SOURCE+"/tree/"+meta["sourceCommit"],msg["ecoSource"])}</section>'
     return home,overview

@@ -80,6 +80,12 @@
     const areas=[...new Set(out.recommendations.flatMap(x=>eco[x.id]||[]))];
     $('nav-eco').hidden=!areas.length;
     $('nav-eco-links').replaceChildren(...areas.map(ecoLink));
+    const extras=(globalThis.MOIP_ECOSYSTEM?.extra||[]).filter(s=>s.domains.some(d=>areas.includes(d))).slice(0,6);
+    $('nav-eco-services').replaceChildren(...extras.map(s=>{
+      const a=el('a',s.title[lang]+' · '+t('ecoStage.'+s.status),'button');
+      a.href=(lang==='ko'?'':'/'+lang)+'/ecosystem.html#service-'+s.id;
+      return a;
+    }));
     $('nav-hint').textContent=out.recommendations.length?t('navRuleNote'):t('navChoose');
     $('nav-count').textContent=out.results.length?t('navCount')+': '+out.results.length:t('noResults');
     $('nav-workflows').replaceChildren();

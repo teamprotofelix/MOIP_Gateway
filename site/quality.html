@@ -455,20 +455,6 @@
         }
         .badge-live { background: rgba(16, 185, 129, 0.9); color: #fff; }
         .badge-beta { background: rgba(251, 191, 36, 0.95); color: #1c1917; }
-        .badge-new { background: linear-gradient(135deg, #00E5FF, #A78BFA); color: #041016; }
-        .badge-event { background: rgba(255, 215, 0, 0.95); color: #1c1917; }
-        .badge-paused {
-            background: rgba(100, 116, 139, 0.95);
-            color: #f8fafc;
-            border: 1px solid rgba(226, 232, 240, 0.35);
-        }
-        .service-card[data-status="paused"] {
-            opacity: 0.92;
-        }
-        .service-card[data-status="paused"] .service-thumb {
-            filter: grayscale(0.25);
-        }
-
         .service-body {
             padding: 1.1rem 1.15rem 1.25rem;
             display: flex;
@@ -854,9 +840,6 @@
             <button type="button" class="filter-btn" data-filter="diagnosis" aria-pressed="false">
                 <span class="i18n-block-ko">진단 지원</span><span class="i18n-block-en">Diagnosis</span>
             </button>
-            <button type="button" class="filter-btn" data-filter="lab" aria-pressed="false">
-                <span class="i18n-block-ko">실험·컨테스트</span><span class="i18n-block-en">Lab</span>
-            </button>
             <button type="button" class="filter-btn" data-filter="model" aria-pressed="false">
                 <span class="i18n-block-ko">오픈 모델</span><span class="i18n-block-en">Open Model</span>
             </button>
@@ -899,8 +882,8 @@
                     <span class="i18n-block-en">Choose a goal</span>
                 </h3>
                 <p>
-                    <span class="i18n-block-ko">일일 브리핑, 사례 관리, 진단 지원, 실험·컨테스트, 오픈 모델 중 오늘 필요한 일을 고릅니다.</span>
-                    <span class="i18n-block-en">Pick daily briefing, case management, diagnosis support, lab/contest, or open models.</span>
+                    <span class="i18n-block-ko">사례 관리, 진단 지원, 오픈 모델 중 오늘 필요한 일을 고릅니다.</span>
+                    <span class="i18n-block-en">Choose case management, diagnosis support, or open models.</span>
                 </p>
             </article>
             <article class="step-card">
@@ -938,8 +921,8 @@
                     <span class="i18n-block-en"> Examiner / QA officer</span>
                 </h3>
                 <p>
-                    <span class="i18n-block-ko">오늘의 심사품질 → 진단관 지원 AI → 청구범위 리뷰 순으로 업무 루프를 구성하세요.</span>
-                    <span class="i18n-block-en">Start with Daily Quality → Diagnosis AI → Claims Review.</span>
+                    <span class="i18n-block-ko">진단관 지원 AI와 청구범위 리뷰를 활용해 업무를 점검하세요.</span>
+                    <span class="i18n-block-en">Use Diagnosis AI and Claims Review to cross-check your work.</span>
                 </p>
                 <a href="https://quality.moip.ai.kr" target="_blank" rel="noopener noreferrer">
                     <span class="i18n-block-ko">진단관 지원 AI 열기 →</span>
@@ -952,12 +935,12 @@
                     <span class="i18n-block-en"> Research & learning</span>
                 </h3>
                 <p>
-                    <span class="i18n-block-ko">AI 컨테스트와 오픈 모델로 실험하고, 사례 관리 시스템으로 인사이트를 축적하세요.</span>
-                    <span class="i18n-block-en">Explore the AI Contest and Open Model, then capture insights in Case Management.</span>
+                    <span class="i18n-block-ko">오픈 모델로 실험하고, 사례 관리 시스템에 인사이트를 정리하세요.</span>
+                    <span class="i18n-block-en">Explore the open model, then capture insights in Case Management.</span>
                 </p>
-                <a href="https://moip.ai.kr/contest/" target="_blank" rel="noopener noreferrer">
-                    <span class="i18n-block-ko">AI 컨테스트 열기 →</span>
-                    <span class="i18n-block-en">Open AI Contest →</span>
+                <a href="https://lulu.moip.ai.kr" target="_blank" rel="noopener noreferrer">
+                    <span class="i18n-block-ko">오픈 모델 열기 →</span>
+                    <span class="i18n-block-en">Explore the open model →</span>
                 </a>
             </article>
             <article class="role-card">
@@ -966,12 +949,12 @@
                     <span class="i18n-block-en"> First visit</span>
                 </h3>
                 <p>
-                    <span class="i18n-block-ko">「오늘의 심사품질」로 센터 분위기를 파악한 뒤, 관심 서비스 카드를 탐색해 보세요.</span>
-                    <span class="i18n-block-en">Start with Daily Examination Quality, then browse service cards that match your interest.</span>
+                    <span class="i18n-block-ko">서비스 목록에서 관심 분야를 선택하고 관련 도구를 찾아보세요.</span>
+                    <span class="i18n-block-en">Browse the service directory to find tools that match your interests.</span>
                 </p>
-                <a href="https://moip.ai.kr/notice" target="_blank" rel="noopener noreferrer">
-                    <span class="i18n-block-ko">오늘의 심사품질 열기 →</span>
-                    <span class="i18n-block-en">Open Daily Quality →</span>
+                <a href="#services">
+                    <span class="i18n-block-ko">서비스 목록 보기 →</span>
+                    <span class="i18n-block-en">Browse services →</span>
                 </a>
             </article>
         </div>
@@ -1210,29 +1193,10 @@
             // Mark hub visit for opening journey
             try { localStorage.setItem('moip_visited_hub', '1'); } catch (e) {}
 
-            // 배지 정렬: 운영 중 → 베타 → 이벤트(컨테스트) → 휴면/일시정지
-            // (요청: 특실 검색 에이전트 다음에 컨테스트 배치)
-            const BADGE_ORDER = { live: 0, beta: 1, event: 2, new: 2, paused: 3 };
+            const BADGE_ORDER = { live: 0, beta: 1 };
 
             const SERVICES = [
                 // ----- 운영 중 -----
-                {
-                    id: 'notice',
-                    category: 'daily',
-                    href: 'https://moip.ai.kr/notice',
-                    img: 'notice.jpg',
-                    badge: 'live',
-                    badgeKo: '운영 중',
-                    badgeEn: 'Live',
-                    titleKo: '오늘의 심사품질',
-                    titleEn: 'Daily Examination Quality',
-                    enLabel: 'Daily Briefing',
-                    descKo: '일일 심사품질 이슈와 브리핑을 확인합니다.',
-                    descEn: 'Daily examination-quality issues and briefings.',
-                    audienceKo: '전체',
-                    audienceEn: 'Everyone',
-                    keywords: 'notice daily 공지 브리핑 오늘의'
-                },
                 {
                     id: 'cases',
                     category: 'daily',
@@ -1336,67 +1300,11 @@
                     audienceEn: 'Patent practice',
                     keywords: 'prompt manager pm 특실심사 프롬프트 특허 실용신안'
                 },
-                // ----- 이벤트 -----
-                {
-                    id: 'contest',
-                    category: 'lab',
-                    href: 'https://moip.ai.kr/contest/',
-                    img: 'contestlogo.jpg',
-                    badge: 'event',
-                    badgeKo: '이벤트',
-                    badgeEn: 'Event',
-                    titleKo: '심사품질연구회 AI 컨테스트',
-                    titleEn: 'AI Contest',
-                    enLabel: 'Idea Store',
-                    descKo: '심사·일상 아이디어 출품작 앱스토어. 브레인스토밍용 정적 프로토타입을 모았습니다.',
-                    descEn: 'App-store of exam & everyday idea prototypes for brainstorming.',
-                    audienceKo: '연구·학습',
-                    audienceEn: 'Research & learning',
-                    keywords: 'contest ai 컨테스트 실험 아이디어 앱스토어'
-                },
-                // ----- 휴면 / 일시정지 -----
-                {
-                    id: 'welcomebot',
-                    category: 'daily',
-                    href: 'https://moip.ai.kr/welcomebot',
-                    img: 'welcomebotlogo.jpg',
-                    badge: 'paused',
-                    badgeKo: '휴면',
-                    badgeEn: 'Paused',
-                    titleKo: '안녕봇',
-                    titleEn: 'Welcome Bot',
-                    enLabel: 'Internal Notice',
-                    descKo: '심사품질 안내 챗봇. 현재 내부망으로 이전되어 공개망에서는 휴면 상태입니다.',
-                    descEn: 'Quality welcome bot—migrated to internal network (public pause).',
-                    audienceKo: '전체',
-                    audienceEn: 'Everyone',
-                    keywords: 'welcome 안녕봇 휴면 내부망'
-                },
-                {
-                    id: 'trademarkbot',
-                    category: 'diagnosis',
-                    href: 'https://moip.ai.kr/trademarkbot/',
-                    img: 'trademarkbotlogo.jpg',
-                    badge: 'paused',
-                    badgeKo: '일시정지',
-                    badgeEn: 'Paused',
-                    titleKo: '상표·디자인 비교봇',
-                    titleEn: 'Trademark & Design Compare',
-                    enLabel: 'TM / Design',
-                    descKo: '상표·디자인 심사 비교 분석 서비스. 현재 일시정지 상태입니다.',
-                    descEn: 'Trademark & design comparison for examination—currently paused.',
-                    audienceKo: '상표·디자인',
-                    audienceEn: 'TM & Design',
-                    keywords: 'trademark design 상표 디자인 비교봇 일시정지'
-                }
             ];
 
             const badgeClass = {
                 live: 'badge-live',
-                beta: 'badge-beta',
-                new: 'badge-new',
-                event: 'badge-event',
-                paused: 'badge-paused'
+                beta: 'badge-beta'
             };
 
             function isExternal(href) {
@@ -1610,5 +1518,6 @@
             });
         })();
     </script>
+<script src="register-sw.js" defer></script>
 </body>
 </html>

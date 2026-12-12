@@ -1,54 +1,63 @@
-const CACHE_NAME = 'moip-gateway-v4';
-const urlsToCache = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/quality.html',
-  '/404.html',
-  '/images/portal_hero.jpg',
-  '/images/eqai_card.jpg',
-  '/images/peqrule_card.jpg',
-  '/images/agent_card.jpg',
-  '/icons/moip-ai-192.png',
-  '/icons/moip-ai-512.png'
-];
+// The static build replaces these values with the revision and validated local files.
+const REVISION = '__GATEWAY_REVISION__';
+const PRECACHE_FILES = __GATEWAY_PRECACHE__;
 
-// 설치 이벤트: 정적 자원 캐싱
+const scope = new URL(self.registration.scope);
+const CACHE_PREFIX = `moip-gateway:${scope.pathname}:`;
+const CACHE_NAME = CACHE_PREFIX + REVISION;
+const precacheURLs = PRECACHE_FILES.map(file => new URL(file, scope).href);
+const precache = new Set(precacheURLs);
+
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(precacheURLs.map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
-// fetch 이벤트: 네트워크 우선, 실패 시 캐시 폴백
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        // 네트워크 성공: 캐시를 업데이트하지만 응답은 그대로 반환
-        const responseClone = response.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(event.request, responseClone);
-        });
-        return response;
-      })
-      .catch(() => {
-        // 네트워크 실패: 캐시에서 찾기
-        return caches.match(event.request);
-      })
-  );
-});
-
-// 오래된 캐시 삭제 (버전 업데이트 시)
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.filter(name => name !== CACHE_NAME)
-          .map(name => caches.delete(name))
-      );
-    }).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const oldCaches = (await caches.keys()).filter(name =>
+      (name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME) ||
+      (scope.pathname === '/' && name === 'moip-gateway-v4')
+    );
+    await Promise.all(oldCaches.map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || request.headers.has('range') ||
+      url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) {
+    return;
+  }
+
+  // Opening parameters change page behavior, but the HTML is identical.
+  if (request.mode === 'navigate') url.search = '';
+  const key = url.href === scope.href ? new URL('index.html', scope).href : url.href;
+  if (!precache.has(key) && request.mode !== 'navigate') return;
+
+  event.respondWith(networkFirst(request, key));
+});
+
+async function networkFirst(request, key) {
+  let response;
+  try {
+    response = await fetch(request);
+    if (response.status < 500 || !precache.has(key)) return response;
+  } catch {
+    // On a network failure only the active release's local files are eligible.
+  }
+
+  if (precache.has(key)) {
+    const cached = await caches.match(key, { cacheName: CACHE_NAME });
+    if (cached) return cached;
+  }
+  return response || new Response('오프라인 상태입니다. 연결을 확인한 뒤 다시 시도해 주세요.', {
+    status: 503,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}

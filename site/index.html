@@ -1032,14 +1032,6 @@
 <div class="footer-bottom">© 2026 moip.ai.kr · AI Examination Quality Gateway</div>
 </div>
 </footer>
-<script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/sw.js").catch(function (error) {
-          console.warn("Service Worker registration failed:", error);
-        });
-      });
-    }
-  </script>
+<script src="register-sw.js" defer></script>
 </body>
 </html>

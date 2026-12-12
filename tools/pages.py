@@ -9,12 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = {'ko': '한국어', 'en': 'English', 'ja': '日本語'}
 PAGES = {
     'index': ('indexTitle', 'indexDescription'),
+    'navigator': ('navigatorTitle', 'navigatorDescription'),
     'quality': ('qualityTitle', 'qualityDescription'),
     'status': ('statusTitle', 'statusDescription'),
     '404': ('missingTitle', 'missingDescription'),
 }
-NAVIGATION = {'index': 'home', 'quality': 'directory', 'status': 'status'}
-PAGE_BLOCKS = {'index': ('home', 'research'), 'quality': ('directory',),
+NAVIGATION = {'index': 'home', 'navigator': 'navigator', 'quality': 'directory', 'status': 'status'}
+PAGE_BLOCKS = {'navigator': (), 'index': ('home', 'research'), 'quality': ('directory',),
                'status': ('status',), '404': ('404',)}
 TOKEN = re.compile(r'\{\{([^{}]+)\}\}')
 

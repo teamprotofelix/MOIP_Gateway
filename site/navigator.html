@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="/navigator.css">
+<section class="intro"><div class="wrap"><p>Intelligent Service Navigator · From Mission to Intelligence</p><h1>{{t:navigatorTitle}}</h1><p>{{t:navigatorDescription}}</p></div></section>
+<section class="wrap section" id="navigator">
+<noscript><p>{{t:navNoScript}} <a href="{{page:quality}}">{{t:directory}}</a></p></noscript>
+<div id="nav-app" hidden>
+<form id="nav-form" class="nav-form" role="search">
+<label for="nav-query">{{t:navQuery}}</label>
+<div class="nav-input"><input id="nav-query" type="search" maxlength="512" autocomplete="off" placeholder="{{t:navPlaceholder}}"><button class="button primary" type="submit">{{t:search}}</button><button class="button" id="nav-reset" type="button">{{t:navReset}}</button></div>
+</form>
+<h2>{{t:navMissions}}</h2><div id="nav-intents" class="mission-grid"></div>
+<h2 id="nav-recommend-title">{{t:navRecommendations}}</h2>
+<p id="nav-hint" class="muted"></p><div id="nav-recommend" class="card-grid"></div>
+<h2>{{t:navWorkflow}}</h2><p class="muted">{{t:navWorkflowNote}}</p><div id="nav-workflows"></div>
+<h2>{{t:navAll}}</h2>
+<div class="nav-input"><label for="nav-category">{{t:category}}</label><select id="nav-category"><option value="all">{{t:all}}</option></select></div>
+<p id="nav-count" role="status" aria-live="polite"></p><div id="nav-results" class="card-grid"></div>
+<h2>{{t:navFavorites}}</h2><div id="nav-favorites" class="quick-list"></div>
+<h2>{{t:navRecent}}</h2><div id="nav-recent" class="quick-list"></div>
+<p class="muted">{{t:navPrivacy}}</p><button class="button" id="nav-clear" type="button">{{t:navClear}}</button>
+<p><a href="{{page:quality}}">{{t:directory}}</a> · <a href="{{page:status}}">{{t:status}}</a></p>
+</div></section>
+<script src="/navigator-data.js" defer></script><script src="/navigator-engine.js" defer></script><script src="/navigator.js" defer></script>

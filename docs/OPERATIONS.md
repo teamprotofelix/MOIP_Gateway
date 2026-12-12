@@ -24,3 +24,5 @@ python -m http.server 8000 --directory dist
 빌드는 배포 파일의 내용으로 서비스 워커 캐시 버전을 계산합니다. 서비스 워커는 배포 파일을 사전 저장하고, 네트워크 장애 시 현재 릴리스에서 해당 파일을 찾아 표시합니다. 외부 서비스의 가용성은 각 사이트에서 확인합니다.
 
 검토 환경만 먼저 되돌리려면 검토 저장소에서 문제가 있는 변경 커밋을 revert하고 배포 결과를 확인합니다. 운영 롤백도 같은 방식으로 운영 저장소의 PR을 통해 진행합니다.
+
+Navigator 변경 후 `python -m unittest discover -s tests` 및 `node --test tests/*.test.cjs`를 실행하고 preview 빌드를 확인합니다. 운영 전환은 별도 승인 후 PR 병합으로 수행합니다.

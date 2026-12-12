@@ -3,7 +3,7 @@
 **AI Examination Quality Gateway · Connect to Futures**
 
 [![Pages](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 
 [웹 서비스 접속](https://moip.ai.kr/) · [서비스 디렉터리](resources/SERVICES.md) · [운영 가이드](docs/OPERATIONS.md) · [마이그레이션](docs/MIGRATION.md)
 
@@ -60,3 +60,7 @@ python -m http.server 8000 --directory dist
 ## 변경 이력 및 문의
 
 [CHANGELOG](CHANGELOG.md) · [Issues](https://github.com/teamprotofelix/MOIP_Gateway/issues) · [원본 저장소](https://github.com/teamprotofelix/teamprotofelix.github.io)
+
+## Intelligent Service Navigator
+
+업무 목적별 로컬 추천 및 전체 서비스 검색을 제공합니다. [설계 및 사용법](docs/NAVIGATOR.md).

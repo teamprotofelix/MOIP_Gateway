@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "intents": [
+    {
+      "id": "diagnosis",
+      "title": {
+        "ko": "심사품질 진단",
+        "en": "Quality diagnosis",
+        "ja": "審査品質診断"
+      },
+      "description": {
+        "ko": "심사품질 진단에 활용할 서비스를 찾습니다.",
+        "en": "Find services for quality diagnosis.",
+        "ja": "審査品質診断に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "심사품질 진단",
+          "심사 품질 평가",
+          "진단관",
+          "심사품질 평가"
+        ],
+        "en": [
+          "examination quality diagnosis",
+          "quality diagnosis",
+          "quality assessment",
+          "diagnosis support"
+        ],
+        "ja": [
+          "審査品質診断",
+          "品質評価",
+          "診断担当"
+        ]
+      },
+      "primaryServices": [
+        "quality"
+      ],
+      "relatedServices": [
+        "eqai",
+        "peq-rule",
+        "eqai-skills",
+        "marie-control"
+      ],
+      "workflow": [
+        "eqai-skills",
+        "eqai",
+        "quality",
+        "peq-rule",
+        "marie-control"
+      ],
+      "priority": 10,
+      "exclude": [
+        "진단 규칙",
+        "진단 스킬",
+        "rule engine",
+        "diagnosis skills",
+        "診断ルール",
+        "診断スキル"
+      ]
+    },
+    {
+      "id": "claims-review",
+      "title": {
+        "ko": "특허청구범위 검토",
+        "en": "Patent claims review",
+        "ja": "特許請求の範囲の確認"
+      },
+      "description": {
+        "ko": "특허청구범위 검토에 활용할 서비스를 찾습니다.",
+        "en": "Find services for patent claims review.",
+        "ja": "特許請求の範囲の確認に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "청구범위 검토",
+          "청구항 검토",
+          "기재불비",
+          "청구범위 작성",
+          "청구항 리뷰"
+        ],
+        "en": [
+          "review patent claims",
+          "claims review",
+          "claim drafting",
+          "claim review",
+          "review claims"
+        ],
+        "ja": [
+          "特許請求の範囲を確認",
+          "請求項の確認",
+          "請求項レビュー",
+          "請求項作成"
+        ]
+      },
+      "primaryServices": [
+        "claims"
+      ],
+      "relatedServices": [
+        "search-agent"
+      ],
+      "workflow": [
+        "claims",
+        "search-agent"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "prior-art",
+      "title": {
+        "ko": "선행기술 검색",
+        "en": "Prior-art search",
+        "ja": "先行技術調査"
+      },
+      "description": {
+        "ko": "선행기술 검색에 활용할 서비스를 찾습니다.",
+        "en": "Find services for prior-art search.",
+        "ja": "先行技術調査に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "선행기술",
+          "선행문헌",
+          "유사 특허",
+          "특허 검색",
+          "특실 검색"
+        ],
+        "en": [
+          "prior art",
+          "patent search",
+          "similar patents",
+          "prior-art search"
+        ],
+        "ja": [
+          "先行技術",
+          "特許検索",
+          "先行文献"
+        ]
+      },
+      "primaryServices": [
+        "search-agent"
+      ],
+      "relatedServices": [
+        "claims"
+      ],
+      "workflow": [
+        "claims",
+        "search-agent"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "rules",
+      "title": {
+        "ko": "심사품질 진단 규칙",
+        "en": "Diagnosis rules",
+        "ja": "審査品質診断ルール"
+      },
+      "description": {
+        "ko": "심사품질 진단 규칙에 활용할 서비스를 찾습니다.",
+        "en": "Find services for diagnosis rules.",
+        "ja": "審査品質診断ルールに役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "진단 규칙",
+          "진단규칙",
+          "규칙 기반 진단",
+          "심사기준"
+        ],
+        "en": [
+          "rule engine",
+          "rule based diagnosis",
+          "diagnosis rules",
+          "rule-based diagnosis"
+        ],
+        "ja": [
+          "診断ルール",
+          "審査基準",
+          "ルールエンジン"
+        ]
+      },
+      "primaryServices": [
+        "peq-rule"
+      ],
+      "relatedServices": [
+        "quality"
+      ],
+      "workflow": [
+        "peq-rule",
+        "quality"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "agents",
+      "title": {
+        "ko": "AI 에이전트 활용",
+        "en": "AI agent use",
+        "ja": "AIエージェント活用"
+      },
+      "description": {
+        "ko": "AI 에이전트 활용에 활용할 서비스를 찾습니다.",
+        "en": "Find services for ai agent use.",
+        "ja": "AIエージェント活用に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "ai 에이전트",
+          "마리 ai",
+          "마리 관제",
+          "에이전트 활용"
+        ],
+        "en": [
+          "ai agent",
+          "marie ai",
+          "control center"
+        ],
+        "ja": [
+          "AIエージェント",
+          "マリーAI"
+        ]
+      },
+      "primaryServices": [
+        "marie-control"
+      ],
+      "relatedServices": [
+        "eqai"
+      ],
+      "workflow": [
+        "eqai",
+        "marie-control"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "cases",
+      "title": {
+        "ko": "심사사례 관리",
+        "en": "Case management",
+        "ja": "審査事例管理"
+      },
+      "description": {
+        "ko": "심사사례 관리에 활용할 서비스를 찾습니다.",
+        "en": "Find services for case management.",
+        "ja": "審査事例管理に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "심사사례",
+          "심사 사례",
+          "사례 관리",
+          "진단사례"
+        ],
+        "en": [
+          "case management",
+          "examination cases",
+          "case hub"
+        ],
+        "ja": [
+          "審査事例",
+          "事例管理"
+        ]
+      },
+      "primaryServices": [
+        "cases"
+      ],
+      "relatedServices": [
+        "quality"
+      ],
+      "workflow": [
+        "cases",
+        "quality"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "prompts",
+      "title": {
+        "ko": "프롬프트 관리",
+        "en": "Prompt management",
+        "ja": "プロンプト管理"
+      },
+      "description": {
+        "ko": "프롬프트 관리에 활용할 서비스를 찾습니다.",
+        "en": "Find services for prompt management.",
+        "ja": "プロンプト管理に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "프롬프트 관리",
+          "프롬프트 저장",
+          "심사 프롬프트"
+        ],
+        "en": [
+          "prompt manager",
+          "prompt management",
+          "manage prompts",
+          "store prompts"
+        ],
+        "ja": [
+          "プロンプト管理",
+          "プロンプト保存"
+        ]
+      },
+      "primaryServices": [
+        "prompt-manager"
+      ],
+      "relatedServices": [],
+      "workflow": [
+        "prompt-manager"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "skills",
+      "title": {
+        "ko": "AI 진단 스킬 설치",
+        "en": "AI diagnosis skills",
+        "ja": "AI診断スキル導入"
+      },
+      "description": {
+        "ko": "AI 진단 스킬 설치에 활용할 서비스를 찾습니다.",
+        "en": "Find services for ai diagnosis skills.",
+        "ja": "AI診断スキル導入に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "진단 스킬",
+          "ai 스킬",
+          "스킬 설치",
+          "스킬 이용"
+        ],
+        "en": [
+          "diagnosis skills",
+          "ai skills",
+          "install skills",
+          "examination quality ai skills",
+          "eqai skills"
+        ],
+        "ja": [
+          "AI診断スキル",
+          "スキル導入",
+          "スキル利用"
+        ]
+      },
+      "primaryServices": [
+        "eqai-skills"
+      ],
+      "relatedServices": [
+        "eqai",
+        "quality"
+      ],
+      "workflow": [
+        "eqai-skills",
+        "eqai",
+        "quality"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "models",
+      "title": {
+        "ko": "오픈 웨이트 모델 활용",
+        "en": "Open-weight models",
+        "ja": "オープンウェイトモデル活用"
+      },
+      "description": {
+        "ko": "오픈 웨이트 모델 활용에 활용할 서비스를 찾습니다.",
+        "en": "Find services for open-weight models.",
+        "ja": "オープンウェイトモデル活用に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "오픈 웨이트",
+          "오픈 모델",
+          "언어 모델 실험"
+        ],
+        "en": [
+          "open weights",
+          "open weight",
+          "open model",
+          "open-weight models",
+          "llm"
+        ],
+        "ja": [
+          "オープンウェイト",
+          "言語モデル実験"
+        ]
+      },
+      "primaryServices": [
+        "openmodel"
+      ],
+      "relatedServices": [
+        "research"
+      ],
+      "workflow": [
+        "openmodel",
+        "research"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "markush",
+      "title": {
+        "ko": "마쿠쉬 청구항 연구",
+        "en": "Markush research",
+        "ja": "マーカッシュ研究"
+      },
+      "description": {
+        "ko": "마쿠쉬 청구항 연구에 활용할 서비스를 찾습니다.",
+        "en": "Find services for markush research.",
+        "ja": "マーカッシュ研究に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "마쿠쉬",
+          "마커시",
+          "마쿠시",
+          "화학 청구항"
+        ],
+        "en": [
+          "markush",
+          "chemical claims"
+        ],
+        "ja": [
+          "マーカッシュ",
+          "化学請求項"
+        ]
+      },
+      "primaryServices": [
+        "markush"
+      ],
+      "relatedServices": [
+        "claims"
+      ],
+      "workflow": [
+        "markush",
+        "claims"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "harmony",
+      "title": {
+        "ko": "한·일 심사품질 비교 연구",
+        "en": "Korea–Japan quality research",
+        "ja": "韓日審査品質比較研究"
+      },
+      "description": {
+        "ko": "한·일 심사품질 비교 연구에 활용할 서비스를 찾습니다.",
+        "en": "Find services for korea–japan quality research.",
+        "ja": "韓日審査品質比較研究に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "한일 심사품질",
+          "한 일 심사품질",
+          "한일 비교",
+          "심사품질 조율"
+        ],
+        "en": [
+          "korea japan",
+          "moip harmony",
+          "comparative examination"
+        ],
+        "ja": [
+          "韓日審査品質",
+          "日韓比較",
+          "審査品質調整"
+        ]
+      },
+      "primaryServices": [
+        "moip-harmony"
+      ],
+      "relatedServices": [
+        "research"
+      ],
+      "workflow": [
+        "moip-harmony",
+        "research"
+      ],
+      "priority": 10,
+      "exclude": []
+    },
+    {
+      "id": "research",
+      "title": {
+        "ko": "AI 기술 연구 및 체험",
+        "en": "AI research and exploration",
+        "ja": "AI技術研究・体験"
+      },
+      "description": {
+        "ko": "AI 기술 연구 및 체험에 활용할 서비스를 찾습니다.",
+        "en": "Find services for ai research and exploration.",
+        "ja": "AI技術研究・体験に役立つサービスを探します。"
+      },
+      "keywords": {
+        "ko": [
+          "ai 기술 연구",
+          "ai 연구",
+          "진단 고도화",
+          "기술 체험"
+        ],
+        "en": [
+          "ai research",
+          "quality research",
+          "ai experiments"
+        ],
+        "ja": [
+          "AI技術研究",
+          "AI研究",
+          "診断高度化"
+        ]
+      },
+      "primaryServices": [
+        "research"
+      ],
+      "relatedServices": [
+        "openmodel",
+        "peq-rule",
+        "caipex"
+      ],
+      "workflow": [
+        "openmodel",
+        "research",
+        "peq-rule"
+      ],
+      "priority": 10,
+      "exclude": []
+    }
+  ]
+}

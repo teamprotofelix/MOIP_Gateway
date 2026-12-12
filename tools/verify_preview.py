@@ -1,0 +1,46 @@
+"""Compare the deployed preview's actual HTTP bodies with the local approved build."""
+import hashlib
+import json
+import time
+from pathlib import Path
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+ORIGIN='https://gateway-pr.moip.ai.kr'
+DIST=Path(__file__).resolve().parents[1]/'dist'
+
+def read_remote(path,revision):
+    url=ORIGIN+'/'+quote(path,safe='/')+'?gateway_verify='+revision
+    req=Request(url,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache','User-Agent':'MOIP-Gateway-Preview-Verification'})
+    with urlopen(req,timeout=20) as response:
+        if response.status!=200 or not response.geturl().startswith(ORIGIN+'/'):
+            raise ValueError('Unexpected preview response: '+path)
+        return response.read()
+
+def main():
+    expected=(DIST/'version.json').read_bytes()
+    version=json.loads(expected)
+    if version['environment']!='preview':
+        raise ValueError('Expected preview artifact')
+    revision=hashlib.sha256((DIST/'sw.js').read_bytes()).hexdigest()[:20]
+    # Same-version redeploys must also match service worker, not only version.json.
+    for attempt in range(12):
+        try:
+            if read_remote('version.json',revision)==expected and read_remote('sw.js',revision)==(DIST/'sw.js').read_bytes():
+                break
+        except (OSError,ValueError):
+            pass
+        if attempt==11:
+            raise ValueError('Preview did not converge to candidate version and worker')
+        time.sleep(10)
+    files=[p for p in sorted(DIST.rglob('*')) if p.is_file() and not p.name.startswith('.')]
+    for p in files:
+        path=p.relative_to(DIST).as_posix()
+        remote=read_remote(path,revision)
+        if hashlib.sha256(remote).digest()!=hashlib.sha256(p.read_bytes()).digest():
+            raise ValueError('Deployed bytes differ: '+path)
+    print('Preview version:',version['version'],'environment:',version['environment'])
+    print('Verified deployed HTTP responses:',len(files))
+
+if __name__=='__main__':
+    main()

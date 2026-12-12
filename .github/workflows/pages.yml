@@ -65,6 +65,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://localhost:8000/version.json && break; sleep 1; done
           node tests/navigator-browser.cjs
+          node tests/ecosystem-browser.cjs
       - name: Upload PR review artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -95,3 +96,53 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-preview:
+    if: github.repository == 'teamprotofelix/MOIP_Gateway_PR' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    steps:
+      - name: Select Git object format
+        id: git-format
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          case ${#EXPECTED_SHA} in
+            40) echo "format=sha1" >> "$GITHUB_OUTPUT" ;;
+            64) echo "format=sha256" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: ${{ steps.git-format.outputs.format }}
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify checked-out revision
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare live preview with exact build
+        run: |
+          python -m pip install -r requirements-build.txt
+          python tools/build.py --preview
+          python tools/verify_preview.py
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run browser checks on deployed preview
+        env:
+          GATEWAY_TEST_ORIGIN: https://gateway-pr.moip.ai.kr
+        run: |
+          node tests/navigator-browser.cjs
+          node tests/ecosystem-browser.cjs

@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gatewayServiceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "ecosystemServiceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "mappingStatus": {
+            "enum": [
+              "verified",
+              "proposed",
+              "unresolved"
+            ]
+          },
+          "sourceUrl": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "sourceCommit": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+          },
+          "verificationNote": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "gatewayServiceId",
+          "ecosystemServiceId",
+          "mappingStatus",
+          "sourceUrl",
+          "sourceCommit",
+          "verificationNote"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "mappings"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,195 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "ecosystemVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "work",
+          "knowledge",
+          "intelligence",
+          "research",
+          "learning",
+          "network"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ko": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ko",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "work",
+                "knowledge",
+                "intelligence",
+                "research",
+                "learning",
+                "network"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "repository": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://[^\\s]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "live",
+              "beta",
+              "new",
+              "paused",
+              "research",
+              "experimental",
+              "partner"
+            ]
+          },
+          "access": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtimeHealth": {
+            "type": "string",
+            "minLength": 1
+          },
+          "implementationVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summaryKo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceUrl": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "domains",
+          "url",
+          "repository",
+          "status",
+          "access",
+          "runtimeHealth",
+          "implementationVersion",
+          "summaryKo",
+          "sourceUrl"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "predicate": {
+            "enum": [
+              "belongs_to",
+              "provides",
+              "uses",
+              "extends",
+              "informs",
+              "related_to",
+              "collaborates_with"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "classification",
+              "source_described"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "predicate",
+          "verification",
+          "description",
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "ecosystemVersion",
+    "domains",
+    "services",
+    "relations"
+  ],
+  "additionalProperties": false
+}

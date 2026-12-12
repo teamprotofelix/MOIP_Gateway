@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "https://github.com/teamprotofelix/EQAI_Ecosystem",
+  "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+  "ecosystemVersion": "1.0.0",
+  "createdOn": "2026-12-12",
+  "publicationPolicySha256": "0892d09b62a906e245f69accb1121a94a823672c5eb8bcca8675d53b174b5ab4",
+  "sourceFiles": {
+    "VERSION": {
+      "gitBlobSha256": "402cdf9317bae4ca656026699993f3ac58971f4e051c29c00302bcb7a15bb990",
+      "rawSha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    },
+    "registry/services.json": {
+      "gitBlobSha256": "b2f97575eb4cdbb4c1cc42e7b23557b482f5f8ee2d230ecefde35c67cf1e9421",
+      "rawSha256": "57449e1c7fd70720160f026aeeb1eec6542316897ce7b50810cc928d8722b756"
+    },
+    "graph/graph.json": {
+      "gitBlobSha256": "52db3a187593c3eab87235b48581210ad3f8e89ba985d03f196942c2fc89cff4",
+      "rawSha256": "60a61902ab870b32350cf524c2e1d94cfbd6ea5b62822a5513d56ffc0caa86ec"
+    }
+  },
+  "snapshotSha256": "eb20448bbb34c5b42b06bfba9b8719d7e3ff604fbac8fed4720295cb6a545270",
+  "serviceCount": 29,
+  "relationCount": 59,
+  "excluded": {
+    "services": [
+      {
+        "id": "logos-01",
+        "reason": "candidate or proposed"
+      }
+    ],
+    "relations": 61,
+    "relationReason": "Proposed relations or endpoints outside selected service/domain subset"
+  }
+}

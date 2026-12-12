@@ -9,11 +9,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:
-    from . import pages, registry, navigator
+    from . import pages, registry, navigator, ecosystem
 else:
     import pages
     import registry
     import navigator
+    import ecosystem
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -92,7 +93,7 @@ def build(site=SITE, dist=DIST, *, preview=False):
     catalog = registry.load_registry(site)
     services = catalog['services']
     origin = PREVIEW if preview else PRODUCTION
-    rendered = dict(pages.render_pages(site, services, origin=origin, preview=preview))
+    rendered = dict(pages.render_pages(site, services, origin=origin, preview=preview, ecosystem_bundle=ecosystem.load(services)))
     markdown = registry.render_markdown(services)
     if registry.SERVICE_DOC.read_text(encoding='utf-8') != markdown:
         raise ValueError('Service directory is out of date. Run python tools/build.py --update-service-docs')
@@ -121,6 +122,7 @@ def build(site=SITE, dist=DIST, *, preview=False):
         encoding='utf-8',
     )
     navigator.write_data(dist, services, pages.load_locales())
+    ecosystem.write_data(dist, services, pages.load_locales())
     check(dist)
     worker = dist / 'sw.js'
     files = sorted(path for path in dist.rglob('*') if path.is_file())

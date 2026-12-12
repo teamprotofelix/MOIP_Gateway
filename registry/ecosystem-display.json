@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "translations": {
+    "cases": {
+      "ja": {
+        "name": "審査事例管理システム",
+        "description": "審査・診断事例の管理と共有"
+      },
+      "en": {
+        "description": "Manage and share examination and assessment cases."
+      }
+    },
+    "diagnosis-criteria-archive": {
+      "ja": {
+        "name": "診断基準アーカイブ",
+        "description": "審査品質の診断指針と基準の案内"
+      },
+      "en": {
+        "description": "Guidance on examination quality assessment criteria and guidelines."
+      }
+    },
+    "diagnosis-sheet": {
+      "ja": {
+        "name": "診断シート",
+        "description": "診断コードと基準に基づく記録管理と統計"
+      },
+      "en": {
+        "description": "Record management and statistics based on assessment codes and criteria."
+      }
+    },
+    "ai-quality-survey": {
+      "ja": {
+        "name": "AI品質診断システム調査",
+        "description": "利用経験と改善意見の収集"
+      },
+      "en": {
+        "description": "Collect user experience and improvement suggestions."
+      }
+    },
+    "marie-control": {
+      "ja": {
+        "name": "Marie AI Control Center",
+        "description": "PEQ Rule EngineとKIPRIS PLUSの連携を掲げる診断支援作業環境"
+      },
+      "en": {
+        "description": "Assessment support workspace described as connecting PEQ Rule Engine and KIPRIS PLUS."
+      }
+    },
+    "skill-archive": {
+      "ja": {
+        "name": "審査品質診断スキルアーカイブ",
+        "description": "専門家ルールとLLMを組み合わせた通知書診断スキルの原理、仮想体験、バージョン案内"
+      },
+      "en": {
+        "description": "Principles, simulated experience and versions of notice assessment skills combining expert rules and LLMs."
+      }
+    },
+    "quality": {
+      "ja": {
+        "name": "診断担当者支援AI",
+        "description": "審査品質診断支援AI"
+      },
+      "en": {
+        "description": "AI support for examination quality assessment."
+      }
+    },
+    "ambient-ai": {
+      "ja": {
+        "name": "Ambient AI診断システム",
+        "description": "指示不要の先行診断、結果搭載、人による確認の流れの紹介と仮想事例の体験"
+      },
+      "en": {
+        "description": "Introduction to proactive assessment without prompts, result delivery and human review; simulated cases."
+      }
+    },
+    "claims": {
+      "ja": {
+        "name": "特許請求の範囲レビューシステム",
+        "description": "特許請求の範囲の作成と確認の支援"
+      },
+      "en": {
+        "description": "Assist patent claim drafting and review."
+      }
+    },
+    "openmodel": {
+      "ja": {
+        "name": "オープンウェイトLLM",
+        "description": "オープンウェイトLLMの実験と推論"
+      },
+      "en": {
+        "description": "Open-weight LLM experiments and reasoning."
+      }
+    },
+    "search-agent": {
+      "ja": {
+        "name": "特許・実用新案検索エージェント",
+        "description": "請求の範囲に基づく先行技術探索と順位付け"
+      },
+      "en": {
+        "description": "Explore and rank prior art based on claims."
+      }
+    },
+    "prompt-manager": {
+      "ja": {
+        "name": "特許審査プロンプトマネージャー",
+        "description": "特許・実用新案審査のプロンプト管理"
+      },
+      "en": {
+        "description": "Manage patent and utility model examination prompts."
+      }
+    },
+    "claimscheck": {
+      "ja": {
+        "name": "請求項分解ツール",
+        "description": "請求項・構成要素・従属関係の分解と可視化"
+      },
+      "en": {
+        "description": "Decompose and visualize claims, elements and dependency relationships."
+      }
+    },
+    "quri-reviewer": {
+      "ja": {
+        "name": "AI審査チーム長 Quri",
+        "description": "最近の診断事例に基づく問題点と確認根拠の案内"
+      },
+      "en": {
+        "description": "Guidance on issues and review evidence based on recent assessment cases."
+      }
+    },
+    "quri-checklist": {
+      "ja": {
+        "name": "Quriの審査チェックリスト",
+        "description": "頻出エラーの自己点検。実行時のLLM呼び出しなしと紹介"
+      },
+      "en": {
+        "description": "Self-check frequent errors; described as requiring no runtime LLM calls."
+      }
+    },
+    "arcade": {
+      "ja": {
+        "name": "EQアーケード",
+        "description": "審査知識のゲームと学習"
+      },
+      "en": {
+        "description": "Examination knowledge games and learning."
+      }
+    },
+    "contest": {
+      "ja": {
+        "name": "アイデア実験室",
+        "description": "審査品質のアイデアとAIツールの実験"
+      },
+      "en": {
+        "description": "Experiment with examination quality ideas and AI tools."
+      }
+    },
+    "cafe-bara": {
+      "ja": {
+        "name": "Cafe-BARA",
+        "description": "文書添削・翻訳・メモなどのAI業務支援"
+      },
+      "en": {
+        "description": "AI work support for document editing, translation and notes."
+      }
+    },
+    "trademarkbot": {
+      "ja": {
+        "name": "商標・意匠比較ボット",
+        "description": "商標・意匠の比較分析。公開ネットワークの制約により休止と表示"
+      },
+      "en": {
+        "description": "Trademark and design comparison; marked paused due to public-network restrictions."
+      }
+    },
+    "notice": {
+      "ja": {
+        "name": "今日の審査品質",
+        "description": "審査品質の話題とブリーフィング"
+      },
+      "en": {
+        "description": "Examination quality issues and briefings."
+      }
+    },
+    "peq-rule-engine": {
+      "ja": {
+        "name": "PEQ Rule Engine",
+        "description": "Fact–Rule–Evidenceに基づくルール診断と根拠追跡の研究・実演"
+      },
+      "en": {
+        "description": "Research and demonstrations of Fact–Rule–Evidence assessment and evidence tracing."
+      }
+    },
+    "markush-research": {
+      "ja": {
+        "name": "マーカッシュ請求項審査研究",
+        "description": "一般式・R置換基・除外条件と文献根拠の研究"
+      },
+      "en": {
+        "description": "Research on general formulas, R substituents, exclusions and documentary evidence."
+      }
+    },
+    "examination-quality-future": {
+      "ja": {
+        "name": "審査品質の未来・研究展示",
+        "description": "仮想案件による根拠・ルール・UNKNOWN・人による確認の体験"
+      },
+      "en": {
+        "description": "Experience evidence, rules, UNKNOWN and human review through simulated cases."
+      }
+    },
+    "noema-portal": {
+      "ja": {
+        "name": "NOEMAポータル",
+        "description": "AI認知と表現のインタラクティブな研究・展示"
+      },
+      "en": {
+        "description": "Interactive research and exhibition on AI cognition and expression."
+      }
+    },
+    "continuity-dummy": {
+      "ja": {
+        "name": "MOIP Continuity Dummy",
+        "description": "緊急時の業務継続性を探る訓練・実験"
+      },
+      "en": {
+        "description": "Training and experiments exploring emergency business continuity."
+      }
+    },
+    "ai-spacetime-lab": {
+      "ja": {
+        "name": "AI Spacetime Lab",
+        "description": "相対性理論・宇宙論と因果構造のシミュレーション"
+      },
+      "en": {
+        "description": "Simulation of relativity, cosmology and causal structures."
+      }
+    },
+    "caipex": {
+      "ja": {
+        "name": "CAIPEX",
+        "description": "AIを用いた知的財産審査品質の学会として紹介"
+      },
+      "en": {
+        "description": "Introduced as an AI-based intellectual property examination quality academic association."
+      }
+    },
+    "teamprotofelix": {
+      "ja": {
+        "name": "TeamProtoFelix",
+        "description": "AI開発チームとして紹介"
+      },
+      "en": {
+        "description": "Introduced as an AI development team."
+      }
+    },
+    "ai-invention-office": {
+      "ja": {
+        "name": "AI発明特許庁（AIO）",
+        "description": "AI発明への貢献と根拠を記録・探究する研究プラットフォーム"
+      },
+      "en": {
+        "description": "Research platform for recording and exploring AI invention contributions and evidence."
+      }
+    }
+  }
+}

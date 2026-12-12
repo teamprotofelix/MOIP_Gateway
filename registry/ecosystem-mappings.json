@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "gatewayServiceId": "cases",
+      "ecosystemServiceId": "cases",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "quality",
+      "ecosystemServiceId": "quality",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "claims",
+      "ecosystemServiceId": "claims",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "openmodel",
+      "ecosystemServiceId": "openmodel",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "search-agent",
+      "ecosystemServiceId": "search-agent",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "prompt-manager",
+      "ecosystemServiceId": "prompt-manager",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "peq-rule",
+      "ecosystemServiceId": "peq-rule-engine",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "eqai-skills",
+      "ecosystemServiceId": "skill-archive",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "markush",
+      "ecosystemServiceId": "markush-research",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "research",
+      "ecosystemServiceId": "examination-quality-future",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "team-protofelix",
+      "ecosystemServiceId": "teamprotofelix",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "caipex",
+      "ecosystemServiceId": "caipex",
+      "mappingStatus": "verified",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Matching registered purpose and exact HTTPS address, ignoring terminal slash; metadata identity only."
+    },
+    {
+      "gatewayServiceId": "marie-control",
+      "ecosystemServiceId": "marie-control",
+      "mappingStatus": "unresolved",
+      "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
+      "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+      "verificationNote": "Different registered URLs; equivalence unconfirmed."
+    }
+  ]
+}

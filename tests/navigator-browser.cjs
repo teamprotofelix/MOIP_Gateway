@@ -13,6 +13,14 @@ const assert=require('node:assert/strict');
    await page.setViewportSize({width,height:900});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
   }
+  await page.locator('#nav-query').fill('patent.moip.ai.kr');
+  assert.equal(await page.locator('#nav-recommend article').first().getAttribute('data-service-id'),'search-agent');
+  await page.locator('#nav-query').fill('teamprotofelix/EQAi_Skills');
+  assert.equal(await page.locator('#nav-recommend article').first().getAttribute('data-service-id'),'eqai-skills');
+  await page.locator('#nav-query').fill('심사품질 진단과 진단 규칙을 확인하고 싶어');
+  assert.equal(await page.locator('#nav-workflows h3').count(),2);
+  assert.equal(await page.locator('#nav-recommend [data-service-id="quality"]').getAttribute('data-kind'),'primary');
+  assert.equal(await page.locator('#nav-recommend [data-service-id="peq-rule"]').getAttribute('data-kind'),'primary');
   await page.locator('#nav-query').fill('특허청구항의 선행기술을 찾고 싶어');
   assert.equal(await page.locator('#nav-recommend article').first().getAttribute('data-service-id'),'search-agent');
   await page.locator('#nav-recommend [data-favorite="search-agent"]').click();

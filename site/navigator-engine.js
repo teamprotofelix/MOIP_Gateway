@@ -4,7 +4,38 @@
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
   const compact = s => s.replace(/\s/g, '');
   const localized = o => Object.values(o || {});
-  const values = s => [...localized(s.title), s.id, s.directory?.label, s.url, s.repository].filter(Boolean);
+  const values = s => [...localized(s.title), s.id, s.directory?.label].filter(Boolean);
+  // Keep address punctuation intact; token normalization is only for natural language.
+  const addressKey = value => String(value ?? '').slice(0,512).normalize('NFKC').trim().toLowerCase()
+    .replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  const addressLike = value => /^(?:https?:\/\/|\/|[^\s/]+\.[^\s/]+(?:\/|$)|[a-z0-9_.-]+\/[a-z0-9_.-]+\/?$)/i.test(value)
+    && !/\s/.test(value);
+  function addresses(s) {
+    const out = [];
+    if (s.url.startsWith('/')) out.push(s.url);
+    else {
+      const url = new URL(s.url);
+      out.push(s.url, url.host, url.host + url.pathname);
+    }
+    if (s.repository) {
+      const repo = new URL(s.repository);
+      const path = repo.pathname.replace(/^\/|\/$/g, '').replace(/\.git$/i, '');
+      out.push(s.repository, repo.host + '/' + path, path, path + '.git', repo.host + '/' + path + '.git');
+    }
+    return out;
+  }
+  function clauses(input) {
+    return String(input ?? '').slice(0,512).normalize('NFKC').toLowerCase()
+      .split(/(?:[;,，、；。!?！？\n]+|\s+(?:and|as well as|or|및|그리고|또는|혹은|또한)\s+|(?<=[\p{Script=Hangul}])(?:과|와|하고)(?=\s|진단|심사|ai)|および|及び|ならびに|並びに|と(?=[\p{Script=Han}\p{Script=Katakana}a-z]))/u)
+      .map(normalize).filter(Boolean);
+  }
+  function intentHits(intent, q, parts) {
+    const terms = localized(intent.keywords).flat();
+    if (!intent.exclude.some(k => matches(q,k))) return [...new Set(terms.filter(k => matches(q,k)))];
+    // Exclusions suppress the local qualified phrase, not independent coordinated tasks.
+    return [...new Set(parts.filter(part => !intent.exclude.some(k => matches(part,k)))
+      .flatMap(part => terms.filter(k => matches(part,k))))];
+  }
   function matches(query, term) {
     const t = normalize(term);
     if (!t || !query) return false;
@@ -20,11 +51,14 @@
   }
   const compare = (a,b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   function evaluate(data, input, intentId = '', category = 'all') {
+    const raw = String(input ?? '').slice(0,512).normalize('NFKC').trim();
     const q = normalize(input);
+    const address = addressLike(raw);
+    const parts = clauses(input);
     const selected = data.intents.find(i => i.id === intentId);
     const intentions = (selected ? [selected] : data.intents).map(i => {
-      const hits = [...new Set(localized(i.keywords).flat().filter(k => matches(q,k)))];
-      const score = selected ? 100 : i.exclude.some(k => matches(q,k)) ? 0 :
+      const hits = address ? [] : intentHits(i,q,parts);
+      const score = selected ? 100 :
         Math.max(0, ...hits.map(k => 35 + Math.min(25, compact(normalize(k)).length))) + (hits.length ? i.priority / 100 : 0);
       return {id:i.id, intent:i, score, hits};
     }).filter(i => i.score > 0).sort(compare);
@@ -37,9 +71,9 @@
     for (const s of data.services) {
       if (category !== 'all' && s.category !== category) continue;
       const names = aliases(s);
-      const exact = q && names.find(n => normalize(n) === q);
-      const direct = q && names.find(n => matches(q,n));
-      const description = q && [...localized(s.description), s.directory?.keywords, s.category].filter(Boolean)
+      const exact = address ? addresses(s).find(n => addressKey(n) === addressKey(raw)) : q && names.find(n => normalize(n) === q);
+      const direct = !address && q && names.find(n => matches(q,n));
+      const description = !address && q && [...localized(s.description), s.directory?.keywords, s.category].filter(Boolean)
         .find(n => matches(normalize(n),q));
       const purposes = intentions.filter(i => [...i.intent.primaryServices,...i.intent.relatedServices].includes(s.id));
       if (exact) offer(s,200,'exact',exact);
@@ -48,7 +82,7 @@
         const primary = i.intent.primaryServices.includes(s.id);
         offer(s, (primary ? 100 : 20) + i.score / 10, primary ? 'primary' : 'related',i.hits[0] || '',i.intent);
       }
-      if (!q && !selected || exact || direct || description || purposes.length) {
+      if ((!address && !q && !selected) || exact || direct || description || purposes.length) {
         found.push({id:s.id,service:s,score:exact?200:direct?90:purposes.length?50:description?10:0});
       }
     }

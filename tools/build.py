@@ -8,6 +8,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+if __package__:
+    from . import registry
+else:
+    import registry
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
 DIST = ROOT / 'dist'
@@ -16,7 +21,6 @@ PREVIEW = 'https://gateway-pr.moip.ai.kr'
 LOCAL_HOSTS = {'moip.ai.kr', 'www.moip.ai.kr', 'gateway-pr.moip.ai.kr'}
 REQUIRED = ('index.html', 'quality.html', '404.html', 'manifest.json', 'sw.js', 'register-sw.js')
 CSS_URL = re.compile(r"""url\(\s*["']?([^"'()]+?)["']?\s*\)""", re.I)
-SERVICE_REF = re.compile(r"""^\s*(?:href|img):\s*['"]([^'"]+)['"]""", re.M)
 INLINE_STYLE = re.compile(r'<style\b[^>]*>(.*?)</style\s*>', re.I | re.S)
 
 
@@ -66,9 +70,6 @@ def check(site):
         for css in INLINE_STYLE.findall(html):
             for url in CSS_URL.findall(css):
                 check_ref(page, url)
-        if page.name == 'quality.html':
-            for url in SERVICE_REF.findall(html):
-                check_ref(page, url)
 
     manifest = site / 'manifest.json'
     if manifest.is_file():
@@ -86,15 +87,27 @@ def check(site):
 
 
 def build(site=SITE, dist=DIST, *, preview=False):
-    check(site)
+    catalog = registry.load_registry(site)
+    services = catalog['services']
+    pages = registry.render_pages(site, services)
+    markdown = registry.render_markdown(services)
+    if registry.SERVICE_DOC.read_text(encoding='utf-8') != markdown:
+        raise ValueError('Service directory is out of date. Run python tools/build.py --update-service-docs')
     version = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
     if dist.exists():
         shutil.rmtree(dist)
     shutil.copytree(site, dist, ignore=shutil.ignore_patterns('CNAME', '.git', '__pycache__'))
     (dist / '.nojekyll').touch()
+    pages['status.html'] = registry.render_status(services)
+    for name, page in pages.items():
+        (dist / name).write_text(page, encoding='utf-8')
+    api = dist / 'api'
+    api.mkdir(exist_ok=True)
+    (api / 'services.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (dist / 'services.md').write_text(markdown, encoding='utf-8')
 
     if preview:
-        for name in ('index.html', 'quality.html'):
+        for name in pages:
             page = dist / name
             html = page.read_text(encoding='utf-8').replace(PRODUCTION + '/', PREVIEW + '/')
             html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>', 1)
@@ -108,6 +121,7 @@ def build(site=SITE, dist=DIST, *, preview=False):
         json.dumps({'version': version, 'environment': 'preview' if preview else 'production'}) + '\n',
         encoding='utf-8',
     )
+    check(dist)
     worker = dist / 'sw.js'
     files = sorted(path for path in dist.rglob('*') if path.is_file())
     digest = hashlib.sha256()
@@ -129,7 +143,13 @@ def build(site=SITE, dist=DIST, *, preview=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview', action='store_true', help='Build for gateway-pr.moip.ai.kr')
+    parser.add_argument('--update-service-docs', action='store_true', help='Regenerate resources/SERVICES.md')
+    args = parser.parse_args()
     try:
-        build(preview=parser.parse_args().preview)
+        if args.update_service_docs:
+            services = registry.load_registry(SITE)['services']
+            registry.SERVICE_DOC.write_text(registry.render_markdown(services), encoding='utf-8')
+        else:
+            build(preview=args.preview)
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{exc}\n')

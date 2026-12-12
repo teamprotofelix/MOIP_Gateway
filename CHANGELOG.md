@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — Unified Service Registry (2026-12-12)
+
+- 서비스 정보, 운영 단계, 접근 범위를 단일 JSON 카탈로그로 관리.
+- JSON Schema, 서비스 ID·URL 중복, 로컬 경로·이미지 및 생성 문서 검증.
+- 홈·품질 검색 목록·404·상태 페이지·Markdown·정적 JSON 카탈로그 자동 생성.
+
 ## 0.2.0 — Infrastructure Hardening (2026-12-12)
 
 - 품질 서비스 목록에서 확인된 404 링크 4개와 전용 이미지 정리.

@@ -3,7 +3,7 @@
 **AI Examination Quality Gateway · Connect to Futures**
 
 [![Pages](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 
 [웹 서비스 접속](https://moip.ai.kr/) · [서비스 디렉터리](resources/SERVICES.md) · [운영 가이드](docs/OPERATIONS.md) · [마이그레이션](docs/MIGRATION.md)
 
@@ -11,17 +11,13 @@
 
 MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, 규칙 기반 진단, 에이전트, 연구 프로젝트를 탐색할 수 있는 연결 관문입니다. 웹사이트는 이용자를 각 서비스로 연결하며, 이 저장소는 프로젝트의 구조와 운영 방법, 기술자료를 제공하는 개발·지식 관문을 지향합니다. 본 저장소 자체가 각 서비스를 실행하거나 심사 결과를 결정하는 것은 아닙니다.
 
-## 주요 서비스
+## 서비스 카탈로그
 
-| 서비스 | 웹사이트 | 역할 |
-| --- | --- | --- |
-| EQ AI 센터 | [eqai.moip.ai.kr](https://eqai.moip.ai.kr/) | 심사품질 AI 서비스 허브 |
-| PEQ Rule Engine | [peqrule.moip.ai.kr](https://peqrule.moip.ai.kr/) | 규칙 기반 심사품질 진단 |
-| Marie AI Control Center | [agent.moip.ai.kr](https://agent.moip.ai.kr/) | AI 에이전트 연결 |
-| EQAI Skills | [서비스](https://skill.inwardis.chatgpt.site/) · [GitHub](https://github.com/teamprotofelix/EQAi_Skills) | AI 심사품질 활용 스킬 |
-| 연구 서비스 | [Research](https://research.caipex.site/) · [Markush](https://markush.caipex.site/) · [MOIP Harmony](https://moipharmony.caipex.site/) | 연구 및 실험 서비스 |
+[서비스 디렉터리](resources/SERVICES.md) · [서비스 검색](https://moip.ai.kr/quality.html) · [운영 단계](https://moip.ai.kr/status.html) · [JSON](https://moip.ai.kr/api/services.json)
 
-링크는 이전 원본의 서비스 연결을 기준으로 정리했습니다. 각 서비스의 운영 상태나 권한은 별도입니다.
+[`registry/services.json`](registry/services.json)에 서비스 정보와 노출 위치를 관리합니다. `home` 항목은 홈과 404의 주요 서비스, `directory` 항목은 품질 페이지의 검색·필터 목록에 표시됩니다. 카드 순서는 카탈로그의 배열 순서를 따르며, 품질 페이지는 운영 중 항목을 베타 항목 앞에 표시합니다. 상태 페이지는 카탈로그에 명시된 운영 단계와 접근 범위를 표시합니다.
+
+카탈로그를 수정한 뒤 `python tools/build.py --update-service-docs`를 실행하고 갱신된 문서를 함께 커밋합니다. 빌드는 JSON Schema와 서비스 ID·URL 중복, 로컬 경로·이미지, 생성 문서 일치 여부를 검사합니다.
 
 ## 저장소 이용 안내
 
@@ -29,7 +25,8 @@ MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, �
 | --- | --- |
 | `site/` | 정적 웹사이트 소스 |
 | `docs/` | 운영·배포·마이그레이션·아키텍처 안내 |
-| `resources/` | 서비스 및 자료 안내 |
+| `registry/`, `schemas/` | 서비스 카탈로그와 JSON Schema |
+| `resources/` | 생성된 서비스 디렉터리 및 자료 안내 |
 | `migration/` | 원본 커밋, 파일 목록 및 Git blob 해시 |
 | `tools/` | 정적 빌드 및 검증 |
 | `tests/` | 빌드 및 서비스 워커 회귀 테스트 |
@@ -37,9 +34,10 @@ MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, �
 
 ## 빌드 및 배포
 
-정적 소스는 `site/`에 있습니다. Python 3.10 이상과 Node.js 22를 사용합니다.
+정적 소스는 `site/`에 있습니다. Python 3.12과 Node.js 22를 사용합니다.
 
 ```sh
+python -m pip install -r requirements-build.txt
 python tools/build.py
 python -m unittest discover -s tests
 node --test tests/service-worker.test.cjs
@@ -52,7 +50,8 @@ python -m http.server 8000 --directory dist
 
 - v0.1.0: 기존 웹사이트 보존 및 저장소 역할 분리
 - v0.2.0: 레거시 경로 정리, PWA 안정화, 회귀 테스트, 검토 환경 구성
-- 이후 검토 대상: 서비스 카탈로그, 기술자료 확충, 링크 상태 검증, 변경 이력 및 기여 가이드 개선
+- v0.3.0: 공통 서비스 카탈로그, JSON Schema 검사, 페이지·문서·JSON 생성
+- 이후 검토 대상: 기술자료 확충, 링크 상태 검증, 변경 이력 및 기여 가이드 개선
 
 운영 지침과 자료는 점진적으로 추가합니다. 실제 심사자료, 개인정보, 개인 API 키, 내부 인증 정보는 공개 저장소에 올리지 않습니다. 별도의 라이선스는 소유자가 결정하기 전 임의로 부여하지 않습니다.
 

@@ -752,6 +752,7 @@
             section { opacity: 1; transform: none; }
         }
     </style>
+<noscript><style>section { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
     <a class="skip-link" href="#services">
@@ -853,7 +854,7 @@
         </div>
 
         <div class="service-grid" id="serviceGrid">
-            <!-- filled by JS from SERVICE_DATA for single source of truth; also SSR fallback below -->
+            <!-- services:directory -->
         </div>
         <p class="empty-state" id="emptyState">
             <span class="i18n-block-ko">검색 결과가 없습니다.</span>
@@ -924,7 +925,7 @@
                     <span class="i18n-block-ko">진단관 지원 AI와 청구범위 리뷰를 활용해 업무를 점검하세요.</span>
                     <span class="i18n-block-en">Use Diagnosis AI and Claims Review to cross-check your work.</span>
                 </p>
-                <a href="https://quality.moip.ai.kr" target="_blank" rel="noopener noreferrer">
+                <a href="{{service:quality:url}}" target="_blank" rel="noopener noreferrer">
                     <span class="i18n-block-ko">진단관 지원 AI 열기 →</span>
                     <span class="i18n-block-en">Open Diagnosis AI →</span>
                 </a>
@@ -938,7 +939,7 @@
                     <span class="i18n-block-ko">오픈 모델로 실험하고, 사례 관리 시스템에 인사이트를 정리하세요.</span>
                     <span class="i18n-block-en">Explore the open model, then capture insights in Case Management.</span>
                 </p>
-                <a href="https://lulu.moip.ai.kr" target="_blank" rel="noopener noreferrer">
+                <a href="{{service:openmodel:url}}" target="_blank" rel="noopener noreferrer">
                     <span class="i18n-block-ko">오픈 모델 열기 →</span>
                     <span class="i18n-block-en">Explore the open model →</span>
                 </a>
@@ -1141,7 +1142,7 @@
         </div>
         <div class="partners">
             <article class="partner-card">
-                <a href="https://caipex.site" target="_blank" rel="noopener noreferrer">
+                <a href="{{service:caipex:url}}" target="_blank" rel="noopener noreferrer">
                     <img src="caipexlogo.jpg" alt="CAIPEX" width="320" height="200" loading="lazy" decoding="async">
                 </a>
                 <p>
@@ -1154,7 +1155,7 @@
                 </p>
             </article>
             <article class="partner-card">
-                <a href="https://protofelix.moip.ai.kr" target="_blank" rel="noopener noreferrer">
+                <a href="{{service:team-protofelix:url}}" target="_blank" rel="noopener noreferrer">
                     <img src="TPFlogo.jpg" alt="Team ProtoFelix" width="320" height="200" loading="lazy" decoding="async">
                 </a>
                 <p>
@@ -1192,169 +1193,6 @@
 
             // Mark hub visit for opening journey
             try { localStorage.setItem('moip_visited_hub', '1'); } catch (e) {}
-
-            const BADGE_ORDER = { live: 0, beta: 1 };
-
-            const SERVICES = [
-                // ----- 운영 중 -----
-                {
-                    id: 'cases',
-                    category: 'daily',
-                    href: 'https://welcome.moip.ai.kr',
-                    img: 'consultation.jpg',
-                    badge: 'live',
-                    badgeKo: '운영 중',
-                    badgeEn: 'Live',
-                    titleKo: '심사사례 관리 시스템',
-                    titleEn: 'Case Management',
-                    enLabel: 'Case Hub',
-                    descKo: 'AI 기반 심사·진단 사례를 관리하고 공유합니다.',
-                    descEn: 'Manage and share AI-assisted examination cases.',
-                    audienceKo: '진단·연구',
-                    audienceEn: 'QA & research',
-                    keywords: 'case consultation welcome 사례 관리'
-                },
-                {
-                    id: 'quality',
-                    category: 'diagnosis',
-                    href: 'https://quality.moip.ai.kr',
-                    img: 'aiconnect.jpg',
-                    badge: 'live',
-                    badgeKo: '운영 중',
-                    badgeEn: 'Live',
-                    titleKo: '진단관 지원 AI',
-                    titleEn: 'Diagnosis Support AI',
-                    enLabel: 'EQAI Core',
-                    descKo: '심사품질 진단을 위한 전용 AI 업무 동반자입니다.',
-                    descEn: 'Dedicated AI companion for examination quality diagnosis.',
-                    audienceKo: '진단관',
-                    audienceEn: 'QA officers',
-                    keywords: 'quality diagnosis 진단관 지원'
-                },
-                {
-                    id: 'claims',
-                    category: 'diagnosis',
-                    href: 'https://claims.moip.ai.kr/',
-                    img: 'claimsbotlogo.jpg',
-                    badge: 'live',
-                    badgeKo: '운영 중',
-                    badgeEn: 'Live',
-                    titleKo: '특허청구범위 리뷰 시스템',
-                    titleEn: 'Claims Review System',
-                    enLabel: 'Claims Bot',
-                    descKo: '특허 청구범위 작성·검토를 AI로 지원합니다.',
-                    descEn: 'AI-assisted patent claim drafting and review.',
-                    audienceKo: '특허 실무',
-                    audienceEn: 'Patent practice',
-                    keywords: 'claims patent 청구범위 리뷰'
-                },
-                {
-                    id: 'openmodel',
-                    category: 'model',
-                    href: 'https://lulu.moip.ai.kr',
-                    img: 'OWMlogo.jpg',
-                    badge: 'live',
-                    badgeKo: '운영 중',
-                    badgeEn: 'Live',
-                    titleKo: 'Open Weights LLM Model',
-                    titleEn: 'Open Weights LLM',
-                    enLabel: 'Open Model',
-                    descKo: '오픈 웨이트 모델을 활용한 실험·추론 환경입니다.',
-                    descEn: 'Experiment and reason with open-weight language models.',
-                    audienceKo: '연구·개발',
-                    audienceEn: 'R&D',
-                    keywords: 'open model llm lulu owm weights'
-                },
-                // ----- 베타 -----
-                {
-                    id: 'search-agent',
-                    category: 'diagnosis',
-                    href: 'https://patent.moip.ai.kr',
-                    img: 'searchlogo.jpg',
-                    badge: 'beta',
-                    badgeKo: '베타',
-                    badgeEn: 'Beta',
-                    titleKo: '특실 검색 에이전트',
-                    titleEn: 'Patent Search Agent',
-                    enLabel: 'Prior-Art Search',
-                    descKo: '특허청구범위를 넣으면 AI가 유사 선행기술을 찾아 순위를 매기는 검색 서비스입니다.',
-                    descEn: 'Paste claims—AI finds and ranks similar prior art.',
-                    audienceKo: '특허 실무',
-                    audienceEn: 'Patent practice',
-                    keywords: 'search agent prior art 특실 검색 선행기술 청구범위 patent'
-                },
-                {
-                    id: 'prompt-manager',
-                    category: 'diagnosis',
-                    href: 'https://pm.moip.ai.kr',
-                    img: 'pmlogo.jpg',
-                    badge: 'beta',
-                    badgeKo: '베타',
-                    badgeEn: 'Beta',
-                    titleKo: '특실심사-PromptManager',
-                    titleEn: 'Patent Exam Prompt Manager',
-                    enLabel: 'Prompt Manager',
-                    descKo: '특허·실용신안 심사에 쓰는 프롬프트를 저장·관리하는 서비스입니다.',
-                    descEn: 'Store and manage prompts used in patent & utility model examination.',
-                    audienceKo: '특허 실무',
-                    audienceEn: 'Patent practice',
-                    keywords: 'prompt manager pm 특실심사 프롬프트 특허 실용신안'
-                },
-            ];
-
-            const badgeClass = {
-                live: 'badge-live',
-                beta: 'badge-beta'
-            };
-
-            function isExternal(href) {
-                try {
-                    const u = new URL(href, window.location.href);
-                    return u.origin !== window.location.origin;
-                } catch (e) {
-                    return true;
-                }
-            }
-
-            function renderServices() {
-                const grid = document.getElementById('serviceGrid');
-                const lang = document.documentElement.lang === 'en' ? 'en' : 'ko';
-                const ordered = SERVICES.slice().sort(function (a, b) {
-                    const pa = BADGE_ORDER[a.badge] != null ? BADGE_ORDER[a.badge] : 9;
-                    const pb = BADGE_ORDER[b.badge] != null ? BADGE_ORDER[b.badge] : 9;
-                    return pa - pb;
-                });
-                grid.innerHTML = ordered.map(function (s) {
-                    const title = lang === 'en' ? s.titleEn : s.titleKo;
-                    const desc = lang === 'en' ? s.descEn : s.descKo;
-                    const audience = lang === 'en' ? s.audienceEn : s.audienceKo;
-                    const badge = lang === 'en' ? s.badgeEn : s.badgeKo;
-                    const go = lang === 'en' ? 'Open' : '바로가기';
-                    const external = isExternal(s.href);
-                    const rel = external ? 'noopener noreferrer' : '';
-                    const target = external ? '_blank' : '_self';
-                    const extIcon = external ? ' <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:0.75em"></i>' : '';
-                    return (
-                        '<a class="service-card" href="' + s.href + '" target="' + target + '" rel="' + rel + '"' +
-                        ' data-category="' + s.category + '" data-status="' + s.badge + '"' +
-                        ' data-keywords="' + s.keywords.toLowerCase() + ' ' + s.titleKo.toLowerCase() + ' ' + s.titleEn.toLowerCase() + '"' +
-                        ' aria-label="' + title + ' · ' + badge + (external ? (lang === 'en' ? ' (opens in new tab)' : ' (새 탭)') : '') + '">' +
-                        '<div class="service-thumb">' +
-                        '<span class="badge ' + (badgeClass[s.badge] || 'badge-live') + '">' + badge + '</span>' +
-                        '<img src="' + s.img + '" alt="" width="640" height="360" loading="lazy" decoding="async"' +
-                        ' onerror="this.style.opacity=0.2">' +
-                        '</div>' +
-                        '<div class="service-body">' +
-                        '<div class="en">' + s.enLabel + '</div>' +
-                        '<h3>' + title + '</h3>' +
-                        '<p>' + desc + '</p>' +
-                        '<div class="service-meta"><span class="chip">' + audience + '</span></div>' +
-                        '<div class="service-cta">' + go + ' →' + extIcon + '</div>' +
-                        '</div></a>'
-                    );
-                }).join('');
-                applyFilters();
-            }
 
             let activeFilter = 'all';
             let searchQuery = '';
@@ -1421,7 +1259,9 @@
                 document.documentElement.lang = lang;
                 langToggle.textContent = lang === 'en' ? 'EN | KO' : 'KO | EN';
                 try { localStorage.setItem('moip_lang', lang); } catch (e) {}
-                renderServices();
+                document.querySelectorAll('.service-card').forEach(card => {
+                    card.setAttribute('aria-label', lang === 'en' ? card.dataset.labelEn : card.dataset.labelKo);
+                });
             }
             let savedLang = 'ko';
             try { savedLang = localStorage.getItem('moip_lang') || 'ko'; } catch (e) {}

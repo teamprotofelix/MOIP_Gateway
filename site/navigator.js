@@ -4,6 +4,8 @@
   const $=id=>document.getElementById(id);
   if(!data || !engine || !$('nav-app')) return;
   const lang=document.documentElement.lang, msg=data.locales[lang], t=key=>msg[key];
+  const eco=globalThis.MOIP_ECOSYSTEM?.verified||{};
+  const ecoLink=d=>{const a=document.createElement('a');a.textContent=t('eco.'+d);a.href=(lang==='ko'?'':'/'+lang)+'/ecosystem.html#area-'+d;a.className='button';return a;};
   const byId=new Map(data.services.map(s=>[s.id,s]));
   let local; try {local=window.localStorage;} catch {}
   const prefs=engine.storage(local, [...byId.keys()]);
@@ -43,6 +45,7 @@
     if(s.image){const im=el('img','','card-image');im.src='/'+s.image;im.alt='';im.loading='lazy';a.append(im);}
     if(item.kind)body.append(el('p',t('navKind.'+item.kind),'badge'));
     body.append(el('h3',s.title[lang]),el('p',s.description[lang]),el('p',t('stage')+': '+t('stage.'+s.stage)+' · '+t('access')+': '+t('access.'+s.access),'muted'));
+    if(eco[s.id]?.length){const group=el('div','','actions');group.append(...eco[s.id].map(ecoLink));body.append(group);}
     if(item.kind) {
       const reason=item.intent?item.intent.title[lang]+': '+(item.kind==='related'?t('navRelatedReason'):t('navPrimaryReason')):t('navExactReason');
       body.append(el('p',reason+(item.evidence?' ('+item.evidence+')':'')+' — '+s.description[lang]));
@@ -74,6 +77,9 @@
     for(const b of intents.children)b.setAttribute('aria-pressed',String(b.dataset.intent===chosen));
     $('nav-recommend').replaceChildren(...out.recommendations.map(card));
     $('nav-results').replaceChildren(...out.results.map(card));
+    const areas=[...new Set(out.recommendations.flatMap(x=>eco[x.id]||[]))];
+    $('nav-eco').hidden=!areas.length;
+    $('nav-eco-links').replaceChildren(...areas.map(ecoLink));
     $('nav-hint').textContent=out.recommendations.length?t('navRuleNote'):t('navChoose');
     $('nav-count').textContent=out.results.length?t('navCount')+': '+out.results.length:t('noResults');
     $('nav-workflows').replaceChildren();

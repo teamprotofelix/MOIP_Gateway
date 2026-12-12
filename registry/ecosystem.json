@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "ecosystemVersion": "1.0.0",
+  "domains": [
+    "work",
+    "knowledge",
+    "intelligence",
+    "research",
+    "learning",
+    "network"
+  ],
+  "services": [
+    {
+      "id": "cases",
+      "name": {
+        "ko": "심사사례 관리 시스템",
+        "en": "Case Management"
+      },
+      "domains": [
+        "work",
+        "knowledge"
+      ],
+      "url": "https://welcome.moip.ai.kr",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "심사·진단 사례 관리 및 공유",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "diagnosis-criteria-archive",
+      "name": {
+        "ko": "진단기준 아카이브",
+        "en": "Assessment Criteria Archive"
+      },
+      "domains": [
+        "knowledge",
+        "work"
+      ],
+      "url": "https://eqrules.moip.ai.kr/",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "심사품질 진단지침과 진단기준 안내",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "diagnosis-sheet",
+      "name": {
+        "ko": "진단시트",
+        "en": "Assessment Sheet"
+      },
+      "domains": [
+        "work"
+      ],
+      "url": "https://sheet.eqai-6414.chatgpt.site/",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "진단코드·기준에 따른 기록 관리 및 통계",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "ai-quality-survey",
+      "name": {
+        "ko": "AI 품질진단 시스템 설문조사",
+        "en": "AI Quality Assessment System Survey"
+      },
+      "domains": [
+        "work",
+        "knowledge"
+      ],
+      "url": "https://query.eqai-6414.chatgpt.site/",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "사용 경험과 개선 의견 수집",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "marie-control",
+      "name": {
+        "ko": "Marie AI Control Center",
+        "en": "Marie AI Control Center"
+      },
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://marie-control-center.inwardis.chatgpt.site/",
+      "repository": null,
+      "status": "new",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "PEQ Rule Engine과 KIPRIS PLUS 연계를 표방하는 진단 지원 작업 환경",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "skill-archive",
+      "name": {
+        "ko": "심사품질 진단 Skill 아카이브",
+        "en": "Examination Quality Skill Archive"
+      },
+      "domains": [
+        "knowledge",
+        "intelligence"
+      ],
+      "url": "https://skill.inwardis.chatgpt.site/",
+      "repository": null,
+      "status": "new",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "전문가 규칙과 LLM을 결합한 통지서 진단 스킬 원리·가상 체험·버전 안내",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "quality",
+      "name": {
+        "ko": "진단관 지원 AI",
+        "en": "Diagnosis Support AI"
+      },
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://quality.moip.ai.kr",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "심사품질 진단 지원 AI",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "ambient-ai",
+      "name": {
+        "ko": "Ambient AI 진단시스템",
+        "en": "Ambient AI Diagnosis System"
+      },
+      "domains": [
+        "work",
+        "research"
+      ],
+      "url": "https://eqai.moip.ai.kr/ambient-ai.html",
+      "repository": null,
+      "status": "new",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "무지시형 선행진단과 결과 탑재·인간 검수 흐름 소개 및 가상 사례 체험",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "claims",
+      "name": {
+        "ko": "특허청구범위 리뷰 시스템",
+        "en": "Claims Review System"
+      },
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://claims.moip.ai.kr/",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "특허 청구범위 작성 및 검토 지원",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "openmodel",
+      "name": {
+        "ko": "Open Weights LLM Model",
+        "en": "Open Weights LLM"
+      },
+      "domains": [
+        "intelligence",
+        "research"
+      ],
+      "url": "https://lulu.moip.ai.kr",
+      "repository": null,
+      "status": "live",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "오픈 웨이트 LLM 실험 및 추론",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "search-agent",
+      "name": {
+        "ko": "특실 검색 에이전트",
+        "en": "Patent Search Agent"
+      },
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://patent.moip.ai.kr",
+      "repository": null,
+      "status": "beta",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "청구범위를 기반으로 선행기술 탐색 및 순위화",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "prompt-manager",
+      "name": {
+        "ko": "특실심사-PromptManager",
+        "en": "Patent Exam Prompt Manager"
+      },
+      "domains": [
+        "knowledge",
+        "work"
+      ],
+      "url": "https://pm.moip.ai.kr",
+      "repository": null,
+      "status": "beta",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "특허·실용신안 심사 프롬프트 관리",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "claimscheck",
+      "name": {
+        "ko": "청구항 분해기",
+        "en": "ClaimsCheck"
+      },
+      "domains": [
+        "intelligence",
+        "work"
+      ],
+      "url": "https://cc.moip.ai.kr",
+      "repository": null,
+      "status": "beta",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "청구항·구성요소·종속 관계 분해 및 시각화",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "quri-reviewer",
+      "name": {
+        "ko": "AI 심사팀장 큐리",
+        "en": "Quri AI Review Lead"
+      },
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://aireviewer.moip.ai.kr/",
+      "repository": null,
+      "status": "beta",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "최근 진단사례에 기반한 문제 및 확인 근거 안내",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "quri-checklist",
+      "name": {
+        "ko": "큐리의 심사 체크리스트",
+        "en": "Quri’s Examination Checklist"
+      },
+      "domains": [
+        "learning",
+        "work"
+      ],
+      "url": "https://checklist.moip.ai.kr/",
+      "repository": null,
+      "status": "beta",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "빈번한 오류의 자기 점검; 실행 중 LLM 호출 없음으로 소개",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "arcade",
+      "name": {
+        "ko": "EQ오락실",
+        "en": "EQ Arcade"
+      },
+      "domains": [
+        "learning"
+      ],
+      "url": "https://enter.moip.ai.kr",
+      "repository": null,
+      "status": "new",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "심사 지식 게임 및 학습",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "contest",
+      "name": {
+        "ko": "아이디어 실험실",
+        "en": "Idea Lab"
+      },
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://idealab.moip.ai.kr/",
+      "repository": null,
+      "status": "new",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "심사품질 아이디어 및 AI 도구 실험",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "cafe-bara",
+      "name": {
+        "ko": "Cafe-BARA",
+        "en": "Cafe-BARA"
+      },
+      "domains": [
+        "work",
+        "learning"
+      ],
+      "url": "https://cafe-bara.inwardis.chatgpt.site/cafe-bara",
+      "repository": null,
+      "status": "new",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "문서 첨삭·번역·메모 등 AI 업무 지원",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "trademarkbot",
+      "name": {
+        "ko": "상표·디자인 비교봇",
+        "en": "Trademark & Design Compare"
+      },
+      "domains": [
+        "work",
+        "research"
+      ],
+      "url": "https://eqai.moip.ai.kr/trademarkbot/",
+      "repository": null,
+      "status": "paused",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "상표·디자인 비교 분석; 공개망 제약으로 일시정지로 표시",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "notice",
+      "name": {
+        "ko": "오늘의 심사품질",
+        "en": "Daily Examination Quality"
+      },
+      "domains": [
+        "learning",
+        "knowledge"
+      ],
+      "url": "https://eqai.moip.ai.kr/notice",
+      "repository": null,
+      "status": "paused",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "심사품질 이슈와 브리핑",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "peq-rule-engine",
+      "name": {
+        "ko": "PEQ Rule Engine",
+        "en": "PEQ Rule Engine"
+      },
+      "domains": [
+        "knowledge",
+        "intelligence",
+        "research"
+      ],
+      "url": "https://peqrule.moip.ai.kr/",
+      "repository": null,
+      "status": "research",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "Fact–Rule–Evidence 기반 규칙 진단 및 근거 추적 연구·시연",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "markush-research",
+      "name": {
+        "ko": "Markush 청구항 심사 연구",
+        "en": "Markush Claim Examination Research"
+      },
+      "domains": [
+        "research",
+        "knowledge"
+      ],
+      "url": "https://markush.caipex.site/",
+      "repository": null,
+      "status": "research",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "일반식·R 치환기·제외 조건 및 문헌 근거 연구",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "examination-quality-future",
+      "name": {
+        "ko": "심사품질의 미래 연구전시",
+        "en": "Future of Examination Quality"
+      },
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://research.caipex.site/",
+      "repository": null,
+      "status": "research",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "가상 사건으로 근거·규칙·UNKNOWN·인간 검토 체험",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "noema-portal",
+      "name": {
+        "ko": "NOEMA 포털",
+        "en": "NOEMA Portal"
+      },
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://creative-lab.moip.ai.kr/",
+      "repository": null,
+      "status": "research",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "AI 인지 및 표현 인터랙티브 연구·전시",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "continuity-dummy",
+      "name": {
+        "ko": "지식재산처 Continuity Dummy",
+        "en": "MOIP Continuity Dummy"
+      },
+      "domains": [
+        "research",
+        "work"
+      ],
+      "url": "https://dummy.moip.ai.kr/",
+      "repository": null,
+      "status": "experimental",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "비상시 업무 연속성 탐색 훈련·실험",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "ai-spacetime-lab",
+      "name": {
+        "ko": "AI Spacetime Lab",
+        "en": "AI Spacetime Lab"
+      },
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://spacetime.moip.ai.kr/",
+      "repository": "https://github.com/teamprotofelix/AI_Spacetime_Lab",
+      "status": "research",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "상대성이론·우주론 및 인과 구조 시뮬레이션",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "caipex",
+      "name": {
+        "ko": "CAIPEX",
+        "en": "CAIPEX"
+      },
+      "domains": [
+        "network",
+        "research"
+      ],
+      "url": "https://caipex.site",
+      "repository": null,
+      "status": "partner",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "AI 기반 지식재산 심사품질 학회로 소개",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "teamprotofelix",
+      "name": {
+        "ko": "TeamProtoFelix",
+        "en": "TeamProtoFelix"
+      },
+      "domains": [
+        "network",
+        "intelligence"
+      ],
+      "url": "https://protofelix.moip.ai.kr",
+      "repository": null,
+      "status": "partner",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "AI 개발팀으로 소개",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "id": "ai-invention-office",
+      "name": {
+        "ko": "AI 발명 특허청 (AIO)",
+        "en": "AI Invention Office (AIO)"
+      },
+      "domains": [
+        "network",
+        "research"
+      ],
+      "url": "https://invention.moip.ai.kr/",
+      "repository": "https://github.com/teamprotofelix/AI_Invention_Office",
+      "status": "partner",
+      "access": "unknown",
+      "runtimeHealth": "not_checked",
+      "implementationVersion": null,
+      "summaryKo": "AI 발명 기여와 근거를 기록·탐구하는 연구 플랫폼",
+      "sourceUrl": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    }
+  ],
+  "relations": [
+    {
+      "source": "service:ai-invention-office",
+      "target": "domain:network",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-invention-office",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-spacetime-lab",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-spacetime-lab",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:arcade",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cafe-bara",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cafe-bara",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:caipex",
+      "target": "domain:network",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:caipex",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:caipex",
+      "target": "service:teamprotofelix",
+      "predicate": "collaborates_with",
+      "verification": "source_described",
+      "description": "포털 파트너 소개 문구; 계약 관계 미검증",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:cases",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cases",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claims",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claims",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:contest",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:contest",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:continuity-dummy",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:continuity-dummy",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:diagnosis-sheet",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:marie-control",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:marie-control",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:marie-control",
+      "target": "service:peq-rule-engine",
+      "predicate": "uses",
+      "verification": "source_described",
+      "description": "포털 설명에 PEQ Rule Engine 연계 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:markush-research",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:markush-research",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:noema-portal",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:noema-portal",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:notice",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:notice",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:openmodel",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:openmodel",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:prompt-manager",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:prompt-manager",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quality",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quality",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-checklist",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-checklist",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-reviewer",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-reviewer",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:search-agent",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:search-agent",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:teamprotofelix",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:teamprotofelix",
+      "target": "domain:network",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:trademarkbot",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:trademarkbot",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    }
+  ]
+}

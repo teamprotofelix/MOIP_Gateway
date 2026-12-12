@@ -22,6 +22,8 @@ class ObservatoryTests(unittest.TestCase):
             with self.subTest(url=url), self.assertRaises(ValueError): monitor.endpoint(url)
         with self.assertRaises(ValueError): monitor.allowed_redirect('https://example.org/','https://example.org/','https://evil.example/')
         with self.assertRaises(ValueError): monitor.allowed_redirect('https://example.org/','https://example.org/','/login')
+        for malformed in ('https://[::1','https://example.org:bad/'):
+            with self.assertRaises(monitor.PolicyError): monitor.allowed_redirect('https://example.org/','https://example.org/',malformed)
     def test_dns_private_and_rebinding(self):
         for ip in ('127.0.0.1','10.0.0.1','169.254.169.254','::1','fc00::1','fe80::1','::ffff:8.8.8.8'):
             with patch('socket.getaddrinfo',return_value=[(0,0,0,'',(ip,443))]),self.assertRaises(monitor.PolicyError):monitor.public_addresses('example.org')

@@ -53,7 +53,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/observatory"
           remote=$(git ls-remote --heads origin refs/heads/observatory-data)
           if [ -n "$remote" ]; then
-            git fetch --no-tags origin refs/heads/observatory-data
+            git fetch --depth=1 --no-tags origin refs/heads/observatory-data
             git show FETCH_HEAD:latest.json > "$RUNNER_TEMP/observatory/latest.json"
             echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           else
@@ -132,7 +132,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/observatory"
           remote=$(git ls-remote --heads origin refs/heads/observatory-data)
           if [ -n "$remote" ]; then
-            git fetch --no-tags origin refs/heads/observatory-data
+            git fetch --depth=1 --no-tags origin refs/heads/observatory-data
             git show FETCH_HEAD:latest.json > "$RUNNER_TEMP/observatory/latest.json"
             echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           else
@@ -245,7 +245,7 @@ jobs:
           python -m pip install -r requirements-build.txt
           args=()
           if [ "$DATA_SHA" != none ]; then
-            git fetch --no-tags origin refs/heads/observatory-data
+            git fetch --depth=1 --no-tags origin refs/heads/observatory-data
             test "$(git rev-parse FETCH_HEAD)" = "$DATA_SHA"
             git show FETCH_HEAD:latest.json > "$RUNNER_TEMP/observatory.json"
             args+=(--observations "$RUNNER_TEMP/observatory.json")

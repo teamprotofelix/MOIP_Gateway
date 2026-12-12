@@ -11,9 +11,12 @@ class PolicyError(ValueError):
     pass
 
 def endpoint(url):
-    p=urlsplit(url)
+    try:
+        p=urlsplit(url); port=p.port
+    except ValueError as exc:
+        raise PolicyError('malformed endpoint') from exc
     if (p.scheme!='https' or not p.hostname or p.username is not None or p.password is not None
-        or p.port not in (None,443) or p.query or p.fragment or '\\' in url
+        or port not in (None,443) or p.query or p.fragment or '\\' in url
         or any(c.isspace() or ord(c)<32 for c in url) or p.hostname=='localhost'):
         raise PolicyError('unsafe endpoint')
     try:
@@ -32,7 +35,7 @@ def public_addresses(host):
         a=ipaddress.ip_address(ip)
         if not a.is_global or a.is_multicast or a.is_reserved or getattr(a,'ipv4_mapped',None):
             raise PolicyError('non-public DNS result')
-    return ips
+    return sorted(ips,key=lambda ip: ipaddress.ip_address(ip).version)
 
 class PinnedHTTPS(http.client.HTTPSConnection):
     def __init__(self,host,ip,timeout):
@@ -52,7 +55,10 @@ def certificate(cert):
     return {'state':'verified','expiresAt':expires.isoformat(),'issuer':issuer}
 
 def allowed_redirect(original,current,location):
-    target=urljoin(current,location)
+    try:
+        target=urljoin(current,location)
+    except ValueError as exc:
+        raise PolicyError('malformed redirect') from exc
     p=endpoint(target); src=endpoint(original)
     if p.hostname!=src.hostname or (p.path or '/').rstrip('/')!=(src.path or '/').rstrip('/'):
         raise PolicyError('redirect not approved')

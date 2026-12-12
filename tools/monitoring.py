@@ -69,7 +69,7 @@ def empty(environment):
 def validate(data,environment,targets):
     Draft202012Validator(ecosystem.read(ROOT/'schemas/observations.schema.json')).validate(data)
     if data['environment']!=environment: raise ValueError('environment mismatch')
-    ids={t['monitorId'] for t in targets}; previous=None; known=set()
+    ids={t['monitorId']:t for t in targets}; previous=None; known=set()
     for run in data['runs']:
         at=timestamp(run['at'])
         if previous and at<=previous: raise ValueError('unordered observations')
@@ -79,6 +79,9 @@ def validate(data,environment,targets):
         for row in run['rows']:
             if row['monitorId'] not in ids or row['monitorId'] in seen: raise ValueError('invalid row identity')
             seen.add(row['monitorId'])
+            target=ids[row['monitorId']]
+            if row['finalUrl'] is not None and monitor.allowed_redirect(target['endpoint'],target['endpoint'],row['finalUrl'])!=row['finalUrl']: raise ValueError('invalid final URL')
+            if row['status'] in SUCCESS and row['httpStatus'] not in target['expectedStatusCodes']: raise ValueError('unexpected successful status')
             if abs((timestamp(row['observedAt'])-at).total_seconds())>600: raise ValueError('invalid observation time')
             cert=row['certificate']
             if cert['state']=='verified': timestamp(cert['expiresAt'])

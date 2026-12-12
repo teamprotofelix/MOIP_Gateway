@@ -58,6 +58,8 @@ class ObservatoryTests(unittest.TestCase):
         bad=copy.deepcopy(d);bad['runs'][0]['rows']*=2
         with self.assertRaises(ValueError):M.validate(bad,'preview',self.targets)
         with self.assertRaises(ValueError):M.validate(d,'production',self.targets)
+        bad=copy.deepcopy(d);bad['runs'][0]['rows'][0]['finalUrl']='https://evil.example/'
+        with self.assertRaises(ValueError):M.validate(bad,'preview',self.targets)
     def test_certificate_and_allowed_redirect(self):
         cert={'notAfter':'Jan  2 00:00:00 2027 GMT','issuer':((('commonName','Example CA'),),)}
         self.assertEqual(monitor.certificate(cert)['expiresAt'],'2027-01-02T00:00:00+00:00')

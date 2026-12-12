@@ -19,13 +19,12 @@ await p.goto(origin+'/status.html');await p.locator('#monitor-g-eqai').waitFor()
 await c.setOffline(true);await p.reload();await p.locator('#monitor-g-eqai').waitFor();assert.equal(await p.locator('#obs-list details .obs-reachable').count(),0);assert.deepEqual(errors,[]);
 // Inject test-only fixture into an isolated context; never publish synthetic data.
 const mock=await b.newContext({serviceWorkers:'block'}),mp=await mock.newPage();
-await mp.goto(origin+'/status.html');await mp.locator('#monitor-g-eqai').waitFor();
-const config=await mp.evaluate(()=>globalThis.MOIP_OBSERVATORY);
+const config=await p.evaluate(()=>globalThis.MOIP_OBSERVATORY);
 const at=new Date(Date.now()-60000).toISOString(),rid=at.slice(0,13),target=config.targets.find(x=>x.monitorId==='g-eqai');
 const row={monitorId:target.monitorId,observedAt:at,status:'reachable',attempts:1,httpStatus:200,responseMs:100,error:null,redirects:0,finalUrl:target.endpoint,certificate:{state:'verified',expiresAt:new Date(Date.now()+7*86400000).toISOString(),issuer:'Test CA'}};
 const fixture={schemaVersion:1,environment:config.environment,lastSuccessfulRunAt:at,runs:[{id:rid,at,rows:[row]}],incidents:[],daily:[]};
 await mp.route('**/monitoring/latest.json',r=>r.fulfill({json:fixture}));
-await mp.reload();await mp.locator('#monitor-g-eqai .obs-reachable').waitFor();
+await mp.goto(origin+'/status.html');await mp.locator('#monitor-g-eqai .obs-reachable').waitFor();
 await mp.locator('#monitor-g-eqai summary').click();await mp.locator('#monitor-g-eqai svg').first().waitFor();
 await mp.waitForFunction(async()=>{const c=await caches.open('moip-observatory-v1-'+MOIP_OBSERVATORY.environment);return !!(await c.match('/monitoring/latest.json'));});
 await mp.unroute('**/monitoring/latest.json');await mp.route('**/monitoring/latest.json',r=>r.fulfill({body:'{broken',contentType:'application/json'}));

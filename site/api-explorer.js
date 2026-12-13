@@ -14,9 +14,10 @@ function reset(){
   data=null; raw=''; output.textContent=''; tree.replaceChildren(); filter.value=''; filter.disabled=true;
   get('copy').disabled=true; get('download').disabled=true;
 }
-async function fetchJson(path,signal){
+async function fetchJson(path,signal,onHttp){
   if(!allowed.test(path)) throw Error('path');
   const response=await fetch(path,{credentials:'omit',redirect:'error',cache:'no-cache',signal});
+  onHttp?.(response.status);
   if(!response.ok) throw Error('HTTP '+response.status);
   if(!/application\/(?:[\w.+-]*\+)?json\b/i.test(response.headers.get('content-type')||'')) throw Error('Content-Type');
   const reader=response.body.getReader(), chunks=[];
@@ -39,6 +40,75 @@ function envelope(v){
 async function sha(bytes){
   if(!globalThis.crypto?.subtle) return null;
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+// The resource-to-schema contract is independent of downloaded metadata.
+const prefix='/api/v1/';
+const kinds=['gateway','discovery','services','service','capabilities','intents','domains','ecosystem','relationships','knowledge','knowledge-document','observatory','manifest','agent-guide'];
+function expectedSchema(path){
+  if(!allowed.test(path)) throw Error('resource path');
+  const name=path.slice(prefix.length,-5);
+  if(name.startsWith('schemas/')&&kinds.includes(name.slice(8)))return null;
+  let kind=({index:'discovery','observatory/latest':'observatory','observatory/manifest':'manifest'})[name];
+  if(!kind&&/^services\/[a-z0-9-]+$/.test(name))kind='service';
+  if(!kind&&/^knowledge\/[a-z0-9-]+$/.test(name))kind='knowledge-document';
+  if(!kind&&fixed.includes(path)&&kinds.includes(name))kind=name;
+  if(!kind)throw Error('unknown resource');
+  return prefix+'schemas/'+kind+'.json';
+}
+function exactKeys(v,keys){
+  return v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+}
+function canonical(v){
+  if(Array.isArray(v))return v.map(canonical);
+  if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));
+  return v;
+}
+const hex=/^[0-9a-f]{64}$/;
+async function checkedManifest(response,dynamic){
+  const v=response.value, m=v?.data;
+  if(!envelope(v)||!exactKeys(v,['apiVersion','gatewayVersion','environment','schemaVersion','data'])||
+    !exactKeys(m,['publicationId','scope','entries'])||m.scope!==(dynamic?'observatory':'static')||
+    typeof m.publicationId!=='string'||!hex.test(m.publicationId)||!Array.isArray(m.entries)||m.entries.length>1000)throw Error('manifest structure/scope');
+  const self=prefix+(dynamic?'observatory/':'')+'manifest.json', entries=new Map();
+  for(const e of m.entries){
+    if(!exactKeys(e,['path','sha256','bytes','schema'])||typeof e.path!=='string'||e.path===self||
+      e.path.startsWith(prefix+'observatory/')!==dynamic||entries.has(e.path)||
+      typeof e.sha256!=='string'||!hex.test(e.sha256)||!Number.isInteger(e.bytes)||e.bytes<0||e.bytes>4*1024*1024||
+      e.schema!==expectedSchema(e.path))throw Error('manifest entry/schema/scope');
+    entries.set(e.path,e);
+  }
+  const required=dynamic?[prefix+'observatory/latest.json']:[...fixed.filter(p=>p!==self&&!p.startsWith(prefix+'observatory/')),...kinds.map(k=>prefix+'schemas/'+k+'.json')];
+  if(required.some(p=>!entries.has(p))||dynamic&&entries.size!==1)throw Error('manifest completeness');
+  // Only ASCII keys, paths and digests, and bounded integers are admitted here;
+  // sorted JSON with two-space indentation matches the Python publisher.
+  const id=await sha(new TextEncoder().encode(JSON.stringify(canonical(m.entries),null,2)+'\n'));
+  if(!id||id!==m.publicationId)throw Error('manifest publication ID');
+  return entries;
+}
+async function checkedBytes(response,entry){
+  if(!entry||entry.bytes!==response.bytes.length)throw Error('manifest entry/size');
+  const hash=await sha(response.bytes);
+  if(!hash||hash!==entry.sha256)throw Error('digest');
+}
+function checkedDiscovery(v,entries){
+  const d=v.data;
+  if(!Array.isArray(d.resources)||d.staticManifest!==prefix+'manifest.json'||d.observationManifest!==prefix+'observatory/manifest.json')throw Error('discovery manifest paths');
+  const want=new Set([...entries.keys(),prefix+'manifest.json',prefix+'observatory/latest.json',prefix+'observatory/manifest.json']), seen=new Set();
+  for(const x of d.resources){
+    if(!exactKeys(x,['path','schema','method','dynamic'])||!want.has(x.path)||seen.has(x.path)||
+       x.schema!==expectedSchema(x.path)||x.method!=='GET'||x.dynamic!==x.path.startsWith(prefix+'observatory/'))throw Error('discovery resource contract');
+    seen.add(x.path);
+  }
+  if(seen.size!==want.size)throw Error('discovery completeness');
+  return seen;
+}
+async function checkedSchema(response,path,staticEntries,signal){
+  const schemaPath=expectedSchema(path);
+  if(schemaPath===null)return false;
+  const spec=await fetchJson(schemaPath,signal);
+  await checkedBytes(spec,staticEntries.get(schemaPath));
+  if(!schemaValid(response.value,spec.value))throw Error('schema validation');
+  return true;
 }
 // Validate the deliberately bounded schema dialect generated by open_gateway.py.
 // Any unknown validation keyword fails closed rather than pretending full Draft 2020-12 support.
@@ -101,41 +171,36 @@ async function load(){
   reset(); status('result',labels.loading);
   get('address').href=path;
   try{
-    const response=await fetchJson(path,signal);
+    const response=await fetchJson(path,signal,http=>{if(run===token)status('http',String(http));});
     if(run!==token)return;
-    status('http',String(response.http));status('json',labels.verified);
-    const isSchema=path.startsWith('/api/v1/schemas/');
+    status('json',labels.verified);
+    const isSchema=expectedSchema(path)===null;
     if(!isSchema&&!envelope(response.value))throw Error('version/environment');
-    const dynamic=path.startsWith('/api/v1/observatory/');
-    const manifestPath='/api/v1/'+(dynamic?'observatory/':'')+'manifest.json';
+    const dynamic=path.startsWith(prefix+'observatory/');
+    const manifestPath=prefix+(dynamic?'observatory/':'')+'manifest.json';
     const manifest=path===manifestPath?response:await fetchJson(manifestPath,signal);
+    let entries;
+    try{entries=await checkedManifest(manifest,dynamic);
+      if(path!==manifestPath)await checkedBytes(response,entries.get(path));
+    }catch(e){if(run===token)status('integrity',labels.mismatch);throw e;}
     if(run!==token)return;
-    if(!envelope(manifest.value))throw Error('manifest');
-    const entries=manifest.value.data.entries;
-    if(!Array.isArray(entries))throw Error('manifest entries');
-    const entry=entries.find(x=>x.path===path);
-    if(path!==manifestPath){
-      if(!entry||entry.bytes!==response.bytes.length)throw Error('manifest entry');
-      const hash=await sha(response.bytes);
+    if(path!==manifestPath)status('integrity',labels.verified);
+    const staticManifest=dynamic?await fetchJson(prefix+'manifest.json',signal):manifest;
+    const staticEntries=dynamic?await checkedManifest(staticManifest,false):entries;
+    try{
+      // The expected schema is mandatory even when metadata is malformed.
+      const validated=await checkedSchema(response,path,staticEntries,signal);
+      if(path===prefix+'index.json')checkedDiscovery(response.value,staticEntries);
       if(run!==token)return;
-      if(hash&&hash!==entry.sha256){status('integrity',labels.mismatch);throw Error('digest');}
-      status('integrity',hash?labels.verified:labels.unverified);
-    }
-    if(entry?.schema && allowed.test(entry.schema)&&entry.schema.startsWith('/api/v1/schemas/')){
-      const spec=await fetchJson(entry.schema,signal);
-      const staticManifest=dynamic?await fetchJson('/api/v1/manifest.json',signal):manifest;
-      if(!envelope(staticManifest.value))throw Error('schema manifest');
-      const se=staticManifest.value.data.entries.find(x=>x.path===entry.schema);
-      const hash=await sha(spec.bytes);
-      if(run!==token)return;
-      if(!se||se.bytes!==spec.bytes.length||hash&&hash!==se.sha256)throw Error('schema digest');
-      if(!schemaValid(response.value,spec.value)){status('schema',labels.mismatch);throw Error('schema');}
-      status('schema',hash?labels.verified:labels.unverified);
-    }
+      if(validated)status('schema',labels.verified);
+    }catch(e){if(run===token)status('schema',labels.mismatch);throw e;}
     if(run!==token)return;
     data=response.value;raw=response.text;output.textContent=raw;
     filter.disabled=!Array.isArray(data.data);get('copy').disabled=false;get('download').disabled=false;
-    status('result',labels.verified+' · '+(data.gatewayVersion||'JSON Schema')+' · '+(navigator.onLine&&!response.cached&&!manifest.cached?'':labels.offline));
+    // A manifest has no self hash and a schema file has no meta-schema check.
+    // Do not report complete verification for either of these cases.
+    const result=path===manifestPath||isSchema?labels.unverified:labels.verified;
+    status('result',result+' · '+(data.gatewayVersion||'JSON Schema')+' · '+(navigator.onLine&&!response.cached&&!manifest.cached&&!staticManifest.cached?'':labels.offline));
     freshness(data);draw();
   }catch(e){if(run!==token)return;status('result',labels.error+' ('+String(e.message).slice(0,80)+')');}
 }
@@ -144,16 +209,13 @@ function options(){
 }
 (async()=>{
   try{
-    const response=await fetchJson('/api/v1/index.json');
-    if(!envelope(response.value)||!Array.isArray(response.value.data.resources))throw Error('discovery');
-    const manifest=await fetchJson('/api/v1/manifest.json');
-    if(!envelope(manifest.value)||manifest.value.data.scope!=='static')throw Error('manifest');
-    const entry=manifest.value.data.entries.find(x=>x.path==='/api/v1/index.json');
-    const hash=await sha(response.bytes);
-    if(!entry||entry.bytes!==response.bytes.length||!hash||entry.sha256!==hash)throw Error('discovery integrity');
-    for(const x of response.value.data.resources){
-      if(typeof x.path==='string'&&allowed.test(x.path)&&(/^\/api\/v1\/(?:services|knowledge|schemas)\/[a-z0-9-]+\.json$/.test(x.path)||fixed.includes(x.path)))paths.add(x.path);
-    }
+    const response=await fetchJson(prefix+'index.json');
+    if(!envelope(response.value))throw Error('discovery envelope');
+    const manifest=await fetchJson(prefix+'manifest.json');
+    const entries=await checkedManifest(manifest,false);
+    await checkedBytes(response,entries.get(prefix+'index.json'));
+    await checkedSchema(response,prefix+'index.json',entries);
+    for(const path of checkedDiscovery(response.value,entries))paths.add(path);
   }catch{}
   options();let requested='';try{requested=decodeURIComponent(location.hash.slice(1));}catch{}
   select.value=paths.has(requested)?requested:'/api/v1/index.json';

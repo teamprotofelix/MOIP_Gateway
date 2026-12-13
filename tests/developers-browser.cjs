@@ -1,5 +1,8 @@
 const { chromium }=require('playwright');
 const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const origin=process.env.GATEWAY_TEST_ORIGIN||'http://localhost:8000';
@@ -42,6 +45,40 @@ const assert=require('node:assert/strict');
   await page.route('**/api/v1/services/claims.json',route=>route.fulfill({contentType:'application/json',body:'{"data":"tampered"}'}));
   await page.click('#api-load');await page.waitForFunction(()=>document.querySelector('#api-result').textContent.includes('조회 실패'));
   assert.equal(await page.locator('#api-copy').isDisabled(),true);
+  await page.unroute('**/api/v1/services/claims.json');
+  const resource='/api/v1/services/claims.json';
+  const mp='/api/v1/manifest.json';
+  const actual=await (await context.request.get(origin+resource)).json();
+  const original=await (await context.request.get(origin+mp)).json();
+  const badBody=JSON.stringify({...actual,data:'bad'});
+  for(const scenario of ['missing-schema','wrong-schema','duplicate','wrong-scope','bad-id','wrong-hash','invalid-data']){
+    const m=structuredClone(original), e=m.data.entries.find(x=>x.path===resource);
+    if(scenario==='missing-schema')e.schema=null;
+    if(scenario==='wrong-schema')e.schema='/api/v1/schemas/gateway.json';
+    if(scenario==='duplicate')m.data.entries.push({...e});
+    if(scenario==='wrong-scope')m.data.scope='observatory';
+    e.bytes=Buffer.byteLength(badBody);e.sha256=digest(badBody);
+    if(scenario==='wrong-hash')e.sha256='0'.repeat(64);
+    m.data.publicationId=digest(JSON.stringify(canonical(m.data.entries),null,2)+'\n');
+    if(scenario==='bad-id')m.data.publicationId='0'.repeat(64);
+    await page.route('**'+resource,route=>route.fulfill({contentType:'application/json',body:badBody}));
+    await page.route('**'+mp,route=>route.fulfill({contentType:'application/json',body:JSON.stringify(m)}));
+    await page.click('#api-load');
+    await page.waitForFunction(()=>document.querySelector('#api-result').textContent.includes('조회 실패'));
+    assert.equal(await page.locator('#api-copy').isDisabled(),true,scenario);
+    assert.equal(await page.locator('#api-download').isDisabled(),true,scenario);
+    assert.equal(await page.locator('#api-output').textContent(),'',scenario);
+    await page.unroute('**'+resource);await page.unroute('**'+mp);
+  }
+  await page.route('**'+resource,route=>route.fulfill({status:200,contentType:'application/json',body:'not-json'}));
+  await page.click('#api-load');await page.waitForFunction(()=>document.querySelector('#api-result').textContent.includes('조회 실패'));
+  assert.equal(await page.locator('#api-http').textContent(),'200');
+  await page.unroute('**'+resource);
+  await page.selectOption('#api-resource',mp);
+  await page.waitForFunction(()=>document.querySelector('#api-output').textContent.includes('publicationId'));
+  assert.notEqual(await page.locator('#api-integrity').textContent(),'확인');
+  assert.equal(await page.locator('#api-schema').textContent(),'확인');
+  assert.match(await page.locator('#api-result').textContent(),/미검증/);
   await context.close();
   const offline=await browser.newContext();
   const cached=await offline.newPage();
@@ -55,6 +92,6 @@ const assert=require('node:assert/strict');
   await cached.waitForFunction(()=>document.querySelector('#api-output').textContent.includes('supportedByGateway'));
   assert.match(await cached.locator('#api-result').textContent(),/오프라인/);
   await offline.close();
-  console.log('Developer Center browser checks: 7 viewport/locale groups + copy/download, error rejection and offline cache');
+  console.log('Developer Center browser checks: 7 viewport/locale groups + copy/download, error rejection, 7 manifest/data tamper cases, HTTP/JSON separation, manifest self-hash disclosure and offline cache');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

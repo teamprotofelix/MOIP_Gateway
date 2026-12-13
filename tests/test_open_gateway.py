@@ -6,6 +6,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from tools.build import build
 from tools.open_gateway import encoded, safe_url
+from tools import monitoring, registry, ecosystem
+from tools.build import SITE
 
 class PublicApiTests(unittest.TestCase):
     @classmethod
@@ -76,6 +78,43 @@ class PublicApiTests(unittest.TestCase):
         self.assertIn('"api/v1/schemas/services.json"',sw)
         self.assertNotIn('"api/v1/observatory/latest.json"',sw)
         self.assertNotIn('"api/v1/knowledge/architecture.json"',sw)
+    def test_excluded_retained_history_is_not_current_api_evidence(self):
+        services=registry.load_registry(SITE)['services']
+        eco,mappings,_=ecosystem.load(services)
+        targets=monitoring.policy(services,eco,mappings)['targets']
+        active=next(t for t in targets if t['enabled'])
+        excluded=next(t for t in targets if not t['enabled'])
+        history=monitoring.empty('preview')
+        for hour in (0,1):
+            at=f'2026-01-01T{hour:02}:17:00+00:00'
+            rows=[]
+            for target in (active,excluded):
+                code=503 if target==excluded else 200
+                rows.append(dict(monitorId=target['monitorId'],observedAt=at,
+                    status='unavailable' if code==503 else 'reachable',attempts=2 if code==503 else 1,
+                    httpStatus=code,responseMs=100,error=None,redirects=0,finalUrl=target['endpoint'],
+                    certificate=dict(state='verified',expiresAt='2027-01-01T00:00:00+00:00',issuer='Test CA')))
+            monitoring.append(history,dict(id=at[:13],at=at,rows=rows))
+        monitoring.validate(history,'preview',targets)
+        path=Path(self.tmp.name)/'historical.json'
+        monitoring.write(path,history)
+        original=path.read_bytes()
+        dest=Path(self.tmp.name)/'historical-build'
+        build(dist=dest,preview=True,observations=path)
+        projected=json.loads((dest/'api/v1/observatory/latest.json').read_bytes())['data']
+        by_id={t['id']:t for t in projected['targets']}
+        disabled=by_id[excluded['monitorId']]
+        self.assertEqual(disabled['measurement'],'excluded')
+        self.assertIsNone(disabled['latest'])
+        self.assertIsNone(disabled['latestIncident'])
+        self.assertEqual(disabled['statistics'],monitoring.stats([]))
+        self.assertEqual(disabled['coverage'],dict(retainedRuns=0,sampledRuns=0,percent=None))
+        enabled=by_id[active['monitorId']]
+        self.assertEqual(enabled['measurement'],'observed')
+        self.assertEqual(enabled['statistics']['samples'],2)
+        self.assertEqual(enabled['coverage']['percent'],100)
+        self.assertEqual(path.read_bytes(),original)
+        self.assertEqual(json.loads((dest/'monitoring/latest.json').read_bytes()),history)
     def test_schema_rejects_private_and_invalid_values(self):
         s=self.read('/api/v1/services/gateway.json')
         validator=Draft202012Validator(self.read('/api/v1/schemas/service.json'))

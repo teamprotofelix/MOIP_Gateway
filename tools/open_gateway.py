@@ -236,11 +236,13 @@ def write_public(dist, services, eco_bundle, origin, version, locales, environme
     observed=[]
     for t in targets:
         mid=t['monitorId']
-        rows=[row for run in obs['runs'] for row in run['rows'] if row['monitorId']==mid]
+        # Excluded targets may have retained evidence from an earlier policy.
+        # Preserve that history in the original snapshot, not the current public API.
+        rows=[row for run in obs['runs'] for row in run['rows'] if row['monitorId']==mid] if t['enabled'] else []
         last=rows[-1] if rows else None
         latest=None if not last else dict(pick(last,('observedAt','httpStatus','status','responseMs')),
             tlsState=last['certificate']['state'],tlsExpiresAt=last['certificate']['expiresAt'])
-        incidents=[i for i in obs['incidents'] if i['monitorId']==mid]
+        incidents=sorted((i for i in obs['incidents'] if i['monitorId']==mid),key=lambda i:monitoring.timestamp(i['firstFailureAt'])) if t['enabled'] else []
         observed.append({'id':mid,'gatewayServiceId':t['gatewayServiceId'],'ecosystemServiceId':t['ecosystemServiceId'],'platform':t['platform'],
                          'enabled':t['enabled'],'measurement':'excluded' if not t['enabled'] else 'observed' if last else 'not_checked',
                          'latest':latest,'statistics':monitoring.stats(rows),

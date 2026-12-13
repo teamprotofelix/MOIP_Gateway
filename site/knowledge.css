@@ -1,0 +1,24 @@
+/* Knowledge library uses the existing theme tokens. */
+.k-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+.k-reader,.k-markdown,.k-layout aside{min-width:0;overflow-wrap:anywhere}
+.k-reader h1{font-size:clamp(1.7rem,4vw,2.8rem)}
+.k-markdown{line-height:1.8;margin-block:1.5rem;padding-block:1rem;border-block:1px solid var(--line)}
+.k-markdown h1{font-size:1.9rem}.k-markdown h2{font-size:1.5rem}.k-markdown h3{font-size:1.2rem}
+.k-markdown h1,.k-markdown h2,.k-markdown h3{scroll-margin-top:1rem}
+.k-markdown pre,.k-markdown table{max-width:100%;overflow:auto;display:block}
+.k-markdown pre{background:var(--raised);padding:1rem;border-radius:.6rem;white-space:pre}
+.k-markdown table{border-collapse:collapse}.k-markdown td,.k-markdown th{padding:.55rem;border:1px solid var(--line);min-width:8rem}
+.k-markdown blockquote{border-inline-start:3px solid var(--accent);padding-inline-start:1rem;margin-inline:0}
+.k-markdown code,.k-provenance code{overflow-wrap:anywhere}
+.k-details{border:1px solid var(--line);border-radius:.6rem;background:var(--surface);padding:.7rem}
+.k-details summary{font-weight:700;cursor:pointer}.k-details ul{padding-inline-start:1.25rem}
+.k-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem;margin-block:.8rem}
+#k-query,.k-filters select{font:inherit;display:block;width:100%;min-width:0;padding:.6rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.4rem}
+.k-group{margin-block:1.6rem}.k-snippet{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-favorite[aria-pressed=true]{background:var(--primary);color:var(--primary-ink)}
+.k-provenance dd{margin-inline-start:0}.k-domain-links{display:flex;flex-wrap:wrap;gap:.65rem 1rem}
+.k-level-3,.k-level-4,.k-level-5,.k-level-6{margin-inline-start:.6rem}
+#k-saved a{margin-inline-end:.7rem}
+@media(min-width:1024px){.k-layout{grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,12rem)}.k-toc{position:sticky;top:1rem}}
+@media(max-width:1023px){.k-toc{grid-row:2}.k-reader{grid-row:3}}
+@media print{.site-header,.site-footer,.k-layout aside,.k-reader button,.k-reader nav,.skip{display:none!important}.k-layout{display:block}.k-reader{color:#000;background:#fff}.k-markdown pre{white-space:pre-wrap}}

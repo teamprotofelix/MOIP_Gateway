@@ -13,7 +13,7 @@ class EcosystemTests(unittest.TestCase):
         self.assertEqual(len(self.data['domains']),6)
         self.assertNotIn('logos-01',{s['id'] for s in self.data['services']})
         self.assertTrue(all(e['verification']!='proposed' for e in self.data['relations']))
-        self.assertEqual(next(m for m in self.mappings['mappings'] if m['gatewayServiceId']=='marie-control')['mappingStatus'],'unresolved')
+        self.assertEqual(next(m for m in self.mappings['mappings'] if m['gatewayServiceId']=='marie-control')['mappingStatus'],'verified')
     def test_hash_rejects_tampering(self):
         d=copy.deepcopy(self.data);d['services'][0]['summaryKo']='changed'
         with self.assertRaises(ValueError): ecosystem.validate(d,self.mappings,self.meta,self.services)

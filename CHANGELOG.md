@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Marie AI Control Center address correction
+
+- Use the owner-confirmed new HTTPS entry point throughout the service registry, ecosystem platform links and Observatory allowlist. The Gateway/ecosystem records now resolve to one verified metadata identity and one enabled observation target (35 total, six enabled); this does not assert runtime health or public access.
+- Retire the two previous monitor IDs. Validate previous evidence against its original URL before projecting only current IDs; preserve unrelated history and original data-branch commits. The new endpoint begins with no observation. To roll back after monitoring writes, restore the corresponding pre-migration observation snapshot from the data branch as a reviewed forward commit. Pinned Knowledge Center documents remain historical snapshots.
+
 ## 1.0.0 — Integrated MOIP Gateway (release candidate)
 
 - Consolidate entry points and localized release/environment information without changing legacy routes.

@@ -9,7 +9,7 @@
 | 허브 | MOIP Gateway | 미기재 | 공개 | <https://moip.ai.kr/> | — |
 | 허브 | 심사품질(EQ) AI 센터 | 미기재 | 미기재 | <https://eqai.moip.ai.kr/> | — |
 | 연구 | PEQ Rule Engine | 미기재 | 미기재 | <https://peqrule.moip.ai.kr/> | — |
-| 운영 | Marie AI Control Center | 미기재 | 미기재 | <https://agent.moip.ai.kr/> | — |
+| 운영 | Marie AI Control Center | 미기재 | 미기재 | <https://marie-control-center.inwardis.chatgpt.site/> | — |
 | 일상 업무 | 심사사례 관리 시스템 | 운영 중 | 미기재 | <https://welcome.moip.ai.kr> | — |
 | 진단 지원 | 진단관 지원 AI | 운영 중 | 미기재 | <https://quality.moip.ai.kr> | — |
 | 진단 지원 | 특허청구범위 리뷰 시스템 | 운영 중 | 미기재 | <https://claims.moip.ai.kr/> | — |

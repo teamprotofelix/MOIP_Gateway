@@ -137,7 +137,7 @@ def render(data,mappings,meta,services,intents,lang,msg,prefix):
         cards.append(f'<article class="service-card eco-card" id="service-{escape(s["id"])}" data-ecosystem-id="{escape(s["id"])}" data-eco-domains="{escape(tags)}"><div class="card-body"><h3>{escape(title)}</h3><p>{escape(desc)}</p><p class="muted">{escape(badges)} · {escape(stage)} · {escape(msg["ecoAccess"])} · {escape(msg["ecoHealth"])}</p><div class="actions">{links}</div></div></article>')
     areas=''.join(f'<li id="area-{d}"><strong>{escape(names[d])}</strong> — {escape(msg["ecoRole."+d])}</li>' for d in DOMAINS)
     platforms=[]
-    for key,href in [('gateway',prefix+'/'),('eqai','https://eqai.moip.ai.kr/'),('ecosystem','https://ecosystem.moip.ai.kr/'),('hq',HQ),('peq','https://peqrule.moip.ai.kr/'),('marie','https://agent.moip.ai.kr/')]:
+    for key,href in [('gateway',prefix+'/'),('eqai','https://eqai.moip.ai.kr/'),('ecosystem','https://ecosystem.moip.ai.kr/'),('hq',HQ),('peq','https://peqrule.moip.ai.kr/'),('marie',gw['marie-control']['url'])]:
         platforms.append(f'<article class="service-card"><div class="card-body"><h3>{escape(msg["ecoPlatform."+key])}</h3><p>{escape(msg["ecoPlatformRole."+key])}</p>{link(href,msg["open"],key!="gateway")}</div></article>')
     relation_rows=[]
     by_id={s['id']:s for s in data['services']}

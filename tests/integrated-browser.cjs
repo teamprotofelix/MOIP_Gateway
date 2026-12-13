@@ -1,5 +1,8 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const expectedVersion = readFileSync(join(__dirname,'..','VERSION'),'utf8').trim();
 const origin = process.env.GATEWAY_TEST_ORIGIN || 'http://localhost:8000';
 if (!['http://localhost:8000','https://gateway-pr.moip.ai.kr'].includes(origin)) throw Error('Unsupported test origin');
 (async()=>{
@@ -11,6 +14,10 @@ if (!['http://localhost:8000','https://gateway-pr.moip.ai.kr'].includes(origin))
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(origin+'/'+lang);
       assert.equal(await page.locator('h1').textContent(),'MOIP Gateway');
+      const versionResponse=await page.request.get(origin+'/version.json');
+      assert.ok(versionResponse.ok());
+      assert.equal((await versionResponse.json()).version,expectedVersion);
+      assert.equal(await page.locator('footer a[href="/version.json"]').textContent(),'v'+expectedVersion);
       for (const width of [320,390,768,1024,1440,1920]) {
         await page.setViewportSize({width,height:900});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -39,7 +46,7 @@ if (!['http://localhost:8000','https://gateway-pr.moip.ai.kr'].includes(origin))
       await page.waitForFunction(()=>document.querySelector('#api-resource').options.length>10);
       await page.selectOption('#api-resource','/api/v1/services.json');
       await page.waitForFunction(()=>document.querySelector('#api-output').textContent.includes('supportedByGateway'));
-      assert.equal(JSON.parse(await page.locator('#api-output').textContent()).gatewayVersion,'1.0.0');
+      assert.equal(JSON.parse(await page.locator('#api-output').textContent()).gatewayVersion,expectedVersion);
       // Selecting a resource intentionally creates an in-page history entry.
       // Back must restore both the discovery URL and the verified response.
       await page.goBack();

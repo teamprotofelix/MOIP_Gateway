@@ -240,16 +240,27 @@ def precache(root):
         need(target.resolve().is_relative_to(root.resolve()) and target.is_file(), "invalid precache path")
         need(not path.startswith(("monitoring/", "api/v1/observatory/")), "dynamic observation precached")
 
-def compatible(root, baseline):
-    need(read(baseline, "version.json")["version"] == BASELINE, "wrong baseline")
+def compatible(root, baseline, mode="contract"):
+    need(mode in ("release", "contract"), "invalid baseline mode")
+    if mode == "release":
+        need(read(baseline, "version.json")["version"] == BASELINE, "wrong release baseline")
+        need(read(root, "version.json")["version"] == "1.0.0", "wrong release candidate")
     old = read(baseline, "api/v1/index.json")["data"]["resources"]
     new = read(root, "api/v1/index.json")["data"]["resources"]
-    need(unique(old, "path") == unique(new, "path"), "API route or discovery contract changed")
+    old_routes, new_routes = unique(old, "path"), unique(new, "path")
+    need(all(new_routes.get(path) == row for path, row in old_routes.items()), "existing API route or discovery contract changed")
+    if mode == "release":
+        need(old_routes == new_routes, "release API route set changed")
     for row in old:
         p = row["path"]
         a, b = read(baseline, p), read(root, p)
         if p.startswith("/api/v1/schemas/"):
             need(a == b, "strict API schema changed")
+            continue
+        # Later releases may update approved records and add routes, but the
+        # candidate must still satisfy all existing schemas and retain routes.
+        if mode == "contract":
+            Draft202012Validator(read(baseline, row["schema"]), format_checker=FormatChecker()).validate(b)
             continue
         a.pop("gatewayVersion")
         b.pop("gatewayVersion")
@@ -267,6 +278,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=Path("dist"))
     parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--baseline-mode", choices=("release", "contract"), default="contract")
     parser.add_argument("--repeat", type=Path)
     parser.add_argument("--report", type=Path, default=Path("release-audit.json"))
     args = parser.parse_args()
@@ -287,7 +299,8 @@ def main():
     run("internal links and static HTML anchors", lambda: internal_links(root))
     run("PWA precache boundaries", lambda: precache(root))
     run("static HTML safety, common credential patterns and basic accessibility", lambda: static_safety(root))
-    run("0.9.0 API compatibility", (lambda: compatible(root, args.baseline)) if args.baseline else None)
+    label = "pinned 0.9.0 release API identity" if args.baseline_mode == "release" else "PR base API contract compatibility"
+    run(label, (lambda: compatible(root, args.baseline, args.baseline_mode)) if args.baseline else None)
     run("deterministic artifact", (lambda: need(files(root) == files(args.repeat), "non-deterministic build")) if args.repeat else None)
     for item in ("physical installed PWA", "manual screen reader", "independent security assessment", "field Core Web Vitals", "production live HTTP verification", "disaster recovery exercise"):
         run(item, None)

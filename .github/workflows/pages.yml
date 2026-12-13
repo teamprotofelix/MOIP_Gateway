@@ -149,12 +149,21 @@ jobs:
           fi
       - name: Record source fingerprint and artifact sizes
         run: python tools/publication_metrics.py
-      - name: Build pinned 0.9.0 API baseline (PR only)
+      - name: Build verified PR base and repeat candidate
         if: github.event_name == 'pull_request'
         env:
-          BASELINE_SHA: f684dd4f9688d61e81af0dfe0864af59f2852d00003a95c0e4eaf4d7a0ab7225
+          BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+          PR_NUMBER: ${{ github.event.number }}
         run: |
-          git fetch --depth=1 --no-tags origin "$BASELINE_SHA"
+          # PR #9 alone must preserve the exact pre-release API data.
+          mode=contract
+          if [ "$BASE_REPO" = teamprotofelix/MOIP_Gateway ] && [ "$PR_NUMBER" = 9 ]; then
+            test "$BASELINE_SHA" = f684dd4f9688d61e81af0dfe0864af59f2852d00003a95c0e4eaf4d7a0ab7225
+            mode=release
+          fi
+          echo "GATEWAY_BASELINE_MODE=$mode" >> "$GITHUB_ENV"
+          git fetch --depth=1 --no-tags "https://github.com/$BASE_REPO.git" "$BASELINE_SHA"
           test "$(git rev-parse FETCH_HEAD)" = "$BASELINE_SHA"
           git worktree add --detach "$RUNNER_TEMP/gateway-baseline" FETCH_HEAD
           (cd "$RUNNER_TEMP/gateway-baseline" && time python tools/build.py)
@@ -163,7 +172,7 @@ jobs:
       - name: Audit integrated release
         run: |
           args=()
-          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then args+=(--baseline "$RUNNER_TEMP/gateway-baseline/dist" --repeat "$RUNNER_TEMP/gateway-repeat"); fi
+          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then args+=(--baseline "$RUNNER_TEMP/gateway-baseline/dist" --baseline-mode "${GATEWAY_BASELINE_MODE:?missing baseline mode}" --repeat "$RUNNER_TEMP/gateway-repeat"); fi
           python -m tools.audit_release "${args[@]}" --report "$RUNNER_TEMP/release-audit.json"
       - name: Preserve release audit evidence
         if: always() && github.event_name == 'pull_request'

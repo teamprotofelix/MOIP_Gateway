@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "documents": [
+    {
+      "id": "architecture",
+      "title": {
+        "ko": "아키텍처",
+        "en": "Architecture",
+        "ja": "アーキテクチャ"
+      },
+      "summary": {
+        "ko": "Gateway 정적 빌드와 시스템 구성",
+        "en": "Gateway static build and system structure",
+        "ja": "Gatewayの静的ビルドとシステム構成"
+      },
+      "category": "Architecture",
+      "tags": [
+        "서비스 레지스트리",
+        "Service Registry",
+        "システム構成",
+        "PWA"
+      ],
+      "kind": "local",
+      "language": "ko",
+      "translations": [
+        "ko"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/ARCHITECTURE.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/ARCHITECTURE.md",
+        "sha256": "981c8f854026422edc4e72220f46818cd331777376289056f9115b4201547aa0"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "network",
+        "knowledge"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "migration",
+      "title": {
+        "ko": "마이그레이션 기록",
+        "en": "Migration history",
+        "ja": "移行記録"
+      },
+      "summary": {
+        "ko": "초기 사이트 이전 기록",
+        "en": "Initial site migration history",
+        "ja": "初期サイトの移行記録"
+      },
+      "category": "Release Notes",
+      "tags": [
+        "migration",
+        "GitHub Pages"
+      ],
+      "kind": "local",
+      "language": "ko",
+      "translations": [
+        "ko"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/MIGRATION.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/MIGRATION.md",
+        "sha256": "15be73b51080c5baf625afd222abcf1e5825abe1857e9d2ad952ac0d5b1680a5"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "operations",
+      "title": {
+        "ko": "운영 가이드",
+        "en": "Operations guide",
+        "ja": "運用ガイド"
+      },
+      "summary": {
+        "ko": "빌드, 배포 및 검토 환경 운영",
+        "en": "Build, deployment and preview operations",
+        "ja": "ビルド・デプロイ・プレビュー運用"
+      },
+      "category": "Operations",
+      "tags": [
+        "PWA Cache",
+        "서비스 워커",
+        "GitHub Actions"
+      ],
+      "kind": "local",
+      "language": "ko",
+      "translations": [
+        "ko"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/OPERATIONS.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/OPERATIONS.md",
+        "sha256": "aaa2b5961ec04674176d518393b65662bfde7ba78d6ecd524ca5d66eca2f495b"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "work",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "navigator",
+      "title": {
+        "ko": "업무 내비게이터",
+        "en": "Intelligent Service Navigator",
+        "ja": "業務ナビゲーター"
+      },
+      "summary": {
+        "ko": "업무 목적 기반 서비스 추천과 검색",
+        "en": "Mission-based service discovery and search",
+        "ja": "業務目的別サービス検索と推薦"
+      },
+      "category": "User Guides",
+      "tags": [
+        "서비스 검색",
+        "AI 에이전트",
+        "AIエージェント",
+        "Service Registry"
+      ],
+      "kind": "local",
+      "language": "ko",
+      "translations": [
+        "ko"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/NAVIGATOR.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/NAVIGATOR.md",
+        "sha256": "3b4ab33f22167af6f494c277d435167a0016d1274118bb70b29fdda664105e23"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway",
+        "eqai"
+      ],
+      "domains": [
+        "work",
+        "learning"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "ecosystem",
+      "title": {
+        "ko": "생태계 통합",
+        "en": "Ecosystem integration",
+        "ja": "エコシステム統合"
+      },
+      "summary": {
+        "ko": "연합형 데이터 및 승인 스냅샷",
+        "en": "Federated data and approved snapshots",
+        "ja": "連合型データと承認済みスナップショット"
+      },
+      "category": "Architecture",
+      "tags": [
+        "생태계 스냅샷",
+        "Federated Architecture",
+        "SHA-256"
+      ],
+      "kind": "local",
+      "language": "en",
+      "translations": [
+        "en"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/ECOSYSTEM.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/ECOSYSTEM.md",
+        "sha256": "4ee51b403c17507d3d35b7b096af6ed747fc0bd77e64443fe86dbedf570f7ee3"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "network",
+        "knowledge"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "observatory",
+      "title": {
+        "ko": "서비스 운영 관제",
+        "en": "Service Observatory",
+        "ja": "サービス監視"
+      },
+      "summary": {
+        "ko": "HTTP·TLS 관측과 장애·복구 정책",
+        "en": "HTTP/TLS observation and incident policy",
+        "ja": "HTTP・TLS観測と障害・復旧方針"
+      },
+      "category": "Operations",
+      "tags": [
+        "인증서 관제",
+        "Service Monitoring",
+        "TLS",
+        "サービス監視"
+      ],
+      "kind": "local",
+      "language": "en",
+      "translations": [
+        "en"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/OBSERVATORY.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/OBSERVATORY.md",
+        "sha256": "e4dcdbeb7094aec7b36e001da804f72d990262b052bbf09a369508dea2230359"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "work",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "knowledge",
+      "title": {
+        "ko": "지식센터 개발 가이드",
+        "en": "Knowledge Center guide",
+        "ja": "知識センター開発ガイド"
+      },
+      "summary": {
+        "ko": "문서 발행, 검색, 출처 및 공개 정책",
+        "en": "Publication, search, provenance and public scope",
+        "ja": "文書公開・検索・出典・公開方針"
+      },
+      "category": "Developer Guides",
+      "tags": [
+        "Knowledge Registry",
+        "SHA-256 Validation",
+        "지식 검색"
+      ],
+      "kind": "local",
+      "language": "en",
+      "translations": [
+        "en"
+      ],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c",
+        "path": "docs/KNOWLEDGE.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/e70af149c4673c2b89759a9c56c5f905ea1569234e4168d1a501c1b8171b3b1c/docs/KNOWLEDGE.md",
+        "sha256": "c53b35ad84d6c8442c3543315136fc4b475ae8c089e6b73b5f3b1555bcb66489"
+      },
+      "revision": "1",
+      "appliesTo": "0.8.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "knowledge",
+        "learning"
+      ],
+      "related": [
+        "architecture",
+        "operations"
+      ],
+      "images": []
+    },
+    {
+      "id": "spacetime",
+      "title": {
+        "ko": "AI Spacetime Lab",
+        "en": "AI Spacetime Lab",
+        "ja": "AI Spacetime Lab"
+      },
+      "summary": {
+        "ko": "시공간 연구 프로젝트의 원본 소개",
+        "en": "Source overview of spacetime research project",
+        "ja": "時空研究プロジェクトの原典紹介"
+      },
+      "category": "Research",
+      "tags": [
+        "AI Spacetime Lab"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/AI_Spacetime_Lab",
+        "commit": "87cec2f5cf81aa51422fea5d8c78b3fc0592e5f0",
+        "path": "README.md",
+        "url": "https://github.com/teamprotofelix/AI_Spacetime_Lab/blob/87cec2f5cf81aa51422fea5d8c78b3fc0592e5f0/README.md",
+        "sha256": "8a0b3dce9f4202a2b1d18d450c7f74c19b50976c58de24aebfbfcc374d70a40c"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "research"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "invention",
+      "title": {
+        "ko": "AI Invention Office",
+        "en": "AI Invention Office",
+        "ja": "AI Invention Office"
+      },
+      "summary": {
+        "ko": "AI 발명 연구 프로젝트 원본 소개",
+        "en": "Source overview of AI invention research project",
+        "ja": "AI発明研究プロジェクトの原典紹介"
+      },
+      "category": "Research",
+      "tags": [
+        "AI Invention Office"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/AI_Invention_Office",
+        "commit": "a1ee78b43bb381c9b4397f6dfe1aafea137211f7",
+        "path": "README.md",
+        "url": "https://github.com/teamprotofelix/AI_Invention_Office/blob/a1ee78b43bb381c9b4397f6dfe1aafea137211f7/README.md",
+        "sha256": "a6f137d94754a02c20bcf0a057fddc84eed368daaf050eb27edad395fa05917b"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "research"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "logos",
+      "title": {
+        "ko": "LOGOS-01 Symbolic AI",
+        "en": "LOGOS-01 Symbolic AI",
+        "ja": "LOGOS-01 Symbolic AI"
+      },
+      "summary": {
+        "ko": "기호 AI 연구 프로젝트 참조 (생태계 후보 유지)",
+        "en": "Symbolic AI research reference (ecosystem candidate unchanged)",
+        "ja": "記号AI研究参照（エコシステム候補のまま）"
+      },
+      "category": "Research",
+      "tags": [
+        "LOGOS-01 Symbolic AI"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/Logos_Symbolic_AI",
+        "commit": "904e24193dee79d361c24db9d46944da520bf9bb",
+        "path": "README.md",
+        "url": "https://github.com/teamprotofelix/Logos_Symbolic_AI/blob/904e24193dee79d361c24db9d46944da520bf9bb/README.md",
+        "sha256": "1a56ad9067cd1381cb2d942b58a9b16295b436deb67fcd33c83952e0e60f938f"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "research",
+        "intelligence"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "ecosystem-research",
+      "title": {
+        "ko": "EQAI Ecosystem",
+        "en": "EQAI Ecosystem",
+        "ja": "EQAI Ecosystem"
+      },
+      "summary": {
+        "ko": "독립 지식 생태계 원본 소개",
+        "en": "Independent knowledge ecosystem source overview",
+        "ja": "独立知識エコシステムの原典紹介"
+      },
+      "category": "Research",
+      "tags": [
+        "EQAI Ecosystem"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "README.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/README.md",
+        "sha256": "5496eb407da4b7fbd5402c71be2e8426e0a00b56492cca92a93ce954dab7d8a2"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "research",
+        "knowledge"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "service-standard",
+      "title": {
+        "ko": "Service Standard",
+        "en": "Service Standard",
+        "ja": "Service Standard"
+      },
+      "summary": {
+        "ko": "서비스 표준 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Service Standard",
+        "ja": "サービス標準 — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Service Standard"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/service-standard.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/service-standard.md",
+        "sha256": "dfebdc34f8cc375b54d82d9f5e50ce5d46dc848a8a309926ddb4aa8d88d81fad"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "evidence-standard",
+      "title": {
+        "ko": "Evidence Standard",
+        "en": "Evidence Standard",
+        "ja": "Evidence Standard"
+      },
+      "summary": {
+        "ko": "증거 표준 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Evidence Standard",
+        "ja": "証拠標準 — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Evidence Standard"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/evidence-standard.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/evidence-standard.md",
+        "sha256": "776f2ae3f9b1f4cca20655c7ec6a2d7e9f63fa0d319ccbed68028108930dd4a2"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "fact-rule-evidence",
+      "title": {
+        "ko": "Fact–Rule–Evidence",
+        "en": "Fact–Rule–Evidence",
+        "ja": "Fact–Rule–Evidence"
+      },
+      "summary": {
+        "ko": "사실·규칙·증거 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Fact–Rule–Evidence",
+        "ja": "事実・規則・証拠 — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Fact–Rule–Evidence"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/fact-rule-evidence.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/fact-rule-evidence.md",
+        "sha256": "0647537fe5ba796205b7dfdcae325101d3b9814116a37452171fe8c61ed241c7"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "reasoning-exchange",
+      "title": {
+        "ko": "Reasoning Exchange",
+        "en": "Reasoning Exchange",
+        "ja": "Reasoning Exchange"
+      },
+      "summary": {
+        "ko": "추론 교환 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Reasoning Exchange",
+        "ja": "推論交換 — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Reasoning Exchange"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/reasoning-exchange.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/reasoning-exchange.md",
+        "sha256": "3539e7d837d6f3c094d9e254751d028bda9ca56ff93ac07283eec46fac94569f"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "work-context",
+      "title": {
+        "ko": "Work Context",
+        "en": "Work Context",
+        "ja": "Work Context"
+      },
+      "summary": {
+        "ko": "업무 맥락 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Work Context",
+        "ja": "業務コンテキスト — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Work Context"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/work-context.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/work-context.md",
+        "sha256": "6b116dc7b37ed9c44f3f569a2f958f394460a2964ddd932a06ec77d568eb5264"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "feedback",
+      "title": {
+        "ko": "Feedback Standard",
+        "en": "Feedback Standard",
+        "ja": "Feedback Standard"
+      },
+      "summary": {
+        "ko": "피드백 표준 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Feedback Standard",
+        "ja": "フィードバック標準 — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Feedback Standard"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/feedback.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/feedback.md",
+        "sha256": "055bd7e04cad778baa043676a390a3ec2f54e8aae9de49736be3f5b74c74361f"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    },
+    {
+      "id": "ambient-receipt",
+      "title": {
+        "ko": "Ambient Receipt",
+        "en": "Ambient Receipt",
+        "ja": "Ambient Receipt"
+      },
+      "summary": {
+        "ko": "앰비언트 영수증 — 프로젝트 자체 규격 원본 참조",
+        "en": "Upstream project specification: Ambient Receipt",
+        "ja": "Ambient Receipt — プロジェクト仕様の原典参照"
+      },
+      "category": "Standards",
+      "tags": [
+        "Ambient Receipt"
+      ],
+      "kind": "external",
+      "language": null,
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/EQAI_Ecosystem",
+        "commit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
+        "path": "standards/ambient-receipt.md",
+        "url": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/standards/ambient-receipt.md",
+        "sha256": "f0c1b039b65630aefe1e3fbc65707c450941dd8d77c5214ba7411b054727887a"
+      },
+      "revision": null,
+      "appliesTo": null,
+      "services": [],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "knowledge"
+      ],
+      "images": []
+    }
+  ]
+}

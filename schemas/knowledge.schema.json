@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documents"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "documents": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ko",
+        "en",
+        "ja"
+      ],
+      "properties": {
+        "ko": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "ja": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "category",
+        "tags",
+        "kind",
+        "language",
+        "translations",
+        "status",
+        "public",
+        "source",
+        "revision",
+        "appliesTo",
+        "services",
+        "domains",
+        "related",
+        "images"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "summary": {
+          "$ref": "#/$defs/localized"
+        },
+        "category": {
+          "enum": [
+            "Architecture",
+            "User Guides",
+            "AI Technology",
+            "Rule Systems",
+            "Developer Guides",
+            "Operations",
+            "Standards",
+            "Research",
+            "Governance",
+            "Release Notes"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "kind": {
+          "enum": [
+            "local",
+            "external",
+            "snapshot"
+          ]
+        },
+        "language": {
+          "enum": [
+            "ko",
+            "en",
+            "ja",
+            null
+          ]
+        },
+        "translations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ko",
+              "en",
+              "ja"
+            ]
+          }
+        },
+        "status": {
+          "enum": [
+            "published",
+            "draft",
+            "archived",
+            "deprecated"
+          ]
+        },
+        "public": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "commit",
+            "path",
+            "url",
+            "sha256"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://github\\.com/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60
+        },
+        "appliesTo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60
+        },
+        "services": {
+          "$ref": "#/$defs/ids"
+        },
+        "domains": {
+          "$ref": "#/$defs/ids"
+        },
+        "related": {
+          "$ref": "#/$defs/ids"
+        },
+        "images": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      }
+    }
+  }
+}

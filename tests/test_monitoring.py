@@ -75,6 +75,9 @@ class ObservatoryTests(unittest.TestCase):
             self.assertEqual((p/'a/sw.js').read_bytes(),(p/'b/sw.js').read_bytes())
             self.assertNotEqual((p/'a/monitoring/latest.json').read_bytes(),(p/'b/monitoring/latest.json').read_bytes())
             self.assertNotIn('monitoring/latest.json',(p/'a/sw.js').read_text())
+            self.assertEqual((p/'a/api/v1/manifest.json').read_bytes(),(p/'b/api/v1/manifest.json').read_bytes())
+            self.assertNotEqual((p/'a/api/v1/observatory/manifest.json').read_bytes(),(p/'b/api/v1/observatory/manifest.json').read_bytes())
+            self.assertNotEqual((p/'a/api/v1/observatory/latest.json').read_bytes(),(p/'b/api/v1/observatory/latest.json').read_bytes())
 
     def test_shared_evidence_contract(self):
         fixture=json.loads((Path(__file__).parent/'observatory-evidence-fixtures.json').read_text())

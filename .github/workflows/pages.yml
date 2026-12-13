@@ -143,10 +143,12 @@ jobs:
           args=()
           if [ -f "$RUNNER_TEMP/observatory/latest.json" ]; then args+=(--observations "$RUNNER_TEMP/observatory/latest.json"); fi
           if [ "${GITHUB_REPOSITORY##*/}" = "MOIP_Gateway_PR" ]; then
-            python tools/build.py --preview "${args[@]}"
+            time python tools/build.py --preview "${args[@]}"
           else
-            python tools/build.py "${args[@]}"
+            time python tools/build.py "${args[@]}"
           fi
+      - name: Record source fingerprint and artifact sizes
+        run: python tools/publication_metrics.py
       - name: Run regression tests
         run: |
           python -m unittest discover -s tests
@@ -167,6 +169,7 @@ jobs:
           node tests/ecosystem-browser.cjs
           node tests/observatory-browser.cjs
           node tests/knowledge-browser.cjs
+          node tests/developers-browser.cjs
       - name: Upload PR review artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -265,3 +268,4 @@ jobs:
           node tests/ecosystem-browser.cjs
           node tests/observatory-browser.cjs
           node tests/knowledge-browser.cjs
+          node tests/developers-browser.cjs

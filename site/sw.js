@@ -55,7 +55,14 @@ async function networkFirst(request, key) {
 
   if (precache.has(key)) {
     const cached = await caches.match(key, { cacheName: CACHE_NAME });
-    if (cached) return cached;
+    if (cached) {
+      if (new URL(key).pathname.startsWith('/api/v1/')) {
+        const headers = new Headers(cached.headers);
+        headers.set('X-MOIP-Cache', 'precache');
+        return new Response(cached.body, {status:cached.status, statusText:cached.statusText, headers});
+      }
+      return cached;
+    }
   }
   return response || new Response('오프라인 상태입니다. 연결을 확인한 뒤 다시 시도해 주세요.', {
     status: 503,

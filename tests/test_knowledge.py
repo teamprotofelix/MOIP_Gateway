@@ -14,7 +14,7 @@ class KnowledgeTests(unittest.TestCase):
         self.local = next(d for d in self.rows if d['kind']=='local')
 
     def test_registry_sources_and_language(self):
-        self.assertEqual(len(self.bodies), 7)
+        self.assertEqual(len(self.bodies), 9)
         self.assertEqual(len(self.rows)-len(self.bodies), 11)
         for d in self.rows:
             if d['kind']=='local':

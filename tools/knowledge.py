@@ -334,6 +334,7 @@ def document(row, rows, rendered, toc, lang, msg, version, service_names, public
 {language_metadata(row,msg)}{language_note}<button class="button k-favorite" data-k-favorite="{ident}" hidden>{escape(msg['k.favorites'])}</button>
 <article class="k-markdown" lang="{row['language']}">{rendered}</article>
 <p>{link(source['url'],msg['k.source'])} · {escape(msg['k.noDate'])}</p>{provenance_panel(row,msg)}
+<p>{link('/api/v1/knowledge/'+ident+'.json','JSON')}</p>
 <h2>{escape(msg['k.service'])}</h2><p>{escape(' · '.join(service_names[s] for s in row['services']))}</p>
 <h2>{escape(msg['k.related'])}</h2>{list_docs(related,lang)}<nav class="actions">{" · ".join(neighbors)}</nav></div>
 <aside class="k-toc">{details(msg['k.toc'],table)}</aside></div>

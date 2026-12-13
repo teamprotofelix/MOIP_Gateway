@@ -15,6 +15,10 @@ def read_remote(path,revision):
     with urlopen(req,timeout=20) as response:
         if response.status!=200 or not response.geturl().startswith(ORIGIN+'/'):
             raise ValueError('Unexpected preview response: '+path)
+        if path.endswith('.json') and response.headers.get_content_type() != 'application/json':
+            raise ValueError('Unexpected JSON Content-Type: '+path)
+        if path == 'api/v1/index.json':
+            print('Public API CORS:', response.headers.get('Access-Control-Allow-Origin', '(not provided)'))
         return response.read()
 
 def main():

@@ -3,7 +3,7 @@
 **AI Examination Quality Gateway · Connect to Futures**
 
 [![Pages](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-0.8.0-blue)
+![Version](https://img.shields.io/badge/version-0.9.0-blue)
 
 [웹 서비스 접속](https://moip.ai.kr/) · [서비스 디렉터리](resources/SERVICES.md) · [운영 가이드](docs/OPERATIONS.md) · [마이그레이션](docs/MIGRATION.md)
 
@@ -41,7 +41,7 @@ MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, �
 python -m pip install -r requirements-build.txt
 python tools/build.py
 python -m unittest discover -s tests
-node --test tests/service-worker.test.cjs
+node --test tests/*.test.cjs
 python -m http.server 8000 --directory dist
 ```
 
@@ -86,3 +86,9 @@ See [Observatory policy and operations](docs/OBSERVATORY.md). External HTTP obse
 ## Knowledge Center (v0.8.0)
 
 [Knowledge Center guide](docs/KNOWLEDGE.md) · [Knowledge Center](https://moip.ai.kr/knowledge.html). Selected public engineering documents, pinned source references, offline deterministic search and local-only preferences. Not an official legal guidance system.
+
+## Open Gateway Interface (v0.9.0)
+
+Static read-only API v1.0.0: [Developer Center](https://moip.ai.kr/developers.html), [discovery](https://moip.ai.kr/api/v1/index.json), [implementation guide](docs/OPEN_GATEWAY.md), [contract](docs/API_CONTRACT.md). No remote execution, MCP or server-side search.
+
+The Developer Center requires an independent resource-to-schema mapping, manifest scope, unique paths, publication ID and build-pinned schema digests before accepting data. Manifest files do not have self hashes; raw schema files are not meta-schema validated in the browser. These checks are not signatures or proof of source authenticity. The v1 Observatory projection reports currently excluded targets with no current measurements, statistics or incidents; original retained history and the legacy Observatory historical view are preserved.

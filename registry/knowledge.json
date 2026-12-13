@@ -749,6 +749,99 @@
         "knowledge"
       ],
       "images": []
+    },
+    {
+      "id": "open-gateway",
+      "title": {
+        "ko": "개방형 Gateway 인터페이스",
+        "en": "Open Gateway Interface",
+        "ja": "オープン Gateway インターフェース"
+      },
+      "summary": {
+        "ko": "공개 데이터 탐색 및 검증 가이드",
+        "en": "Public data discovery and verification guide",
+        "ja": "公開データ探索と検証ガイド"
+      },
+      "category": "Developer Guides",
+      "tags": [
+        "API",
+        "JSON Schema",
+        "Open Gateway"
+      ],
+      "kind": "local",
+      "language": "en",
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "6f8e2c441e988968cb9133c413b165aff8927dbdbbeb5b49ede70d26ac19c90f",
+        "path": "docs/OPEN_GATEWAY.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/6f8e2c441e988968cb9133c413b165aff8927dbdbbeb5b49ede70d26ac19c90f/docs/OPEN_GATEWAY.md",
+        "sha256": "2fc26e766081967bc923e705dab83a297baa40389cf72b76ef17310bc27f9c7f"
+      },
+      "revision": "1",
+      "appliesTo": "0.9.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "architecture",
+        "knowledge",
+        "observatory",
+        "api-contract"
+      ],
+      "images": []
+    },
+    {
+      "id": "api-contract",
+      "title": {
+        "ko": "공개 API 계약",
+        "en": "Public API Contract",
+        "ja": "公開 API 契約"
+      },
+      "summary": {
+        "ko": "정적 API 버전, 스키마 및 호환성 정책",
+        "en": "Static API version, schemas and compatibility policy",
+        "ja": "静的 API バージョン、スキーマと互換性方針"
+      },
+      "category": "Developer Guides",
+      "tags": [
+        "API",
+        "JSON Schema",
+        "Open Gateway"
+      ],
+      "kind": "local",
+      "language": "en",
+      "translations": [],
+      "status": "published",
+      "public": true,
+      "source": {
+        "repository": "teamprotofelix/MOIP_Gateway",
+        "commit": "6f8e2c441e988968cb9133c413b165aff8927dbdbbeb5b49ede70d26ac19c90f",
+        "path": "docs/API_CONTRACT.md",
+        "url": "https://github.com/teamprotofelix/MOIP_Gateway/blob/6f8e2c441e988968cb9133c413b165aff8927dbdbbeb5b49ede70d26ac19c90f/docs/API_CONTRACT.md",
+        "sha256": "f9b91d1848f23a6ade0bcbc890727890f50f99bb903ab1d9fb6f999402f2f54a"
+      },
+      "revision": "1",
+      "appliesTo": "0.9.0",
+      "services": [
+        "gateway"
+      ],
+      "domains": [
+        "knowledge",
+        "network"
+      ],
+      "related": [
+        "open-gateway",
+        "architecture",
+        "knowledge"
+      ],
+      "images": []
     }
   ]
 }

@@ -1,0 +1,36 @@
+<section class="wrap section developer" aria-labelledby="dev-title">
+<p class="badge">API v1 · 1.0.0 · GET</p>
+<h1 id="dev-title">{{t:dev.title}}</h1>
+<p>{{t:dev.description}}</p>
+<p class="muted">{{t:dev.limit}}</p>
+<div class="actions"><a class="button primary" href="/api/v1/index.json">{{t:dev.discovery}}</a><a class="button" href="/api/v1/agent-guide.json">{{t:dev.agent}}</a><a class="button" href="/llms.txt">llms.txt</a><a class="button" href="https://github.com/teamprotofelix/MOIP_Gateway">GitHub</a></div>
+<h2>{{t:dev.quick}}</h2>
+<p>{{t:dev.quickText}}</p>
+<pre><code>curl -fsS {{origin}}/api/v1/services.json</code></pre>
+<pre><code>const response = await fetch('/api/v1/services.json');
+if (!response.ok) throw new Error('HTTP ' + response.status);
+const data = await response.json();
+console.log(data.data);</code></pre>
+<pre><code>import json
+from urllib.request import urlopen
+with urlopen("{{origin}}/api/v1/services.json", timeout=10) as response:
+    print(json.load(response)["data"])</code></pre>
+<h2>{{t:dev.explorer}}</h2>
+<p>{{t:dev.explorerText}}</p>
+<div id="api-explorer" data-origin="{{origin}}" data-version="__GATEWAY_VERSION__" data-error="{{t:dev.error}}" data-loading="{{t:dev.loading}}" data-unverified="{{t:dev.unverified}}" data-verified="{{t:dev.verified}}" data-mismatch="{{t:dev.mismatch}}" data-copied="{{t:dev.copied}}" data-offline="{{t:dev.offline}}" data-fresh="{{t:dev.fresh}}" data-delayed="{{t:dev.delayed}}" data-stale="{{t:dev.stale}}" data-no-observation="{{t:dev.noObservation}}">
+<label for="api-resource">{{t:dev.resource}}</label>
+<select id="api-resource"><option value="/api/v1/index.json">Discovery</option></select>
+<div class="actions"><button id="api-load" class="button primary" type="button">{{t:dev.load}}</button><a id="api-address" class="button" href="/api/v1/index.json">{{t:dev.raw}}</a><button id="api-copy" class="button" type="button" disabled>{{t:dev.copy}}</button><button id="api-copy-url" class="button" type="button">{{t:dev.copyUrl}}</button><button id="api-download" class="button" type="button" disabled>{{t:dev.download}}</button></div>
+<p id="api-result" role="status" aria-live="polite"></p>
+<dl class="api-checks"><dt>HTTP</dt><dd id="api-http">—</dd><dt>JSON</dt><dd id="api-json">—</dd><dt>SHA-256</dt><dd id="api-integrity">—</dd><dt>{{t:dev.schema}}</dt><dd id="api-schema">—</dd><dt>{{t:dev.semantic}}</dt><dd id="api-semantic">—</dd><dt>{{t:dev.freshness}}</dt><dd id="api-freshness">—</dd></dl>
+<label for="api-filter">{{t:dev.filter}}</label><input id="api-filter" type="search" maxlength="120" disabled>
+<div id="api-tree" class="api-tree" tabindex="0"></div>
+<details><summary>{{t:dev.raw}}</summary><pre id="api-output" tabindex="0"></pre></details>
+</div>
+<h2>{{t:dev.policy}}</h2>
+<p>{{t:dev.policyText}}</p>
+<p>{{t:dev.usage}}</p>
+<div class="actions"><a class="button" href="/api/v1/manifest.json">{{t:dev.manifest}}</a><a class="button" href="/api/v1/observatory/manifest.json">{{t:dev.obsManifest}}</a><a class="button" href="{{page:knowledge}}">{{t:knowledgeNav}}</a><a class="button" href="knowledge/open-gateway/">Open Gateway</a><a class="button" href="knowledge/api-contract/">API Contract</a></div>
+</section>
+<link rel="stylesheet" href="/developers.css">
+<script src="/api-explorer.js" defer></script>

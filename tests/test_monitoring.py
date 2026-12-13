@@ -16,9 +16,14 @@ class ObservatoryTests(unittest.TestCase):
         self.targets=M.policy(self.services,e,m)['targets']
         self.target=next(t for t in self.targets if t['enabled'])
     def test_coverage_and_exclusions(self):
-        self.assertEqual(len(self.targets),36)
+        self.assertEqual(len(self.targets),35)
         self.assertEqual(sum(t['enabled'] for t in self.targets),6)
-        self.assertEqual(len([t for t in self.targets if t['gatewayServiceId']=='marie-control' or t['ecosystemServiceId']=='marie-control']),2)
+        marie=[t for t in self.targets if t['gatewayServiceId']=='marie-control' or t['ecosystemServiceId']=='marie-control']
+        self.assertEqual(len(marie),1)
+        self.assertEqual(marie[0]['endpoint'],'https://marie-control-center.inwardis.chatgpt.site/')
+        self.assertEqual(marie[0]['monitorId'],'g-marie-control-v2')
+        self.assertEqual(marie[0]['ecosystemServiceId'],'marie-control')
+        self.assertTrue(marie[0]['enabled'])
     def test_url_policy(self):
         for url in ('http://example.org/','https://localhost/','https://127.0.0.1/','https://[::1]/','https://user:secret@example.org/','https://example.org/?token=x','file:///tmp'):
             with self.subTest(url=url), self.assertRaises(ValueError): monitor.endpoint(url)
@@ -53,6 +58,32 @@ class ObservatoryTests(unittest.TestCase):
         for h,s,w in [(0,'unavailable','suspected'),(2,'unavailable','suspected'),(3,'unavailable','confirmed'),(4,'reachable','recovering'),(5,'reachable','resolved')]:
             run=self.row(h,s);self.assertTrue(M.append(d,run));self.assertFalse(M.append(d,run));self.assertEqual(d['incidents'][-1]['incidentState'],w)
         M.validate(d,'preview',self.targets)
+    def test_marie_endpoint_history_migration(self):
+        current=next(t for t in self.targets if t['monitorId']=='g-marie-control-v2')
+        data=M.empty('preview')
+        for h in (0,1):
+            run=self.row(h,'reachable')
+            for mid,endpoint in [('g-marie-control','https://agent.moip.ai.kr/'),('e-marie-control',current['endpoint'])]:
+                run['rows'].append(dict(run['rows'][0],monitorId=mid,finalUrl=endpoint,
+                    status='unavailable',attempts=2,httpStatus=503))
+            M.append(data,run)
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'history.json';M.write(path,data);original=path.read_bytes()
+            migrated=M.load(path,'preview',self.targets)
+            self.assertEqual(path.read_bytes(),original)
+            self.assertEqual(len(migrated['runs']),2)
+            self.assertEqual(len(migrated['daily']),1)
+            self.assertEqual(migrated['incidents'],[])
+            self.assertTrue(all(len(run['rows'])==1 and run['rows'][0]['monitorId']==self.target['monitorId'] for run in migrated['runs']))
+            run=self.row(2,'reachable')
+            run['rows'].append(dict(run['rows'][0],monitorId=current['monitorId'],finalUrl=current['endpoint']))
+            M.append(migrated,run);M.validate(migrated,'preview',self.targets)
+            M.write(path,migrated)
+            self.assertEqual(M.load(path,'preview',self.targets),migrated)
+            data['runs'][0]['rows'][1]['finalUrl']='https://evil.example/'
+            M.write(path,data)
+            with self.assertRaises(ValueError): M.load(path,'preview',self.targets)
+
     def test_stats(self):
         rows=[{'status':'reachable','responseMs':v} for v in (10,20,30,40,50)]+[{'status':'unavailable','responseMs':10000},{'status':'restricted','responseMs':1000}]
         s=M.stats(rows);self.assertEqual((s['medianMs'],s['p95Ms'],s['valid']),(30,50,6))

@@ -63,6 +63,34 @@ class RegistryTests(unittest.TestCase):
             self.assertIn(escape(home['url']), rendered[name])
         self.assertEqual(rendered['quality.html'].count(directory['url']), 2)
 
+    def test_cards_omit_redundant_address_but_keep_links_and_audience(self):
+        locales = pages.load_locales()
+        services = self.source['services']
+        from urllib.parse import urlsplit
+        for lang, messages in locales.items():
+            for kind in ('home', 'research', '404', 'directory'):
+                entries = [s for s in services if (
+                    'directory' in s if kind == 'directory' else
+                    s['category'] == 'research' and 'home' not in s if kind == 'research' else
+                    'home' in s)]
+                self.assertTrue(entries)
+                for service in entries:
+                    with self.subTest(lang=lang, kind=kind, service=service['id']):
+                        card = pages.render_card(service, lang, messages, kind)
+                        url = escape(pages.service_url(service, lang))
+                        self.assertIn(f'href="{url}"', card)
+                        self.assertIn('aria-label=', card)
+                        self.assertIn(escape(service['description'][lang]), card)
+                        if kind == 'directory':
+                            audience = escape(service['directory']['audience'][lang])
+                            self.assertIn(f'<p class="muted">{audience}</p>', card)
+                            self.assertIn('target="_blank" rel="noopener noreferrer"', card)
+                        else:
+                            self.assertNotIn('<p class="muted">', card)
+                            host = urlsplit(service['url']).hostname
+                            if host:
+                                self.assertNotIn(f'>{escape(host)}<', card)
+
     def test_build_outputs_follow_the_catalog(self):
         dist = self.root / 'dist'
         build(dist=dist)

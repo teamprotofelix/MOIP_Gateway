@@ -18,7 +18,7 @@ SUCCESS={'reachable','degraded'}
 STATES=SUCCESS|{'restricted','unavailable','rate_limited','unknown'}
 MAX_BYTES=12*1024*1024
 PLATFORMS={'hq':'https://teamprotofelix.github.io/','ecosystem':'https://ecosystem.moip.ai.kr/'}
-APPROVED=set(PLATFORMS.values())|{'https://eqai.moip.ai.kr/','https://peqrule.moip.ai.kr/','https://agent.moip.ai.kr/','https://skill.inwardis.chatgpt.site/'}
+APPROVED=set(PLATFORMS.values())|{'https://eqai.moip.ai.kr/','https://peqrule.moip.ai.kr/','https://marie-control-center.inwardis.chatgpt.site/','https://skill.inwardis.chatgpt.site/'}
 
 def normalized(u):
     if u.startswith('/'): return 'https://moip.ai.kr'+u
@@ -174,7 +174,25 @@ def validate(data,environment,targets,now=None):
 def load(path,environment,targets):
     if path is None: return empty(environment)
     if path.stat().st_size>MAX_BYTES: raise ValueError('history too large')
-    return validate(ecosystem.read(path),environment,targets)
+    data=ecosystem.read(path)
+    # Endpoint migration: validate retired evidence against its original endpoint,
+    # never reinterpret it as a probe of the replacement address.
+    current=next((t for t in targets if t['monitorId']=='g-marie-control-v2'),None)
+    if current is None:
+        return validate(data,environment,targets)
+    retired={
+        'g-marie-control': 'https://agent.moip.ai.kr/',
+        'e-marie-control': 'https://marie-control-center.inwardis.chatgpt.site/',
+    }
+    legacy=[dict(current,monitorId=mid,endpoint=endpoint) for mid,endpoint in retired.items()]
+    validate(data,environment,[*targets,*legacy])
+    # The input file and prior data-branch commits remain intact. Only current
+    # observations are projected/persisted; unrelated rows and run IDs survive.
+    for run in data['runs']:
+        run['rows']=[row for row in run['rows'] if row['monitorId'] not in retired]
+    for key in ('incidents','daily'):
+        data[key]=[row for row in data[key] if row['monitorId'] not in retired]
+    return validate(data,environment,targets)
 
 def update_incidents(data,run):
     # Only adjacent hourly slots are evidence of consecutive scheduled observations.

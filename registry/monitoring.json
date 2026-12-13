@@ -79,14 +79,17 @@
       "exclusionReason": null
     },
     {
-      "monitorId": "g-marie-control",
+      "monitorId": "g-marie-control-v2",
       "gatewayServiceId": "marie-control",
-      "ecosystemServiceId": null,
+      "ecosystemServiceId": "marie-control",
       "platform": null,
-      "endpoint": "https://agent.moip.ai.kr/",
+      "endpoint": "https://marie-control-center.inwardis.chatgpt.site/",
       "lifecycle": "unspecified",
       "access": "unspecified",
-      "domains": [],
+      "domains": [
+        "work",
+        "intelligence"
+      ],
       "enabled": true,
       "expectedStatusCodes": [
         200,
@@ -511,33 +514,6 @@
       "domains": [
         "work",
         "knowledge"
-      ],
-      "enabled": false,
-      "expectedStatusCodes": [
-        200,
-        201,
-        202,
-        204,
-        206
-      ],
-      "timeoutSeconds": 10,
-      "slowThresholdMs": 2000,
-      "tlsCheck": true,
-      "redirectPolicy": "same-endpoint",
-      "checkPolicy": "public-entry-get",
-      "exclusionReason": "not-approved"
-    },
-    {
-      "monitorId": "e-marie-control",
-      "gatewayServiceId": null,
-      "ecosystemServiceId": "marie-control",
-      "platform": null,
-      "endpoint": "https://marie-control-center.inwardis.chatgpt.site/",
-      "lifecycle": "new",
-      "access": "unknown",
-      "domains": [
-        "work",
-        "intelligence"
       ],
       "enabled": false,
       "expectedStatusCodes": [

@@ -100,10 +100,10 @@
     {
       "gatewayServiceId": "marie-control",
       "ecosystemServiceId": "marie-control",
-      "mappingStatus": "unresolved",
+      "mappingStatus": "verified",
       "sourceUrl": "https://github.com/teamprotofelix/EQAI_Ecosystem/blob/d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750/registry/services.json",
       "sourceCommit": "d3e676ed28adfb6df0576569dd13d43fc8beea28de3f56d41543dcb4ac340750",
-      "verificationNote": "Different registered URLs; equivalence unconfirmed."
+      "verificationNote": "Owner-confirmed endpoint migration; registered purpose and HTTPS address now match. Metadata identity only."
     }
   ]
 }

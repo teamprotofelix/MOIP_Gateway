@@ -65,8 +65,25 @@ class PublicApiTests(unittest.TestCase):
                 self.assertEqual(detail['sections'],[])
         eco=self.read('/api/v1/ecosystem.json')['data']
         self.assertEqual(len(eco['services']),29)
-        self.assertEqual(sum(m['mappingStatus']=='unresolved' for m in eco['mappings']),1)
+        self.assertEqual(sum(m['mappingStatus']=='unresolved' for m in eco['mappings']),0)
         self.assertEqual(len(self.read('/api/v1/relationships.json')['data']),59)
+    def test_marie_current_endpoint(self):
+        url='https://marie-control-center.inwardis.chatgpt.site/'
+        service=self.read('/api/v1/services/marie-control.json')['data']
+        self.assertEqual(service['url'],url)
+        self.assertEqual(service['monitorIds'],['g-marie-control-v2'])
+        legacy=next(s for s in self.read('/api/services.json')['services'] if s['id']=='marie-control')
+        self.assertEqual(legacy['url'],url)
+        for prefix in ('','en/','ja/'):
+            for page in ('index.html','ecosystem.html'):
+                html=(self.root/(prefix+page)).read_text()
+                self.assertIn(url,html)
+                self.assertNotIn('https://agent.moip.ai.kr/',html)
+        obs=self.read('/api/v1/observatory/latest.json')['data']
+        marie=[t for t in obs['targets'] if t['id']=='g-marie-control-v2']
+        self.assertEqual(len(marie),1)
+        self.assertIsNone(marie[0]['latest'])
+
     def test_observation_and_cache(self):
         obs=self.read('/api/v1/observatory/latest.json')['data']
         self.assertEqual(obs['enabledCount'],6)

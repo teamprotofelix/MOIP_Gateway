@@ -22,3 +22,7 @@ Navigator는 별도 intent registry와 schema를 검증해 서비스 카탈로�
 ## Observatory
 
 The approved policy and independent observation history are built into an environment-specific static snapshot. See [OBSERVATORY.md](OBSERVATORY.md).
+
+## Knowledge Center
+
+[Knowledge Center guide](KNOWLEDGE.md). Public documents and metadata are published separately from service recommendations and observation data.

@@ -21,3 +21,7 @@ Run python -m unittest discover -s tests; node --test tests/*.test.cjs; python t
 
 ## Validation and refresh hardening
 Both Python and browser recompute the status from approved HTTP code, timing threshold and error category; HTTP responses require verified unexpired-at-observation TLS and a permitted final URL. Unavailable requires both attempts. Incident state fields, nonoverlap and failure coverage are checked; incidents beginning within retained raw history are replayed and compared, older incidents retain structural and surviving-anchor checks because pruned raw evidence cannot be reverified. The visible page reads the published snapshot every 60 seconds, and on returning to the tab or reconnecting. The Refresh button reads the same snapshot only; it does not trigger network probes or Actions. Concurrent requests are coalesced; older or invalid snapshots never replace newer valid state. Offline or fetch failure marks prior observations historical. The preview data schema and persisted observation remain compatible.
+
+## Knowledge Center
+
+[Knowledge Center guide](KNOWLEDGE.md). Public documents and metadata are published separately from service recommendations and observation data.

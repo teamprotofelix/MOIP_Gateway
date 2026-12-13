@@ -94,6 +94,12 @@
       for(const id of intent.workflow){const s=byId.get(id),li=el('li');li.append(link(s,s.title[lang]),el('p',s.description[lang]));list.append(li);}
       $('nav-workflows').append(el('h3',intent.title[lang]),list);
     }
+    const guides=$('knowledge-recommendations');
+    if(guides && globalThis.MOIP_KNOWLEDGE_CATALOG){
+      const ids=new Set(out.recommendations.map(x=>x.service.id));
+      const related=globalThis.MOIP_KNOWLEDGE_CATALOG.documents.filter(d=>d.kind==='local'&&d.services.some(id=>ids.has(id)));
+      guides.replaceChildren(...related.map(d=>{const a=el('a',d.title[lang],'button');a.href=(lang==='ko'?'':'/'+lang)+'/knowledge/'+d.id+'/';return a;}));
+    }
     syncFavorites();renderQuick();persistState();
   }
   $('nav-form').addEventListener('submit',e=>{e.preventDefault();chosen='';render();});

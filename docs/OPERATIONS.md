@@ -38,3 +38,7 @@ After Pages deployment in MOIP_Gateway_PR, the workflow checks the exact checkou
 ## Observatory operations
 
 The shared Pages workflow schedules only production main; preview can dispatch manually with observe=true. See [OBSERVATORY.md](OBSERVATORY.md) for recovery and retention.
+
+## Knowledge Center
+
+[Knowledge Center guide](KNOWLEDGE.md). Public documents and metadata are published separately from service recommendations and observation data.

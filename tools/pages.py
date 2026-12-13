@@ -21,9 +21,10 @@ PAGES = {
     'quality': ('qualityTitle', 'qualityDescription'),
     'status': ('statusTitle', 'statusDescription'),
     '404': ('missingTitle', 'missingDescription'),
+    'knowledge': ('knowledgeTitle', 'knowledgeDescription'),
 }
-NAVIGATION = {'index': 'home', 'navigator': 'navigator', 'quality': 'directory', 'ecosystem': 'ecosystem', 'status': 'status'}
-PAGE_BLOCKS = {'ecosystem': (), 'navigator': (), 'index': ('home', 'research'), 'quality': ('directory',),
+NAVIGATION = {'index': 'home', 'navigator': 'navigator', 'quality': 'directory', 'ecosystem': 'ecosystem', 'status': 'status', 'knowledge': 'knowledgeNav'}
+PAGE_BLOCKS = {'knowledge': (), 'ecosystem': (), 'navigator': (), 'index': ('home', 'research'), 'quality': ('directory',),
                'status': ('status',), '404': ('404',)}
 TOKEN = re.compile(r'\{\{([^{}]+)\}\}')
 

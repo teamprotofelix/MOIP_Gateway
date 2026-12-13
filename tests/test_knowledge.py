@@ -94,6 +94,30 @@ class KnowledgeTests(unittest.TestCase):
             self.assertNotIn('docs/ARCHITECTURE.md', [str(x.relative_to(dist)) for x in dist.rglob('*')])
             self.assertIn('"knowledge/architecture/index.html"',(dist/'sw.js').read_text())
 
+    def test_compact_provenance_preserves_full_values(self):
+        import re
+        with tempfile.TemporaryDirectory() as p:
+            dist=Path(p)
+            build(dist=dist,preview=True)
+            catalog=json.loads((dist/'data/knowledge/catalog.json').read_text())['documents']
+            for lang in knowledge.LANGS:
+                prefix='' if lang=='ko' else lang+'/'
+                html=(dist/(prefix+'knowledge.html')).read_text()
+                panels=re.findall(r'<details class="k-details k-provenance-panel"><summary>',html)
+                self.assertEqual(len(panels),11)
+                self.assertNotIn('class="k-details k-provenance-panel" open',html)
+                for row in catalog:
+                    if row['kind']=='local':
+                        text=(dist/(prefix+'knowledge/'+row['id']+'/index.html')).read_text()
+                    else:
+                        text=html
+                    for key in ('commit','sha256'):
+                        value=row['source'][key]
+                        self.assertIn('<code>'+value[:12]+'…</code>',text)
+                        self.assertIn('<code class="k-hash-full">'+value+'</code>',text)
+                    self.assertIn(row['source']['url'],text)
+                self.assertIn('class="k-hash-copy" type="button"',html.replace('class="button k-hash-copy"','class="k-hash-copy"'))
+
     def test_draft_and_hash_rejection(self):
         with tempfile.TemporaryDirectory() as p:
             root=Path(p)

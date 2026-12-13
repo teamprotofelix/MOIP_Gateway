@@ -308,5 +308,7 @@
   "k.category.Governance": "Governance",
   "k.category.Release Notes": "Release Notes",
   "k.available": "Available body language",
-  "k.noTranslation": "No published translation"
+  "k.noTranslation": "No published translation",
+  "k.fullValue": "Full value",
+  "k.copyFailed": "Copy unavailable. Select the expanded full value to copy manually."
 }

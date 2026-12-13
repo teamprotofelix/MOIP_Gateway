@@ -308,5 +308,7 @@
   "k.category.Governance": "ガバナンス",
   "k.category.Release Notes": "リリース記録",
   "k.available": "閲覧可能な本文言語",
-  "k.noTranslation": "翻訳版なし"
+  "k.noTranslation": "翻訳版なし",
+  "k.fullValue": "全体の値",
+  "k.copyFailed": "コピーできません。展開された値を手動でコピーしてください。"
 }

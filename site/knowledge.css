@@ -24,3 +24,22 @@
 @media print{.site-header,.site-footer,.k-layout aside,.k-reader button,.k-reader nav,.skip{display:none!important}.k-layout{display:block}.k-reader{color:#000;background:#fff}.k-markdown pre{white-space:pre-wrap}}
 
 .k-unavailable-link{color:var(--ink)}.k-link-note{font-size:.875em;color:var(--muted);font-style:italic}
+
+/* Compact, progressive disclosure for source metadata (native details). */
+.k-provenance-panel{margin-block:.4rem .75rem;min-width:0}
+.k-provenance-panel>summary{padding-block:.2rem;overflow-wrap:anywhere}
+.k-provenance-panel[open]>summary{margin-bottom:.6rem}
+.k-provenance-panel p{font-size:.875rem;margin-block:.4rem}
+.k-provenance{margin-block:.5rem 0;font-size:.875rem;min-width:0;overflow-wrap:anywhere}
+.k-provenance dt{font-weight:600;margin-top:.65rem}
+.k-provenance dd{margin-block:.15rem .45rem}
+.k-hash-actions{display:flex;align-items:flex-start;gap:.35rem .65rem;flex-wrap:wrap;min-width:0}
+.k-hash-value{min-width:0;max-width:100%;flex:1 1 10rem}
+.k-hash-value>summary{font-weight:400;cursor:pointer;overflow-wrap:anywhere;min-height:2rem}
+.k-hash-hint{font-size:.8rem;color:var(--muted)}
+.k-hash-full{display:block;overflow-wrap:anywhere;user-select:all;padding:.35rem 0}
+.k-hash-copy.button{font-size:.8rem;min-height:2rem;padding:.35rem .65rem;flex:0 0 auto}
+.k-hash-status{display:block;font-size:.8rem;color:var(--muted)}
+.k-hash-status:empty{display:none}
+.k-hash-copy[hidden]{display:none}
+.k-provenance-panel summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

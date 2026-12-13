@@ -308,5 +308,7 @@
   "k.category.Governance": "거버넌스",
   "k.category.Release Notes": "릴리스 기록",
   "k.available": "열람 가능 언어",
-  "k.noTranslation": "번역본 없음"
+  "k.noTranslation": "번역본 없음",
+  "k.fullValue": "전체 값",
+  "k.copyFailed": "복사할 수 없습니다. 펼쳐진 전체 값을 직접 복사하세요."
 }

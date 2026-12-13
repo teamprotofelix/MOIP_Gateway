@@ -16,6 +16,16 @@ function saved(){
  for(const [id,values] of [['k-favorites',prefs.favorites()],['k-recent',prefs.recent()]]){const el=$(id);if(el)el.replaceChildren(...values.map(link));}
 }
 for(const b of document.querySelectorAll('[data-k-favorite]'))b.addEventListener('click',()=>{prefs.toggle(b.dataset.kFavorite);saved();});
+// Copy the complete, displayed-on-demand identifier, never the abbreviated label.
+for(const b of document.querySelectorAll('.k-hash-copy')){
+ if(!navigator.clipboard?.writeText)continue;
+ b.hidden=false;
+ const row=b.closest('.k-hash-row'),full=row.querySelector('.k-hash-full'),status=row.querySelector('.k-hash-status');
+ b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(full.textContent);status.textContent=msg['k.copied'];}
+  catch{row.querySelector('.k-hash-value').open=true;status.textContent=msg['k.copyFailed'];}
+ });
+}
 if(detail){prefs.visit(detail.dataset.kDocument);for(const pre of document.querySelectorAll('.k-markdown pre')){const b=document.createElement('button');b.type='button';b.className='button';b.textContent=msg['k.copy'];b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent=msg['k.copied'];}catch{}});pre.before(b);}if(innerWidth<1024)for(const d of document.querySelectorAll('.k-details'))d.open=false;}
 if(portal){
  const fields=['category','domain','service','tag','language','translation','available','status','kind','sort'];

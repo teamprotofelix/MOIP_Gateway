@@ -252,6 +252,30 @@ def language_metadata(row, msg):
             f' · {escape(msg["k.translation"])}: {escape(translations)}</p>')
 
 
+def provenance_hash(label, value, msg):
+    # Native disclosure keeps the complete identifier available even without JS.
+    name = escape(label)
+    full = escape(value)
+    short = escape(value[:12]) + '…'
+    copy_label = escape(msg['k.copy'] + ' ' + label)
+    return (f'<dt>{name}</dt><dd class="k-hash-row">'
+            f'<div class="k-hash-actions"><details class="k-hash-value"><summary>'
+            f'<code>{short}</code> <span class="k-hash-hint">{escape(msg["k.fullValue"])}</span></summary>'
+            f'<code class="k-hash-full">{full}</code></details>'
+            f'<button class="button k-hash-copy" type="button" aria-label="{copy_label}" hidden>{escape(msg["k.copy"])}</button></div>'
+            '<span class="k-hash-status" role="status"></span></dd>')
+
+
+def provenance_panel(row, msg):
+    source = row['source']
+    extra = (f'<p class="muted">{escape(msg["k.externalHash"])}</p>' + language_metadata(row,msg)
+             if row['kind'] == 'external' else '')
+    return (f'<details class="k-details k-provenance-panel"><summary>{escape(msg["k.provenance"])}</summary>'
+            f'{extra}<dl class="k-provenance"><dt>{escape(msg["k.repo"])}</dt><dd>{escape(source["repository"])}</dd>'
+            + provenance_hash('Commit',source['commit'],msg)
+            + provenance_hash('SHA-256',source['sha256'],msg) + '</dl></details>')
+
+
 def portal(rows, lang, msg, publication, version, service_names):
     local = [d for d in rows if d['kind'] == 'local']
     groups = [('k.technical', local), ('k.research', [d for d in rows if d['category'] == 'Research']), ('k.standards', [d for d in rows if d['category'] == 'Standards'])]
@@ -272,12 +296,12 @@ def portal(rows, lang, msg, publication, version, service_names):
     for label, group in groups:
         items = []
         for d in group:
-            source_type = msg['k.bodySearch'] if d['kind'] == 'local' else msg['k.metadata']
-            provenance = ''
-            if d['kind'] == 'external':
-                src = d['source']
-                provenance = details(msg['k.provenance'], f'<p>{escape(msg["k.externalHash"])}</p><dl class="k-provenance"><dt>{escape(msg["k.repo"])}</dt><dd>{escape(src["repository"])}</dd><dt>Commit</dt><dd><code>{src["commit"]}</code></dd><dt>SHA-256</dt><dd><code>{src["sha256"]}</code></dd></dl>')
-            items.append(f'<article class="service-card k-card" data-k-id="{d["id"]}"><div class="card-body"><p class="badge">{escape(msg["k.category."+d["category"]])}</p><h3>{doc_link(d,lang)}</h3><p>{escape(d["summary"][lang])}</p><p class="muted">{escape(source_type)} · {escape(d["language"] or msg["k.unknown"])}</p>{language_metadata(d,msg)}{provenance}<p class="k-snippet" hidden></p><button type="button" class="button k-favorite" data-k-favorite="{d["id"]}" hidden>{escape(msg["k.favorites"])}</button></div></article>')
+            external = d['kind'] == 'external'
+            source_type = (msg['k.externalKind'] + ' · ' + msg['k.metadata'] if external
+                           else msg['k.bodySearch'] + ' · ' + (d['language'] or msg['k.unknown']))
+            language = '' if external else language_metadata(d,msg)
+            provenance = provenance_panel(d,msg) if external else ''
+            items.append(f'<article class="service-card k-card" data-k-id="{d["id"]}"><div class="card-body"><p class="badge">{escape(msg["k.category."+d["category"]])}</p><h3>{doc_link(d,lang)}</h3><p>{escape(d["summary"][lang])}</p><p class="muted">{escape(source_type)}</p>{language}{provenance}<p class="k-snippet" hidden></p><button type="button" class="button k-favorite" data-k-favorite="{d["id"]}" hidden>{escape(msg["k.favorites"])}</button></div></article>')
         cards.append(f'<section class="k-group" data-k-group><h2>{escape(msg[label])}</h2><div class="card-grid">{"".join(items)}</div></section>')
     return f'''<section class="wrap section" id="k-portal" data-publication="{publication}">
 <p>{len(local)} {escape(msg['k.count'])} · {escape(msg['k.publication'])} {escape(version)} · {escape(msg['k.noDate'])}</p>
@@ -309,7 +333,7 @@ def document(row, rows, rendered, toc, lang, msg, version, service_names, public
 <p class="muted">{escape(msg['k.original'])}: {row['language']} · {escape(msg['k.revision'])}: {escape(row['revision'])} · {escape(msg['k.applies'])}: {escape(row['appliesTo'])} · {escape(msg['k.publication'])}: {escape(version)}</p>
 {language_metadata(row,msg)}{language_note}<button class="button k-favorite" data-k-favorite="{ident}" hidden>{escape(msg['k.favorites'])}</button>
 <article class="k-markdown" lang="{row['language']}">{rendered}</article>
-<h2>{escape(msg['k.provenance'])}</h2><p>{link(source['url'],msg['k.source'])} · {escape(msg['k.noDate'])}</p><dl class="k-provenance"><dt>{escape(msg['k.repo'])}</dt><dd>{escape(source['repository'])}</dd><dt>Commit</dt><dd><code>{source['commit']}</code></dd><dt>SHA-256</dt><dd><code>{source['sha256']}</code></dd></dl>
+<p>{link(source['url'],msg['k.source'])} · {escape(msg['k.noDate'])}</p>{provenance_panel(row,msg)}
 <h2>{escape(msg['k.service'])}</h2><p>{escape(' · '.join(service_names[s] for s in row['services']))}</p>
 <h2>{escape(msg['k.related'])}</h2>{list_docs(related,lang)}<nav class="actions">{" · ".join(neighbors)}</nav></div>
 <aside class="k-toc">{details(msg['k.toc'],table)}</aside></div>

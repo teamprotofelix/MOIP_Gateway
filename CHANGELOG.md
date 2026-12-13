@@ -2,6 +2,8 @@
 
 ## Unreleased — Marie AI Control Center address correction
 
+- Simplify home, research and fallback service cards by omitting redundant hostname text while retaining the accessible service action and exact destination. Directory audience labels and technical/status/API metadata remain unchanged.
+
 - Use the owner-confirmed new HTTPS entry point throughout the service registry, ecosystem platform links and Observatory allowlist. The Gateway/ecosystem records now resolve to one verified metadata identity and one enabled observation target (35 total, six enabled); this does not assert runtime health or public access.
 - Retire the two previous monitor IDs. Validate previous evidence against its original URL before projecting only current IDs; preserve unrelated history and original data-branch commits. The new endpoint begins with no observation. To roll back after monitoring writes, restore the corresponding pre-migration observation snapshot from the data branch as a reviewed forward commit. Pinned Knowledge Center documents remain historical snapshots.
 

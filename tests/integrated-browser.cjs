@@ -18,6 +18,16 @@ if (!['http://localhost:8000','https://gateway-pr.moip.ai.kr'].includes(origin))
       assert.ok(versionResponse.ok());
       assert.equal((await versionResponse.json()).version,expectedVersion);
       assert.equal(await page.locator('footer a[href="/version.json"]').textContent(),'v'+expectedVersion);
+      // Home cards show title, description and action, not a duplicate hostname.
+      const cards=page.locator('article.service-card[data-service-id]');
+      assert.ok(await cards.count()>0);
+      assert.equal(await cards.locator('.card-body > p.muted').count(),0);
+      const marie=cards.filter({has:page.locator('h3',{hasText:'Marie AI Control Center'})});
+      assert.equal(await marie.count(),1);
+      const marieButton=marie.locator('a.button');
+      assert.equal(await marieButton.getAttribute('href'),'https://marie-control-center.inwardis.chatgpt.site/');
+      assert.ok(await marieButton.isVisible());
+      assert.ok(!(await marie.innerText()).includes('marie-control-center.inwardis.chatgpt.site'));
       for (const width of [320,390,768,1024,1440,1920]) {
         await page.setViewportSize({width,height:900});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

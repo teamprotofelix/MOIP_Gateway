@@ -3,7 +3,6 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
 
 if __package__:
     from . import ecosystem, navigator, registry
@@ -68,7 +67,7 @@ def render_card(service, lang, messages, kind):
     if path := service.get('image'):
         image = f'<img class="card-image" src="/{escape(path)}" alt="" loading="lazy" decoding="async">'
     badge = messages[f'category.{service["category"]}']
-    label = urlsplit(service['url']).hostname or ''
+    audience = ''
     metadata = ''
     target = ''
     id_attr = f' data-service-id="{service["id"]}"' if kind in {'home', 'directory'} else ''
@@ -76,7 +75,7 @@ def render_card(service, lang, messages, kind):
         stage = service['stage']
         directory = service['directory']
         badge = messages[f'stage.{stage}']
-        label = directory['audience'][lang]
+        audience = f'<p class="muted">{escape(directory["audience"][lang])}</p>\n'
         keywords = ' '.join([directory['keywords'], *service['title'].values(), *service['description'].values(),
                              *directory['audience'].values(), directory['label'], badge])
         target = ' target="_blank" rel="noopener noreferrer"'
@@ -88,8 +87,7 @@ def render_card(service, lang, messages, kind):
 <p class="badge">{escape(badge)}</p>
 <h3>{title}</h3>
 <p>{desc}</p>
-<p class="muted">{escape(label)}</p>
-<a class="button" href="{url}"{target} aria-label="{escape(messages['open'])}: {title}{escape(messages['newTab']) if target else ''}">{escape(messages['open'])} <span aria-hidden="true">→</span></a>
+{audience}<a class="button" href="{url}"{target} aria-label="{escape(messages['open'])}: {title}{escape(messages['newTab']) if target else ''}">{escape(messages['open'])} <span aria-hidden="true">→</span></a>
 </div>
 </article>'''
 

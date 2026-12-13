@@ -149,6 +149,28 @@ jobs:
           fi
       - name: Record source fingerprint and artifact sizes
         run: python tools/publication_metrics.py
+      - name: Build pinned 0.9.0 API baseline (PR only)
+        if: github.event_name == 'pull_request'
+        env:
+          BASELINE_SHA: f684dd4f9688d61e81af0dfe0864af59f2852d00003a95c0e4eaf4d7a0ab7225
+        run: |
+          git fetch --depth=1 --no-tags origin "$BASELINE_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASELINE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/gateway-baseline" FETCH_HEAD
+          (cd "$RUNNER_TEMP/gateway-baseline" && python tools/build.py)
+      - name: Audit integrated release
+        run: |
+          args=()
+          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then args+=(--baseline "$RUNNER_TEMP/gateway-baseline/dist"); fi
+          python -m tools.audit_release "${args[@]}" --report "$RUNNER_TEMP/release-audit.json"
+      - name: Preserve release audit evidence
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-audit-${{ github.event.number }}
+          path: ${{ runner.temp }}/release-audit.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Run regression tests
         run: |
           python -m unittest discover -s tests
@@ -170,6 +192,7 @@ jobs:
           node tests/observatory-browser.cjs
           node tests/knowledge-browser.cjs
           node tests/developers-browser.cjs
+          node tests/integrated-browser.cjs
       - name: Upload PR review artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -269,3 +292,4 @@ jobs:
           node tests/observatory-browser.cjs
           node tests/knowledge-browser.cjs
           node tests/developers-browser.cjs
+          node tests/integrated-browser.cjs

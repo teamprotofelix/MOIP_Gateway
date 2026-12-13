@@ -104,6 +104,7 @@ def status_row(service, lang, messages):
 
 def render_pages(site, services, *, origin, preview=False, ecosystem_bundle=None):
     locales = load_locales()
+    version = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
     layout = (ROOT / 'templates/layout.html').read_text(encoding='utf-8')
     by_id = {service['id']: service for service in services}
     home = [service for service in services if 'home' in service]
@@ -152,6 +153,8 @@ def render_pages(site, services, *, origin, preview=False, ecosystem_bundle=None
                 'lang': lang, 'languageName': LANGUAGES[lang], 'title': escape(messages[title]),
                 'description': escape(messages[description]), 'origin': origin, 'current': route(page, lang),
                 'body': TOKEN.sub(replace, body),
+                'releaseVersion': escape(version),
+                'releaseState': escape(messages['release.preview' if preview else 'release.production']),
                 'navigation': '\n'.join(
                     f'<a href="{route(target, lang)}"{current_attr(target, page)}>{escape(messages[key])}</a>'
                     for target, key in NAVIGATION.items()

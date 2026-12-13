@@ -1,0 +1,3 @@
+# Security
+
+Report suspected vulnerabilities privately to the repository owner using GitHub private vulnerability reporting if enabled, otherwise a trusted private channel. Do not post secrets, unpublished examination records or exploit payloads to public issues. Revoke exposed credentials through their issuer; removing a file from Pages does not erase Git history or downloaded copies. Do not use or reproduce discovered credentials. Maintain least-privilege CI, pinned inputs, validated public projections and explicit observation policy. Integrity digests are not signatures or a security certification.

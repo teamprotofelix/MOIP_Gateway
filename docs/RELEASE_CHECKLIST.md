@@ -1,0 +1,12 @@
+# Release approval checklist
+
+- [ ] Pinned 0.9.0 baseline and candidate CI passed; no unapproved API change.
+- [ ] Integrated audit, deterministic build and all previous regression suites passed.
+- [ ] Preview source fingerprint and all live response bytes match; browser journeys checked.
+- [ ] No unresolved P0/P1; no public-data leak or critical security/accessibility defect known; record untested scopes and residual P2/P3.
+- [ ] Compare site/API/precache size and build time with 0.9.0; document material regressions.
+- [ ] Review physical installed PWA, screen-reader and rollback limitations; never mark untested as passed.
+- [ ] Owner approves merge; production deploy and HTTP checks independently verified.
+- [ ] Only after separate owner approval publish tag and release at approved main commit.
+
+Audit PARTIAL means automated checks did not cover every approval criterion. FAIL blocks. The JSON report is a CI artifact, not a public website asset.

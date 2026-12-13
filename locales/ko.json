@@ -346,5 +346,9 @@
   "dev.policyText": "API v1 계약의 기존 필수 필드와 의미를 유지합니다. 외부 참조는 메타데이터만 제공하며 관측은 HTTP/TLS 상태일 뿐입니다.",
   "dev.usage": "서비스 기능 등록은 실제 실행 권한이 아닙니다. 공개 데이터는 참고 정보이며 인간 검토가 필요합니다.",
   "dev.manifest": "정적 Manifest",
-  "dev.obsManifest": "관측 Manifest"
+  "dev.obsManifest": "관측 Manifest",
+  "release.slogan": "지식과 지능을 연결하는 통합 관문",
+  "release.explore": "통합 시스템 탐색",
+  "release.preview": "Release Candidate · 검토 환경",
+  "release.production": "운영 환경"
 }

@@ -94,3 +94,9 @@ tbody tr:last-child > * { border: 0; }
   .filter-bar { grid-template-columns: minmax(0, 1fr); }
   .header-inner .language ul { max-inline-size: calc(100vw - 2rem); inset-inline: auto 0; }
 }
+
+.platform-subtitle { font-weight: 750; letter-spacing: .01em; }
+.gateway-journeys { padding-block: 1.5rem; }
+.gateway-journeys .actions { margin-block-start: .5rem; }
+.release-info { font-size: .9rem; margin: 0; overflow-wrap: anywhere; }
+.release-info a { display: inline-block; padding-block: .35rem; }

@@ -346,5 +346,9 @@
   "dev.policyText": "API v1 preserves required fields and meanings. External references provide metadata only; observations cover HTTP/TLS, not functional health.",
   "dev.usage": "Registered capabilities do not grant execution permission. Public data is reference information; human review is required.",
   "dev.manifest": "Static manifest",
-  "dev.obsManifest": "Observation manifest"
+  "dev.obsManifest": "Observation manifest",
+  "release.slogan": "One Gateway. Connected Intelligence. Trusted Knowledge.",
+  "release.explore": "Explore the integrated gateway",
+  "release.preview": "Release Candidate · Preview Environment",
+  "release.production": "Production Environment"
 }

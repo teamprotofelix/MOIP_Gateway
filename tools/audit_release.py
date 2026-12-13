@@ -24,7 +24,31 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 def read(root, path):
-    return json.loads((root / path.lstrip("/")).read_bytes())
+    def pairs(items):
+        result = dict(items)
+        need(len(result) == len(items), "duplicate JSON key")
+        return result
+    def bad_constant(_):
+        raise ValueError("non-finite JSON number")
+    return json.loads((root / path.lstrip("/")).read_text(encoding="utf-8"),
+                      object_pairs_hook=pairs, parse_constant=bad_constant)
+
+def expected_schema(path, schemas):
+    prefix = "/api/v1/"
+    need(re.fullmatch(r"/api/v1/(?:[a-z0-9-]+/)*[a-z0-9-]+\.json", path) is not None, "invalid API resource path")
+    if path in schemas:
+        return None
+    name = path[len(prefix):-5]
+    kind = {"index": "discovery", "observatory/latest": "observatory", "observatory/manifest": "manifest"}.get(name)
+    if kind is None and re.fullmatch(r"services/[a-z0-9-]+", name):
+        kind = "service"
+    if kind is None and re.fullmatch(r"knowledge/[a-z0-9-]+", name):
+        kind = "knowledge-document"
+    if kind is None and name in {"gateway", "services", "capabilities", "intents", "domains", "ecosystem", "relationships", "knowledge", "manifest", "agent-guide"}:
+        kind = name
+    spec = prefix + "schemas/" + str(kind) + ".json"
+    need(spec in schemas, "unknown API resource")
+    return spec
 
 def files(root):
     return {p.relative_to(root).as_posix(): sha(p.read_bytes())
@@ -49,6 +73,7 @@ def api(root):
         need(read(root, path) == spec, "schema differs from generator contract")
     for path, resource in resources.items():
         need(resource["method"] == "GET", "unexpected method")
+        need(resource["schema"] == expected_schema(path, schemas), "unexpected resource/schema mapping")
         need(resource["dynamic"] == path.startswith("/api/v1/observatory/"), "dynamic scope mismatch")
         if path in schemas:
             need(resource["schema"] is None, "schema has unexpected pointer")
@@ -152,6 +177,57 @@ def internal_links(root):
             if target in parsed:
                 need(unquote(url.fragment) in parsed[target].ids, "missing HTML anchor")
 
+# Limited checks of built public HTML and common credential formats.
+# Not a replacement for a vulnerability scan, DLP or independent security review.
+CREDENTIALS = (
+    re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"),
+    re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,255}|github_pat_[A-Za-z0-9_]{30,255})\b"),
+    re.compile(r"\bAKIA[A-Z0-9]{16}\b"),
+)
+TEXT_SUFFIXES = {".html", ".js", ".json", ".css", ".txt", ".md", ".svg"}
+
+class SafetyHtml(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.main = False
+        self.skip = False
+        self.heading = False
+        self.lang = None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        need(not any(k.startswith("on") or k == "srcdoc" for k in a), "inline event or srcdoc")
+        need(tag not in {"iframe", "object", "embed", "base"}, "unexpected active embed")
+        for key in ("href", "src", "xlink:href", "action", "formaction"):
+            value = re.sub(r"[\x00-\x20\x7f]", "", a.get(key) or "")
+            need(not re.match(r"(?i)^(?:javascript|vbscript|data):", value), "dangerous URL scheme")
+        if tag == "script":
+            src = a.get("src") or ""
+            need(src.startswith("/") and not src.startswith("//") and not urlsplit(src).netloc and not "\\" in src, "nonlocal or inline script")
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh":
+            raise ValueError("unexpected meta refresh")
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "main" and a.get("id") == "main":
+            self.main = True
+        if tag == "a" and a.get("href") == "#main":
+            self.skip = True
+        if tag == "h1":
+            self.heading = True
+        if tag == "img":
+            need("alt" in a, "missing image alt attribute")
+
+def static_safety(root):
+    for path in root.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        content = path.read_text(encoding="utf-8")
+        need(not any(pattern.search(content) for pattern in CREDENTIALS), "possible credential pattern")
+        if path.suffix.lower() == ".html":
+            parser = SafetyHtml()
+            parser.feed(content)
+            need(parser.lang in {"ko", "en", "ja"}, "invalid document language")
+            need(parser.main and parser.skip and parser.heading, "missing main, skip target or top heading")
+
 def precache(root):
     text = (root / "sw.js").read_text(encoding="utf-8")
     match = re.search(r"const PRECACHE_FILES = (\[.*?\]);", text)
@@ -210,14 +286,22 @@ def main():
     run("cross-system public references and knowledge publication", lambda: cross_references(root))
     run("internal links and static HTML anchors", lambda: internal_links(root))
     run("PWA precache boundaries", lambda: precache(root))
+    run("static HTML safety, common credential patterns and basic accessibility", lambda: static_safety(root))
     run("0.9.0 API compatibility", (lambda: compatible(root, args.baseline)) if args.baseline else None)
     run("deterministic artifact", (lambda: need(files(root) == files(args.repeat), "non-deterministic build")) if args.repeat else None)
     for item in ("physical installed PWA", "manual screen reader", "independent security assessment", "field Core Web Vitals", "production live HTTP verification", "disaster recovery exercise"):
         run(item, None)
     report = {"checks": results, "artifact": {"files": len(files(root)), "bytes": sum(p.stat().st_size for p in root.rglob("*") if p.is_file())}, "status": "FAIL" if any(x["status"] == "FAIL" for x in results) else "PARTIAL"}
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    summary = ["# Release artifact audit", "", "Status: " + report["status"], "",
+               "Generated-artifact checks only; not release approval or security/accessibility certification.", "",
+               "| Check | Result |", "|---|---|"]
     for result in results:
+        summary.append("| " + result["check"] + " | " + result["status"] + " |")
         print(result["status"], result["check"])
+    summary.extend(["", "Artifact files: " + str(report["artifact"]["files"]),
+                    "Artifact bytes: " + str(report["artifact"]["bytes"]), ""])
+    args.report.with_name("release-summary.md").write_text("\n".join(summary), encoding="utf-8")
     return 1 if report["status"] == "FAIL" else 0
 
 if __name__ == "__main__":

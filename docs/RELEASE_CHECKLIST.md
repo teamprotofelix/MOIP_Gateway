@@ -9,4 +9,4 @@
 - [ ] Owner approves merge; production deploy and HTTP checks independently verified.
 - [ ] Only after separate owner approval publish tag and release at approved main commit.
 
-Audit PARTIAL means automated checks did not cover every approval criterion. FAIL blocks. The JSON report is a CI artifact, not a public website asset.
+Audit PARTIAL means automated checks did not cover every approval criterion. FAIL blocks. The JSON report and human-readable summary are CI artifacts, not public website assets. Static safety checks screen generated HTML, common credential patterns and basic accessibility structure only; no claim of complete DLP, WCAG conformance or independent security assessment.

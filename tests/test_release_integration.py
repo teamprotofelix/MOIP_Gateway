@@ -21,6 +21,7 @@ class ReleaseIntegrationTests(unittest.TestCase):
         audit_release.cross_references(self.root)
         audit_release.internal_links(self.root)
         audit_release.precache(self.root)
+        audit_release.static_safety(self.root)
 
     def test_complete_determinism(self):
         other = Path(self.tmp.name) / "repeat"
@@ -73,3 +74,34 @@ class ReleaseIntegrationTests(unittest.TestCase):
         from tools.verify_preview import NoRedirect
         with self.assertRaises(ValueError):
             NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.com")
+
+    def test_schema_mapping_and_duplicate_json_rejection(self):
+        schemas = {"/api/v1/schemas/" + name + ".json": spec for name, spec in audit_release.contracts().items()}
+        self.assertEqual(audit_release.expected_schema("/api/v1/services/gateway.json", schemas), "/api/v1/schemas/service.json")
+        with self.assertRaises(ValueError):
+            audit_release.expected_schema("/api/v1/unregistered.json", schemas)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            for text in ('{"a":1,"a":2}', '{"a":NaN}'):
+                (path / "x.json").write_text(text)
+                with self.assertRaises(ValueError):
+                    audit_release.read(path, "x.json")
+
+    def test_static_safety_negative_cases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = root / "index.html"
+            base = '<html lang="ko"><a href="#main">Skip</a><main id="main"><h1>Title</h1>{}</main></html>'
+            page.write_text(base.format('<img src="/x.png" alt="">'))
+            audit_release.static_safety(root)
+            for item in ('<img src="/x.png">', '<button onclick="test()">Run</button>',
+                         '<a href="java&#x09;script:test()">Link</a>',
+                         '<script src="//example.com/x.js"></script>', '<iframe src="/x"></iframe>'):
+                with self.subTest(item=item):
+                    page.write_text(base.format(item))
+                    with self.assertRaises(ValueError):
+                        audit_release.static_safety(root)
+            page.write_text(base.format(""))
+            (root / "example.json").write_text(json.dumps({"fixture": "gh" + "p_" + "x"*36}))
+            with self.assertRaises(ValueError):
+                audit_release.static_safety(root)

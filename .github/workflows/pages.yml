@@ -170,7 +170,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: release-audit-${{ github.event.number }}
-          path: ${{ runner.temp }}/release-audit.json
+          path: |
+            ${{ runner.temp }}/release-audit.json
+            ${{ runner.temp }}/release-summary.md
           if-no-files-found: warn
           retention-days: 7
       - name: Run regression tests

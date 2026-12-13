@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from tools.build import build
-from tools.open_gateway import encoded
+from tools.open_gateway import encoded, safe_url
 
 class PublicApiTests(unittest.TestCase):
     @classmethod
@@ -84,6 +84,10 @@ class PublicApiTests(unittest.TestCase):
         del s['data']['privateKey']
         s['data']['execution']['supportedByGateway']=True
         self.assertFalse(validator.is_valid(s))
+    def test_reject_unsafe_urls(self):
+        for u in ('javascript:alert(1)','https://127.0.0.1/','https://moip.ai.kr@evil.test/','https://moip.ai.kr/%2e%2e/private','https://moip.ai.kr/?token=secret','https://moip.ai.kr:444/'):
+            with self.subTest(url=u), self.assertRaises(ValueError):
+                safe_url(u,'https://moip.ai.kr')
     def test_deterministic(self):
         second=Path(self.tmp.name)/'second'
         build(dist=second,preview=True)

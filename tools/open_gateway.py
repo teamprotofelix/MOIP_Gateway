@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from jsonschema import Draft202012Validator, FormatChecker
 if __package__:
     from . import ecosystem, monitoring, navigator
@@ -46,7 +46,7 @@ def safe_url(value, origin):
     if (p.scheme != 'https' or not p.hostname or p.username or p.password or p.port
             or p.query or p.fragment or '\\' in value or any(ord(c)<33 for c in value)
             or not any(p.hostname == h or p.hostname.endswith('.'+h) for h in HOSTS)
-            or any(x in p.path.split('/') for x in ('.','..'))):
+            or any(x in unquote(p.path).split('/') for x in ('.','..')) or '\\' in unquote(p.path)):
         raise ValueError('Unapproved public URL')
     return value
 
@@ -92,7 +92,7 @@ def contracts():
     mapping=O(gatewayServiceId=ident,ecosystemServiceId=ident,mappingStatus=E('verified','unresolved'),sourceUrl=url(),sourceCommit=S(64,COMMIT),verificationNote=S(512))
     relation=O(source=S(120,r'^(?:ecosystem|domain):[a-z0-9-]+$'),target=S(120,r'^(?:ecosystem|domain):[a-z0-9-]+$'),predicate=S(80),
                verification=E('classification','source_described'),description=S(),reference=S(512))
-    document=O(id=ident,title=L(),summary=L(),category=S(120),tags=A(S(240)),kind=E('local','external'),language=N(E(*LANGS)),translations=A(E(*LANGS)),
+    document=O(id=ident,title=L(),summary=L(),category=S(120),tags=A(S(240)),kind=E('local','external'),publicationStatus=E('published','archived','deprecated'),language=N(E(*LANGS)),translations=A(E(*LANGS)),
                revision=N(S(100)),appliesTo=N(S(100)),services=ids(),domains=ids(),related=ids(),source=source,documentUrl=url(),
                bodyAvailable=B(),sourceVerification=E('local-raw-sha256-verified','external-reference-only'))
     section=O(heading=S(512),text=S(300000))
@@ -100,7 +100,7 @@ def contracts():
     stats=O(samples=I(),valid=I(),successRate=rate(),medianMs=N({'type':'number','minimum':0}),p95Ms=N({'type':'number','minimum':0}))
     incident=O(incidentState=S(40),firstFailureAt=stamp(),lastFailureAt=stamp(),resolvedAt=stamp())
     observed=O(observedAt=stamp(),httpStatus=N({'type':'integer','minimum':100,'maximum':599}),status=E('reachable','degraded','restricted','unavailable','rate_limited','unknown'),responseMs=N(I(10000)),tlsState=E('verified','unknown','error'),tlsExpiresAt=stamp())
-    target=O(id=ident,gatewayServiceId=N(ident),ecosystemServiceId=N(ident),platform=N(ident),enabled=B(),measurement=E('excluded','not_checked','observed'),latest=N(observed),statistics=stats,latestIncident=N(incident))
+    target=O(id=ident,gatewayServiceId=N(ident),ecosystemServiceId=N(ident),platform=N(ident),enabled=B(),measurement=E('excluded','not_checked','observed'),latest=N(observed),statistics=stats,coverage=O(retainedRuns=I(),sampledRuns=I(),percent=rate()),latestIncident=N(incident))
     entry=O(path=path,sha256=sha(),bytes=I(MAX_BYTES),schema=N(path))
     manifest=O(publicationId=sha(),scope=E('static','observatory'),entries=A(entry,1000))
     resource=O(path=path,schema=N(path),method=C('GET'),dynamic=B())
@@ -160,7 +160,7 @@ def write_public(dist, services, eco_bundle, origin, version, locales, environme
                     raise ValueError('Knowledge rendered HTML mismatch')
         body=segments[row['id']]['sections'] if local else []
         d=pick(row,('id','title','summary','category','tags','kind','language','translations','revision','appliesTo','services','domains','related'))
-        d.update(source=src,documentUrl=link,bodyAvailable=local,sourceVerification='local-raw-sha256-verified' if local else 'external-reference-only')
+        d.update(publicationStatus=row['status'],source=src,documentUrl=link,bodyAvailable=local,sourceVerification='local-raw-sha256-verified' if local else 'external-reference-only')
         docs.append(d)
         emit('knowledge/'+d['id'],'knowledge-document',{'metadata':d,'sections':[pick(x,('heading','text')) for x in body]})
     emit('knowledge','knowledge',docs)
@@ -244,6 +244,7 @@ def write_public(dist, services, eco_bundle, origin, version, locales, environme
         observed.append({'id':mid,'gatewayServiceId':t['gatewayServiceId'],'ecosystemServiceId':t['ecosystemServiceId'],'platform':t['platform'],
                          'enabled':t['enabled'],'measurement':'excluded' if not t['enabled'] else 'observed' if last else 'not_checked',
                          'latest':latest,'statistics':monitoring.stats(rows),
+                         'coverage':{'retainedRuns':len(obs['runs']) if t['enabled'] else 0,'sampledRuns':len(rows),'percent':round(100*len(rows)/len(obs['runs']),1) if t['enabled'] and obs['runs'] else None},
                          'latestIncident':pick(incidents[-1],('incidentState','firstFailureAt','lastFailureAt','resolvedAt')) if incidents else None})
     emit('observatory/latest','observatory',{'lastSuccessfulRunAt':obs['lastSuccessfulRunAt'],'freshnessPolicy':FRESHNESS,
          'enabledCount':sum(t['enabled'] for t in targets),'targets':observed,'scope':'http-tls-only-not-functional-health'},True)

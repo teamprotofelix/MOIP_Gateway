@@ -52,6 +52,7 @@
     }
     const actions=el('div','','actions');
     actions.append(link(s,t('open')));
+    const api=el('a','JSON','button');api.href='/api/v1/services/'+s.id+'.json';actions.append(api);
     const f=el('button','','button');f.type='button';f.dataset.favorite=s.id;
     f.addEventListener('click',()=>{prefs.toggle(s.id);syncFavorites();renderQuick();});
     actions.append(f);

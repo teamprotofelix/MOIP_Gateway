@@ -43,12 +43,14 @@ async function sha(bytes){
 }
 // The resource-to-schema contract is independent of downloaded metadata.
 const prefix='/api/v1/';
+// The build embeds the canonical schema hashes in the trusted application asset.
+const pinnedSchemas=__GATEWAY_SCHEMA_HASHES__;
 const kinds=['gateway','discovery','services','service','capabilities','intents','domains','ecosystem','relationships','knowledge','knowledge-document','observatory','manifest','agent-guide'];
 function expectedSchema(path){
   if(!allowed.test(path)) throw Error('resource path');
   const name=path.slice(prefix.length,-5);
   if(name.startsWith('schemas/')&&kinds.includes(name.slice(8)))return null;
-  let kind=({index:'discovery','observatory/latest':'observatory','observatory/manifest':'manifest'})[name];
+  let kind=new Map([['index','discovery'],['observatory/latest','observatory'],['observatory/manifest','manifest']]).get(name);
   if(!kind&&/^services\/[a-z0-9-]+$/.test(name))kind='service';
   if(!kind&&/^knowledge\/[a-z0-9-]+$/.test(name))kind='knowledge-document';
   if(!kind&&fixed.includes(path)&&kinds.includes(name))kind=name;
@@ -75,6 +77,7 @@ async function checkedManifest(response,dynamic){
       e.path.startsWith(prefix+'observatory/')!==dynamic||entries.has(e.path)||
       typeof e.sha256!=='string'||!hex.test(e.sha256)||!Number.isInteger(e.bytes)||e.bytes<0||e.bytes>4*1024*1024||
       e.schema!==expectedSchema(e.path))throw Error('manifest entry/schema/scope');
+    if(e.path.startsWith(prefix+'schemas/')&&(!Object.hasOwn(pinnedSchemas,e.path)||e.sha256!==pinnedSchemas[e.path]))throw Error('pinned schema digest');
     entries.set(e.path,e);
   }
   const required=dynamic?[prefix+'observatory/latest.json']:[...fixed.filter(p=>p!==self&&!p.startsWith(prefix+'observatory/')),...kinds.map(k=>prefix+'schemas/'+k+'.json')];

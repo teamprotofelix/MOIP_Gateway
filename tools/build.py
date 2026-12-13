@@ -130,6 +130,15 @@ def build(site=SITE, dist=DIST, *, preview=False, observations=None):
     monitoring.build_data(dist,services,*eco_bundle[:2],pages.load_locales(),'preview' if preview else 'production',observations)
     knowledge.publish(dist, site, services, eco_bundle, origin, version, pages.load_locales())
     open_gateway.write_public(dist, services, eco_bundle, origin, version, pages.load_locales(), 'preview' if preview else 'production')
+    # Anchor generated schemas to this application release, independently of the
+    # downloaded manifest. This is integrity checking, not a digital signature.
+    explorer=dist/'api-explorer.js'
+    template=explorer.read_text(encoding='utf-8')
+    marker='__GATEWAY_SCHEMA_HASHES__'
+    if template.count(marker)!=1: raise ValueError('Expected one API schema hash placeholder')
+    schema_hashes={'/'+p.relative_to(dist).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in sorted((dist/'api/v1/schemas').glob('*.json'))}
+    explorer.write_text(template.replace(marker,json.dumps(schema_hashes,sort_keys=True)),encoding='utf-8')
     check(dist)
     worker = dist / 'sw.js'
     files = sorted(path for path in dist.rglob('*') if path.is_file() and not path.relative_to(dist).as_posix().startswith(('monitoring/', 'api/v1/observatory/')))

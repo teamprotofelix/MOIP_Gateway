@@ -51,7 +51,7 @@ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Obje
   const actual=await (await context.request.get(origin+resource)).json();
   const original=await (await context.request.get(origin+mp)).json();
   const badBody=JSON.stringify({...actual,data:'bad'});
-  for(const scenario of ['missing-schema','wrong-schema','duplicate','wrong-scope','bad-id','wrong-hash','invalid-data']){
+  for(const scenario of ['missing-schema','wrong-schema','duplicate','wrong-scope','bad-id','wrong-hash','invalid-data','forged-schema']){
     const m=structuredClone(original), e=m.data.entries.find(x=>x.path===resource);
     if(scenario==='missing-schema')e.schema=null;
     if(scenario==='wrong-schema')e.schema='/api/v1/schemas/gateway.json';
@@ -59,6 +59,11 @@ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Obje
     if(scenario==='wrong-scope')m.data.scope='observatory';
     e.bytes=Buffer.byteLength(badBody);e.sha256=digest(badBody);
     if(scenario==='wrong-hash')e.sha256='0'.repeat(64);
+    if(scenario==='forged-schema'){
+      const forged='{}', se=m.data.entries.find(x=>x.path==='/api/v1/schemas/service.json');
+      se.bytes=Buffer.byteLength(forged);se.sha256=digest(forged);
+      await page.route('**/api/v1/schemas/service.json',route=>route.fulfill({contentType:'application/json',body:forged}));
+    }
     m.data.publicationId=digest(JSON.stringify(canonical(m.data.entries),null,2)+'\n');
     if(scenario==='bad-id')m.data.publicationId='0'.repeat(64);
     await page.route('**'+resource,route=>route.fulfill({contentType:'application/json',body:badBody}));
@@ -69,6 +74,7 @@ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Obje
     assert.equal(await page.locator('#api-download').isDisabled(),true,scenario);
     assert.equal(await page.locator('#api-output').textContent(),'',scenario);
     await page.unroute('**'+resource);await page.unroute('**'+mp);
+    if(scenario==='forged-schema')await page.unroute('**/api/v1/schemas/service.json');
   }
   await page.route('**'+resource,route=>route.fulfill({status:200,contentType:'application/json',body:'not-json'}));
   await page.click('#api-load');await page.waitForFunction(()=>document.querySelector('#api-result').textContent.includes('조회 실패'));
@@ -92,6 +98,6 @@ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Obje
   await cached.waitForFunction(()=>document.querySelector('#api-output').textContent.includes('supportedByGateway'));
   assert.match(await cached.locator('#api-result').textContent(),/오프라인/);
   await offline.close();
-  console.log('Developer Center browser checks: 7 viewport/locale groups + copy/download, error rejection, 7 manifest/data tamper cases, HTTP/JSON separation, manifest self-hash disclosure and offline cache');
+  console.log('Developer Center browser checks: 7 viewport/locale groups + copy/download, error rejection, 8 manifest/data tamper cases, HTTP/JSON separation, manifest self-hash disclosure and offline cache');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

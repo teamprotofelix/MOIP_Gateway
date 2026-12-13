@@ -90,3 +90,5 @@ See [Observatory policy and operations](docs/OBSERVATORY.md). External HTTP obse
 ## Open Gateway Interface (v0.9.0)
 
 Static read-only API v1.0.0: [Developer Center](https://moip.ai.kr/developers.html), [discovery](https://moip.ai.kr/api/v1/index.json), [implementation guide](docs/OPEN_GATEWAY.md), [contract](docs/API_CONTRACT.md). No remote execution, MCP or server-side search.
+
+The Developer Center requires an independent resource-to-schema mapping, manifest scope, unique paths, publication ID and build-pinned schema digests before accepting data. Manifest files do not have self hashes; raw schema files are not meta-schema validated in the browser. These checks are not signatures or proof of source authenticity. The v1 Observatory projection reports currently excluded targets with no current measurements, statistics or incidents; original retained history and the legacy Observatory historical view are preserved.

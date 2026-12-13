@@ -126,6 +126,8 @@ def render_pages(site, services, *, origin, preview=False, ecosystem_bundle=None
             key = match[1]
             kind, _, value = key.partition(':')
             try:
+                if key == 'origin':
+                    return origin
                 if kind == 't':
                     return escape(messages[value])
                 if kind == 'page':

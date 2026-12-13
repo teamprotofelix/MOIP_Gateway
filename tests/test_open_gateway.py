@@ -52,6 +52,8 @@ class PublicApiTests(unittest.TestCase):
             self.assertFalse(cap['supportedByGateway'])
     def test_knowledge_and_ecosystem(self):
         docs=self.read('/api/v1/knowledge.json')['data']
+        self.assertEqual(sum(d['bodyAvailable'] for d in docs),9)
+        self.assertIn('open-gateway',{d['id'] for d in docs})
         self.assertEqual({d['id'] for d in docs},{d['id'] for d in self.read('/data/knowledge/catalog.json')['documents']})
         for d in docs:
             detail=self.read('/api/v1/knowledge/'+d['id']+'.json')['data']
@@ -70,6 +72,8 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(obs['freshnessPolicy']['freshMaxSeconds'],7200)
         sw=(self.root/'sw.js').read_text()
         self.assertIn('"api/v1/index.json"',sw)
+        self.assertIn('"api/v1/schemas/discovery.json"',sw)
+        self.assertIn('"api/v1/schemas/services.json"',sw)
         self.assertNotIn('"api/v1/observatory/latest.json"',sw)
         self.assertNotIn('"api/v1/knowledge/architecture.json"',sw)
     def test_schema_rejects_private_and_invalid_values(self):

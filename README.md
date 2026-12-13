@@ -41,7 +41,7 @@ MOIP Gateway는 특허·상표·디자인 심사품질 분야의 AI 서비스, �
 python -m pip install -r requirements-build.txt
 python tools/build.py
 python -m unittest discover -s tests
-node --test tests/service-worker.test.cjs
+node --test tests/*.test.cjs
 python -m http.server 8000 --directory dist
 ```
 
@@ -83,7 +83,7 @@ Pages --> Observatory / Navigator / Ecosystem / Home
 
 See [Observatory policy and operations](docs/OBSERVATORY.md). External HTTP observations are not a guarantee of internal service functionality.
 
-## Knowledge Center (v0.9.0)
+## Knowledge Center (v0.8.0)
 
 [Knowledge Center guide](docs/KNOWLEDGE.md) · [Knowledge Center](https://moip.ai.kr/knowledge.html). Selected public engineering documents, pinned source references, offline deterministic search and local-only preferences. Not an official legal guidance system.
 

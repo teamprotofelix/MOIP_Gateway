@@ -30,11 +30,11 @@ async function fetchJson(path,signal){
   let nodes=0;
   function bound(v,d){if(++nodes>100000||d>32) throw Error('structure');if(v&&typeof v==='object')for(const x of Object.values(v))bound(x,d+1);}
   bound(value,0);
-  return {value,text,bytes,http:response.status};
+  return {value,text,bytes,http:response.status,cached:response.headers.get('X-MOIP-Cache')==='precache'};
 }
 function envelope(v){
-  const env=location.hostname==='gateway-pr.moip.ai.kr'?'preview':location.hostname==='moip.ai.kr'?'production':v.environment;
-  return v&&v.apiVersion==='1.0.0'&&v.gatewayVersion==='0.9.0'&&v.environment===env&&v.schemaVersion===1&&Object.hasOwn(v,'data');
+  const env=labels.origin==='https://gateway-pr.moip.ai.kr'?'preview':'production';
+  return v&&v.apiVersion==='1.0.0'&&v.gatewayVersion===labels.version&&v.environment===env&&v.schemaVersion===1&&Object.hasOwn(v,'data');
 }
 async function sha(bytes){
   if(!globalThis.crypto?.subtle) return null;
@@ -135,7 +135,7 @@ async function load(){
     if(run!==token)return;
     data=response.value;raw=response.text;output.textContent=raw;
     filter.disabled=!Array.isArray(data.data);get('copy').disabled=false;get('download').disabled=false;
-    status('result',labels.verified+' · '+(data.gatewayVersion||'JSON Schema')+' · '+(navigator.onLine?'':labels.offline));
+    status('result',labels.verified+' · '+(data.gatewayVersion||'JSON Schema')+' · '+(navigator.onLine&&!response.cached&&!manifest.cached?'':labels.offline));
     freshness(data);draw();
   }catch(e){if(run!==token)return;status('result',labels.error+' ('+String(e.message).slice(0,80)+')');}
 }
@@ -146,6 +146,11 @@ function options(){
   try{
     const response=await fetchJson('/api/v1/index.json');
     if(!envelope(response.value)||!Array.isArray(response.value.data.resources))throw Error('discovery');
+    const manifest=await fetchJson('/api/v1/manifest.json');
+    if(!envelope(manifest.value)||manifest.value.data.scope!=='static')throw Error('manifest');
+    const entry=manifest.value.data.entries.find(x=>x.path==='/api/v1/index.json');
+    const hash=await sha(response.bytes);
+    if(!entry||entry.bytes!==response.bytes.length||!hash||entry.sha256!==hash)throw Error('discovery integrity');
     for(const x of response.value.data.resources){
       if(typeof x.path==='string'&&allowed.test(x.path)&&(/^\/api\/v1\/(?:services|knowledge|schemas)\/[a-z0-9-]+\.json$/.test(x.path)||fixed.includes(x.path)))paths.add(x.path);
     }

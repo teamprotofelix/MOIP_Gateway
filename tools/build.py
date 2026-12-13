@@ -109,7 +109,7 @@ def build(site=SITE, dist=DIST, *, preview=False, observations=None):
     for name, html in rendered.items():
         page = dist / name
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(html, encoding='utf-8')
+        page.write_text(html.replace('__GATEWAY_VERSION__', version) if name.endswith('developers.html') else html, encoding='utf-8')
     api = dist / 'api'
     api.mkdir(exist_ok=True)
     (api / 'services.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -138,7 +138,7 @@ def build(site=SITE, dist=DIST, *, preview=False, observations=None):
         digest.update(path.relative_to(dist).as_posix().encode('utf-8') + b'\0')
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     revision = f'{version}-{digest.hexdigest()[:16]}'
-    precache = [p.relative_to(dist).as_posix() for p in files if p not in {worker, dist / '.nojekyll'} and (not p.relative_to(dist).as_posix().startswith('api/v1/') or p.relative_to(dist).as_posix() in {'api/v1/index.json','api/v1/services.json','api/v1/manifest.json'})]
+    precache = [p.relative_to(dist).as_posix() for p in files if p not in {worker, dist / '.nojekyll'} and (not p.relative_to(dist).as_posix().startswith('api/v1/') or p.relative_to(dist).as_posix() in {'api/v1/index.json','api/v1/services.json','api/v1/manifest.json','api/v1/schemas/discovery.json','api/v1/schemas/services.json','api/v1/schemas/manifest.json'})]
     template = worker.read_text(encoding='utf-8')
     if any(template.count(marker) != 1 for marker in ('__GATEWAY_REVISION__', '__GATEWAY_PRECACHE__')):
         raise ValueError('Expected one revision and one precache placeholder in sw.js')

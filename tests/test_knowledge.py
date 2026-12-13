@@ -116,7 +116,7 @@ class KnowledgeTests(unittest.TestCase):
                         self.assertIn('<code>'+value[:12]+'…</code>',text)
                         self.assertIn('<code class="k-hash-full">'+value+'</code>',text)
                     self.assertIn(row['source']['url'],text)
-                self.assertIn('class="k-hash-copy" type="button"',html.replace('class="button k-hash-copy"','class="k-hash-copy"'))
+                self.assertIn('class="button k-hash-copy" type="button"',html)
 
     def test_draft_and_hash_rejection(self):
         with tempfile.TemporaryDirectory() as p:

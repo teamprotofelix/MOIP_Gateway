@@ -65,7 +65,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.locator('[data-k-id="architecture"] h3 a').click();
   assert.equal(await page.locator('.k-markdown').getAttribute('lang'),'ko');
   assert.equal(await page.locator('.k-reader .k-provenance-panel[open]').count(),0);
-  assert.ok(await page.locator('.k-reader .k-provenance-panel summary').isVisible());
+  assert.ok(await page.locator('.k-reader .k-provenance-panel > summary').isVisible());
   for(const width of [320,390,768,1024,1440]){
    await page.setViewportSize({width,height:900});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'reader overflow '+width);

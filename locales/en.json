@@ -306,5 +306,7 @@
   "k.category.Standards": "Standards",
   "k.category.Research": "Research",
   "k.category.Governance": "Governance",
-  "k.category.Release Notes": "Release Notes"
+  "k.category.Release Notes": "Release Notes",
+  "k.available": "Available body language",
+  "k.noTranslation": "No published translation"
 }

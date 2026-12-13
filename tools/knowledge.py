@@ -72,7 +72,7 @@ def read_catalog(root=ROOT, service_ids=()):
         if row['kind'] == 'local':
             if (source['repository'] != REPO or not source['path'].startswith('docs/')
                     or not source['path'].endswith('.md') or row['language'] not in LANGS
-                    or row['translations'] != [row['language']] or not row['revision'] or not row['appliesTo']):
+                    or row['translations'] or not row['revision'] or not row['appliesTo']):
                 raise ValueError('Invalid local knowledge source: ' + ident)
             path = checked_path(root, source['path'])
             body = path.read_bytes()
@@ -81,6 +81,7 @@ def read_catalog(root=ROOT, service_ids=()):
             text = body.decode('utf-8', errors='strict')
             if SECRET.search(text):
                 raise ValueError('Potential credential in knowledge source: ' + ident)
+            reject_comments(text)
             bodies[ident] = text
         elif row['kind'] == 'external':
             if row['language'] is not None or row['translations'] or row['images']:
@@ -111,6 +112,13 @@ def inline_text(token):
     return ''.join('\n' if t.type in ('softbreak', 'hardbreak') else t.content for t in (token.children or []) if t.type in ('text', 'code_inline', 'softbreak', 'hardbreak', 'image'))
 
 
+def reject_comments(text):
+    # Fail closed, including malformed/unclosed markers and literal code examples.
+    # Public authors must use an escaped example instead of a raw comment opener.
+    if '<!--' in text:
+        raise ValueError('HTML comment opener in public knowledge source')
+
+
 def parser():
     return MarkdownIt('commonmark', {'html': False, 'linkify': False}).enable('table')
 
@@ -135,7 +143,11 @@ def headings(tokens):
 
 
 def render_markdown(row, text, rows, lang, site, toc_by_path):
+    reject_comments(text)
     md = parser()
+    unavailable = {'ko': '발행되지 않은 자료', 'en': 'Unavailable in this publication', 'ja': '未公開の資料'}[lang]
+    md.renderer.rules['unavailable_link_close'] = lambda tokens, idx, options, env: (
+        ' <span class="k-link-note" lang="' + lang + '">(' + escape(unavailable) + ')</span></span>')
     tokens = md.parse(text)
     toc = headings(tokens)
     own_path = row['source']['path']
@@ -149,8 +161,10 @@ def render_markdown(row, text, rows, lang, site, toc_by_path):
             label = inline_text(token)
             if label:
                 segments.append({'heading': current, 'text': label})
+            unavailable_link = False
             for child in token.children or []:
                 if child.type == 'link_open':
+                    unavailable_link = False
                     href = child.attrGet('href') or ''
                     u = urlsplit(href)
                     safe = None
@@ -167,18 +181,25 @@ def render_markdown(row, text, rows, lang, site, toc_by_path):
                                 candidate = unquote(u.fragment)
                                 anchors = toc_by_path[target]
                                 candidate = candidate if candidate.startswith('doc-') else 'doc-' + slug(candidate)
-                                if candidate not in anchors:
-                                    child.attrSet('href', '#')
-                                    continue
-                                fragment = '#' + quote(candidate)
-                            safe = route(lang, local_by_path[target]['id']) + fragment
+                                if candidate in anchors:
+                                    fragment = '#' + quote(candidate)
+                                else:
+                                    fragment = None
+                            if fragment is not None:
+                                safe = route(lang, local_by_path[target]['id']) + fragment
                     if safe:
                         child.attrSet('href', safe)
                         if safe.startswith('https://'):
                             child.attrSet('rel', 'noopener noreferrer')
                     else:
-                        child.attrSet('href', '#')
-                        child.attrSet('aria-disabled', 'true')
+                        child.type = 'span_open'
+                        child.tag = 'span'
+                        child.attrs = {'class': 'k-unavailable-link'}
+                        unavailable_link = True
+                elif child.type == 'link_close' and unavailable_link:
+                    child.type = 'unavailable_link_close'
+                    child.tag = 'span'
+                    unavailable_link = False
                 elif child.type == 'image':
                     src = unquote(child.attrGet('src') or '')
                     if src not in row['images']:
@@ -224,6 +245,13 @@ def select(name, label, items, all_label):
     return f'<label>{escape(label)}<select id="k-{name}"><option value="">{escape(all_label)}</option>' + ''.join(f'<option value="{escape(value)}">{escape(title)}</option>' for value, title in items) + '</select></label>'
 
 
+def language_metadata(row, msg):
+    available = ([row['language']] if row['language'] else []) + row['translations']
+    translations = ', '.join(row['translations']) or msg['k.noTranslation']
+    return (f'<p class="muted">{escape(msg["k.available"])}: {escape(", ".join(available) or msg["k.unknown"])}'
+            f' · {escape(msg["k.translation"])}: {escape(translations)}</p>')
+
+
 def portal(rows, lang, msg, publication, version, service_names):
     local = [d for d in rows if d['kind'] == 'local']
     groups = [('k.technical', local), ('k.research', [d for d in rows if d['category'] == 'Research']), ('k.standards', [d for d in rows if d['category'] == 'Standards'])]
@@ -235,7 +263,8 @@ def portal(rows, lang, msg, publication, version, service_names):
         ('domain','domain',options('domains',lambda x: msg['eco.'+x])),
         ('service','service',options('services',lambda x:service_names[x])),
         ('tag','tag',options('tags')), ('language','language',options('language')),
-        ('translation','translation',options('translations')),
+        ('translation','translation',options('translations') + [('none',msg['k.noTranslation'])]),
+        ('available','available',[(code,code) for code in LANGS if any(code in ([d['language']] + d['translations']) for d in local)]),
         ('status','status',options('status',lambda x:msg['k.'+x])),
         ('kind','kind',options('kind',lambda x:msg['k.externalKind' if x=='external' else 'k.'+x])),
         ('sort','sort',[('relevance',msg['k.relevance']),('title',msg['k.title'])])])
@@ -248,7 +277,7 @@ def portal(rows, lang, msg, publication, version, service_names):
             if d['kind'] == 'external':
                 src = d['source']
                 provenance = details(msg['k.provenance'], f'<p>{escape(msg["k.externalHash"])}</p><dl class="k-provenance"><dt>{escape(msg["k.repo"])}</dt><dd>{escape(src["repository"])}</dd><dt>Commit</dt><dd><code>{src["commit"]}</code></dd><dt>SHA-256</dt><dd><code>{src["sha256"]}</code></dd></dl>')
-            items.append(f'<article class="service-card k-card" data-k-id="{d["id"]}"><div class="card-body"><p class="badge">{escape(msg["k.category."+d["category"]])}</p><h3>{doc_link(d,lang)}</h3><p>{escape(d["summary"][lang])}</p><p class="muted">{escape(source_type)} · {escape(d["language"] or msg["k.unknown"])}</p>{provenance}<p class="k-snippet" hidden></p><button type="button" class="button k-favorite" data-k-favorite="{d["id"]}" hidden>{escape(msg["k.favorites"])}</button></div></article>')
+            items.append(f'<article class="service-card k-card" data-k-id="{d["id"]}"><div class="card-body"><p class="badge">{escape(msg["k.category."+d["category"]])}</p><h3>{doc_link(d,lang)}</h3><p>{escape(d["summary"][lang])}</p><p class="muted">{escape(source_type)} · {escape(d["language"] or msg["k.unknown"])}</p>{language_metadata(d,msg)}{provenance}<p class="k-snippet" hidden></p><button type="button" class="button k-favorite" data-k-favorite="{d["id"]}" hidden>{escape(msg["k.favorites"])}</button></div></article>')
         cards.append(f'<section class="k-group" data-k-group><h2>{escape(msg[label])}</h2><div class="card-grid">{"".join(items)}</div></section>')
     return f'''<section class="wrap section" id="k-portal" data-publication="{publication}">
 <p>{len(local)} {escape(msg['k.count'])} · {escape(msg['k.publication'])} {escape(version)} · {escape(msg['k.noDate'])}</p>
@@ -278,7 +307,7 @@ def document(row, rows, rendered, toc, lang, msg, version, service_names, public
 <p>{link(route(lang),msg['knowledgeNav'])} / {escape(msg['k.category.'+row['category']])}</p>
 <h1>{escape(row['title'][lang])}</h1><p>{escape(row['summary'][lang])}</p>
 <p class="muted">{escape(msg['k.original'])}: {row['language']} · {escape(msg['k.revision'])}: {escape(row['revision'])} · {escape(msg['k.applies'])}: {escape(row['appliesTo'])} · {escape(msg['k.publication'])}: {escape(version)}</p>
-{language_note}<button class="button k-favorite" data-k-favorite="{ident}" hidden>{escape(msg['k.favorites'])}</button>
+{language_metadata(row,msg)}{language_note}<button class="button k-favorite" data-k-favorite="{ident}" hidden>{escape(msg['k.favorites'])}</button>
 <article class="k-markdown" lang="{row['language']}">{rendered}</article>
 <h2>{escape(msg['k.provenance'])}</h2><p>{link(source['url'],msg['k.source'])} · {escape(msg['k.noDate'])}</p><dl class="k-provenance"><dt>{escape(msg['k.repo'])}</dt><dd>{escape(source['repository'])}</dd><dt>Commit</dt><dd><code>{source['commit']}</code></dd><dt>SHA-256</dt><dd><code>{source['sha256']}</code></dd></dl>
 <h2>{escape(msg['k.service'])}</h2><p>{escape(' · '.join(service_names[s] for s in row['services']))}</p>
@@ -301,8 +330,10 @@ def publish(dist, site, services, eco_bundle, origin, version, locales):
             rec.update(sections=segments,headings=toc)
         index.append(rec)
     # Hash document input, not current Git commit or monitoring output.
-    publication = sha(json_text({'version':version,'documents':index}).encode())
-    payload = {'publication':publication,'version':version,'documents':index,'locales':{l:{k:v for k,v in m.items() if k.startswith('k.')} for l,m in locales.items()}}
+    localized = {l:{k:v for k,v in m.items() if k.startswith('k.')} for l,m in locales.items()}
+    publication = sha(json_text({'version':version,'documents':index,'locales':localized,
+                                 'rendered':{i:{l:r[0] for l,r in v.items()} for i,v in renders.items()}}).encode())
+    payload = {'publication':publication,'version':version,'documents':index,'locales':localized}
     catalog = {**payload,'documents':rows}
     encoded = json_text(payload)
     if len(encoded.encode()) > MAX_INDEX:

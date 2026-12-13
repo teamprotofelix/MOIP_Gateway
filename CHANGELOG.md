@@ -4,6 +4,7 @@
 
 - Explicit knowledge registry, Markdown publication, deterministic multilingual search and source provenance.
 - Linked research and standards references, independent local favorites and offline core documents.
+- Fail closed on raw HTML comment openers in public Markdown (including literal examples); use escaped examples. Original body language, actual translations and available body language are distinct. Unpublished links render localized non-interactive notices.
 
 ## 0.7.0 — Service Observatory
 

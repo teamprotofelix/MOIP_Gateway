@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {normalize,search,preferences}=require('../site/knowledge-engine.js');
-const row=(id,title,body,extra={})=>({id,title:{ko:title,en:title,ja:title},summary:{ko:'',en:'',ja:''},category:'Architecture',tags:['TLS'],services:['gateway'],domains:['knowledge'],language:'ko',translations:['ko'],public:true,status:'published',kind:'local',source:{repository:'owner/repo',commit:'abc'},headings:[],sections:[{heading:'doc-one',text:body}],...extra});
+const row=(id,title,body,extra={})=>({id,title:{ko:title,en:title,ja:title},summary:{ko:'',en:'',ja:''},category:'Architecture',tags:['TLS'],services:['gateway'],domains:['knowledge'],language:'ko',translations:[],public:true,status:'published',kind:'local',source:{repository:'owner/repo',commit:'abc'},headings:[],sections:[{heading:'doc-one',text:body}],...extra});
 const docs=[row('a','서비스 레지스트리','실제 문장: Service Registry'),row('b','サービス監視','Actual original TLS response'),row('c','Other','Service Registry'),row('private','private title','secret term',{public:false}),row('draft','draft title','secret term',{status:'draft'}),row('external','External','',{kind:'external',sections:[],language:null,translations:[]})];
 test('NFKC, multilingual and exact-title ordering',()=>{
  assert.equal(normalize('ＡＩ　ＴＬＳ'),'ai tls');
@@ -22,4 +22,14 @@ test('preferences tolerate corrupt data and missing IDs',()=>{
  p.toggle('a');p.toggle('missing');p.visit('b');p.visit('a');p.visit('b');
  assert.deepEqual(p.favorites(),['a']);assert.deepEqual(p.recent(),['b','a']);
  p.clear();assert.deepEqual(p.recent(),[]);
+});
+
+test('original, translation and available language are independent',()=>{
+ const sample=[row('original','Original',''),row('translated','Translated','',{language:'en',translations:['ja']}),row('external','External','',{kind:'external',language:null})];
+ assert.deepEqual(search(sample,'',{language:'ko'}).map(x=>x.id),['original']);
+ assert.deepEqual(search(sample,'',{translation:'ko'}),[]);
+ assert.deepEqual(search(sample,'',{translation:'ja'}).map(x=>x.id),['translated']);
+ assert.deepEqual(search(sample,'',{available:'en'}).map(x=>x.id),['translated']);
+ assert.deepEqual(search(sample,'',{available:'ko'}).map(x=>x.id),['original']);
+ assert.deepEqual(search(sample,'',{translation:'none'}).map(x=>x.id),['external','original']);
 });

@@ -18,7 +18,7 @@ function saved(){
 for(const b of document.querySelectorAll('[data-k-favorite]'))b.addEventListener('click',()=>{prefs.toggle(b.dataset.kFavorite);saved();});
 if(detail){prefs.visit(detail.dataset.kDocument);for(const pre of document.querySelectorAll('.k-markdown pre')){const b=document.createElement('button');b.type='button';b.className='button';b.textContent=msg['k.copy'];b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent=msg['k.copied'];}catch{}});pre.before(b);}if(innerWidth<1024)for(const d of document.querySelectorAll('.k-details'))d.open=false;}
 if(portal){
- const fields=['category','domain','service','tag','language','translation','status','kind','sort'];
+ const fields=['category','domain','service','tag','language','translation','available','status','kind','sort'];
  const cards=new Map([...portal.querySelectorAll('[data-k-id]')].map(c=>[c.dataset.kId,c]));
  const groups=[...portal.querySelectorAll('[data-k-group]')];
  const searchGroup=document.createElement('section');searchGroup.className='card-grid';searchGroup.hidden=true;

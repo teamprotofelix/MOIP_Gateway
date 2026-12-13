@@ -306,5 +306,7 @@
   "k.category.Standards": "표준",
   "k.category.Research": "연구",
   "k.category.Governance": "거버넌스",
-  "k.category.Release Notes": "릴리스 기록"
+  "k.category.Release Notes": "릴리스 기록",
+  "k.available": "열람 가능 언어",
+  "k.noTranslation": "번역본 없음"
 }

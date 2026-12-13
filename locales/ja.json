@@ -306,5 +306,7 @@
   "k.category.Standards": "標準",
   "k.category.Research": "研究",
   "k.category.Governance": "ガバナンス",
-  "k.category.Release Notes": "リリース記録"
+  "k.category.Release Notes": "リリース記録",
+  "k.available": "閲覧可能な本文言語",
+  "k.noTranslation": "翻訳版なし"
 }

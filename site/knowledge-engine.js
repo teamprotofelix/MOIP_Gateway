@@ -8,7 +8,11 @@ function search(documents,input,filters={}){
   const hit=(v,t)=>match(v,t), result=[];
   for(const d of documents){
     if(!d.public||d.status==='draft')continue;
-    if(Object.entries({category:'category',domain:'domains',service:'services',tag:'tags',language:'language',translation:'translations',status:'status',kind:'kind'}).some(([key,field])=>filters[key]&&!(Array.isArray(d[field])?d[field].includes(filters[key]):d[field]===filters[key])))continue;
+    if(Object.entries({category:'category',domain:'domains',service:'services',tag:'tags',language:'language',status:'status',kind:'kind'}).some(([key,field])=>filters[key]&&!(Array.isArray(d[field])?d[field].includes(filters[key]):d[field]===filters[key])))continue;
+    const translations=d.translations||[];
+    const available=d.language?[d.language,...translations]:translations;
+    if(filters.translation&&(filters.translation==='none'?translations.length!==0:!translations.includes(filters.translation)))continue;
+    if(filters.available&&!available.includes(filters.available))continue;
     const titles=Object.values(d.title), summaries=Object.values(d.summary), tags=d.tags, headings=(d.headings||[]).map(h=>h.title), sections=d.sections||[];
     const meta=[...d.services,...d.domains,d.category,d.source.repository,d.source.commit];
     const fields=[...titles,...summaries,...tags,...headings,...meta,...sections.map(s=>s.text)];

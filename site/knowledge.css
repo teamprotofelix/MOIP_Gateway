@@ -22,3 +22,5 @@
 @media(min-width:1024px){.k-layout{grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,12rem)}.k-toc{position:sticky;top:1rem}}
 @media(max-width:1023px){.k-toc{grid-row:2}.k-reader{grid-row:3}}
 @media print{.site-header,.site-footer,.k-layout aside,.k-reader button,.k-reader nav,.skip{display:none!important}.k-layout{display:block}.k-reader{color:#000;background:#fff}.k-markdown pre{white-space:pre-wrap}}
+
+.k-unavailable-link{color:var(--ink)}.k-link-note{font-size:.875em;color:var(--muted);font-style:italic}

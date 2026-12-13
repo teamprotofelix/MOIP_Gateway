@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:
-    from . import pages, registry, navigator, ecosystem, monitoring, knowledge
+    from . import pages, registry, navigator, ecosystem, monitoring, knowledge, open_gateway
 else:
     import pages
     import registry
@@ -17,6 +17,7 @@ else:
     import ecosystem
     import monitoring
     import knowledge
+    import open_gateway
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -128,15 +129,16 @@ def build(site=SITE, dist=DIST, *, preview=False, observations=None):
     ecosystem.write_data(dist, services, pages.load_locales())
     monitoring.build_data(dist,services,*eco_bundle[:2],pages.load_locales(),'preview' if preview else 'production',observations)
     knowledge.publish(dist, site, services, eco_bundle, origin, version, pages.load_locales())
+    open_gateway.write_public(dist, services, eco_bundle, origin, version, pages.load_locales(), 'preview' if preview else 'production')
     check(dist)
     worker = dist / 'sw.js'
-    files = sorted(path for path in dist.rglob('*') if path.is_file() and not path.relative_to(dist).as_posix().startswith('monitoring/'))
+    files = sorted(path for path in dist.rglob('*') if path.is_file() and not path.relative_to(dist).as_posix().startswith(('monitoring/', 'api/v1/observatory/')))
     digest = hashlib.sha256()
     for path in files:
         digest.update(path.relative_to(dist).as_posix().encode('utf-8') + b'\0')
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     revision = f'{version}-{digest.hexdigest()[:16]}'
-    precache = [p.relative_to(dist).as_posix() for p in files if p not in {worker, dist / '.nojekyll'}]
+    precache = [p.relative_to(dist).as_posix() for p in files if p not in {worker, dist / '.nojekyll'} and (not p.relative_to(dist).as_posix().startswith('api/v1/') or p.relative_to(dist).as_posix() in {'api/v1/index.json','api/v1/services.json','api/v1/manifest.json'})]
     template = worker.read_text(encoding='utf-8')
     if any(template.count(marker) != 1 for marker in ('__GATEWAY_REVISION__', '__GATEWAY_PRECACHE__')):
         raise ValueError('Expected one revision and one precache placeholder in sw.js')

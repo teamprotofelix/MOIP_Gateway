@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — Open Gateway Interface
+
+- Add versioned, read-only static service, intent, capability, ecosystem, knowledge and observation projections.
+- Add independent integrity manifests, generated JSON Schemas, agent discovery and localized Developer Center.
+- Preserve legacy paths and isolate observation updates from the PWA revision.
+
 ## 0.8.0 — Knowledge Center
 
 - Explicit knowledge registry, Markdown publication, deterministic multilingual search and source provenance.

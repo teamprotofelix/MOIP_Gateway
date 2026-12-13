@@ -3,7 +3,7 @@
 **AI Examination Quality Gateway · Connect to Futures**
 
 [![Pages](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-0.8.0-blue)
+![Version](https://img.shields.io/badge/version-0.9.0-blue)
 
 [웹 서비스 접속](https://moip.ai.kr/) · [서비스 디렉터리](resources/SERVICES.md) · [운영 가이드](docs/OPERATIONS.md) · [마이그레이션](docs/MIGRATION.md)
 
@@ -83,6 +83,10 @@ Pages --> Observatory / Navigator / Ecosystem / Home
 
 See [Observatory policy and operations](docs/OBSERVATORY.md). External HTTP observations are not a guarantee of internal service functionality.
 
-## Knowledge Center (v0.8.0)
+## Knowledge Center (v0.9.0)
 
 [Knowledge Center guide](docs/KNOWLEDGE.md) · [Knowledge Center](https://moip.ai.kr/knowledge.html). Selected public engineering documents, pinned source references, offline deterministic search and local-only preferences. Not an official legal guidance system.
+
+## Open Gateway Interface (v0.9.0)
+
+Static read-only API v1.0.0: [Developer Center](https://moip.ai.kr/developers.html), [discovery](https://moip.ai.kr/api/v1/index.json), [implementation guide](docs/OPEN_GATEWAY.md), [contract](docs/API_CONTRACT.md). No remote execution, MCP or server-side search.

@@ -9,13 +9,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:
-    from . import pages, registry, navigator, ecosystem, monitoring
+    from . import pages, registry, navigator, ecosystem, monitoring, knowledge
 else:
     import pages
     import registry
     import navigator
     import ecosystem
     import monitoring
+    import knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -126,6 +127,7 @@ def build(site=SITE, dist=DIST, *, preview=False, observations=None):
     navigator.write_data(dist, services, pages.load_locales())
     ecosystem.write_data(dist, services, pages.load_locales())
     monitoring.build_data(dist,services,*eco_bundle[:2],pages.load_locales(),'preview' if preview else 'production',observations)
+    knowledge.publish(dist, site, services, eco_bundle, origin, version, pages.load_locales())
     check(dist)
     worker = dist / 'sw.js'
     files = sorted(path for path in dist.rglob('*') if path.is_file() and not path.relative_to(dist).as_posix().startswith('monitoring/'))

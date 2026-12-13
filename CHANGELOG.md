@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — Knowledge Center
+
+- Explicit knowledge registry, Markdown publication, deterministic multilingual search and source provenance.
+- Linked research and standards references, independent local favorites and offline core documents.
+
 ## 0.7.0 — Service Observatory
 
 - Explicit HTTPS monitoring policy, observation history, certificate and incident tracking.

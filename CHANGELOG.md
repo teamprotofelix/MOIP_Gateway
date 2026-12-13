@@ -6,6 +6,7 @@
 - Link knowledge documents to registered services and their public JSON records; disclose ecosystem provenance on demand.
 - Audit generated API schemas, manifest completeness and bytes, public references, knowledge publication and PWA boundaries; compare the pinned 0.9.0 API baseline in PR CI.
 - Reject preview redirects and bound response reads to the expected artifact size.
+- Restore Explorer resource and verified response on in-page back/forward navigation.
 - Retain the existing monitoring policy and all prior test suites. Official release requires owner approval and live production verification.
 
 ## 0.9.0 — Open Gateway Interface

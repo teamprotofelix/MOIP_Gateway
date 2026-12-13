@@ -40,8 +40,20 @@ if (!['http://localhost:8000','https://gateway-pr.moip.ai.kr'].includes(origin))
       await page.selectOption('#api-resource','/api/v1/services.json');
       await page.waitForFunction(()=>document.querySelector('#api-output').textContent.includes('supportedByGateway'));
       assert.equal(JSON.parse(await page.locator('#api-output').textContent()).gatewayVersion,'1.0.0');
+      // Selecting a resource intentionally creates an in-page history entry.
+      // Back must restore both the discovery URL and the verified response.
       await page.goBack();
-      assert.ok(page.url().includes('/knowledge/architecture/'));
+      await page.waitForFunction(()=>document.querySelector('#api-resource').value==='/api/v1/index.json');
+      await page.waitForFunction(()=>{try{return Array.isArray(JSON.parse(document.querySelector('#api-output').textContent).data.resources);}catch{return false;}});
+      assert.equal(new URL(page.url()).pathname,prefix+'developers.html');
+      await page.goBack();
+      await page.waitForURL(origin+prefix+'knowledge/architecture/');
+      await page.goForward();
+      await page.waitForURL(origin+prefix+'developers.html');
+      await page.waitForFunction(()=>document.querySelector('#api-resource').value==='/api/v1/index.json');
+      await page.goForward();
+      await page.waitForFunction(()=>document.querySelector('#api-resource').value==='/api/v1/services.json');
+      await page.waitForFunction(()=>{try{return Array.isArray(JSON.parse(document.querySelector('#api-output').textContent).data);}catch{return false;}});
       assert.deepEqual(errors,[]);
       await page.close();
     }

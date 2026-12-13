@@ -157,11 +157,13 @@ jobs:
           git fetch --depth=1 --no-tags origin "$BASELINE_SHA"
           test "$(git rev-parse FETCH_HEAD)" = "$BASELINE_SHA"
           git worktree add --detach "$RUNNER_TEMP/gateway-baseline" FETCH_HEAD
-          (cd "$RUNNER_TEMP/gateway-baseline" && python tools/build.py)
+          (cd "$RUNNER_TEMP/gateway-baseline" && time python tools/build.py)
+          (cd "$RUNNER_TEMP/gateway-baseline" && python tools/publication_metrics.py)
+          python -c "from tools.build import build; from pathlib import Path; import os; build(dist=Path(os.environ['RUNNER_TEMP'])/'gateway-repeat')"
       - name: Audit integrated release
         run: |
           args=()
-          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then args+=(--baseline "$RUNNER_TEMP/gateway-baseline/dist"); fi
+          if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then args+=(--baseline "$RUNNER_TEMP/gateway-baseline/dist" --repeat "$RUNNER_TEMP/gateway-repeat"); fi
           python -m tools.audit_release "${args[@]}" --report "$RUNNER_TEMP/release-audit.json"
       - name: Preserve release audit evidence
         if: always() && github.event_name == 'pull_request'

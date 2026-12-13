@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0 — Integrated MOIP Gateway (release candidate)
+
+- Consolidate entry points and localized release/environment information without changing legacy routes.
+- Link knowledge documents to registered services and their public JSON records; disclose ecosystem provenance on demand.
+- Audit generated API schemas, manifest completeness and bytes, public references, knowledge publication and PWA boundaries; compare the pinned 0.9.0 API baseline in PR CI.
+- Reject preview redirects and bound response reads to the expected artifact size.
+- Restore Explorer resource and verified response on in-page back/forward navigation.
+- Screen generated HTML for unsafe constructs and basic accessibility structure; reject duplicate JSON keys and incorrect schema mappings. Produce a human-readable audit summary.
+- Limit the pinned 0.9.0 identity gate to PR #9; subsequent PRs compare their verified base for existing API route/schema compatibility, allowing approved data updates and additive routes. Read release-test expectations from VERSION.
+- Retain the existing monitoring policy and all prior test suites. Official release requires owner approval and live production verification.
+
 ## 0.9.0 — Open Gateway Interface
 
 - Add versioned, read-only static service, intent, capability, ecosystem, knowledge and observation projections.

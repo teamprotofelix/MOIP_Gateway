@@ -210,6 +210,14 @@ async function load(){
 function options(){
   select.replaceChildren();for(const path of [...paths].sort()){const o=document.createElement('option');o.value=path;o.textContent=path;select.append(o);}
 }
+let initialized=false;
+function syncHash(force=false){
+  if(!initialized)return;
+  let requested='';
+  try{requested=decodeURIComponent(location.hash.slice(1));}catch{}
+  const path=paths.has(requested)?requested:prefix+'index.json';
+  if(force||select.value!==path){select.value=path;load();}
+}
 (async()=>{
   try{
     const response=await fetchJson(prefix+'index.json');
@@ -220,11 +228,14 @@ function options(){
     await checkedSchema(response,prefix+'index.json',entries);
     for(const path of checkedDiscovery(response.value,entries))paths.add(path);
   }catch{}
-  options();let requested='';try{requested=decodeURIComponent(location.hash.slice(1));}catch{}
-  select.value=paths.has(requested)?requested:'/api/v1/index.json';
-  load();
+  options();initialized=true;syncHash(true);
 })();
-select.addEventListener('change',()=>{location.hash=encodeURIComponent(select.value);load();});
+window.addEventListener('hashchange',()=>syncHash());
+select.addEventListener('change',()=>{
+  if(!initialized||!paths.has(select.value))return;
+  location.hash=encodeURIComponent(select.value);
+  load();
+});
 get('load').addEventListener('click',load);filter.addEventListener('input',draw);
 async function copy(text){try{await navigator.clipboard.writeText(text);status('result',labels.copied);}catch{status('result',labels.error);}}
 get('copy').addEventListener('click',()=>copy(raw));

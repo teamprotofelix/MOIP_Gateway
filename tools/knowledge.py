@@ -312,7 +312,7 @@ def portal(rows, lang, msg, publication, version, service_names):
 <script src="/knowledge-index.js" defer></script><script src="/knowledge-engine.js" defer></script><script src="/knowledge.js" defer></script>'''
 
 
-def document(row, rows, rendered, toc, lang, msg, version, service_names, publication):
+def document(row, rows, rendered, toc, lang, msg, version, service_names, service_urls, publication):
     source = row['source']
     ident = row['id']
     related = [d for d in rows if d['id'] in row['related']]
@@ -335,7 +335,7 @@ def document(row, rows, rendered, toc, lang, msg, version, service_names, public
 <article class="k-markdown" lang="{row['language']}">{rendered}</article>
 <p>{link(source['url'],msg['k.source'])} · {escape(msg['k.noDate'])}</p>{provenance_panel(row,msg)}
 <p>{link('/api/v1/knowledge/'+ident+'.json','JSON')}</p>
-<h2>{escape(msg['k.service'])}</h2><p>{escape(' · '.join(service_names[s] for s in row['services']))}</p>
+<h2>{escape(msg['k.service'])}</h2><ul class="k-related-services">{''.join('<li>'+link(service_urls[s],service_names[s])+' · '+link('/api/v1/services/'+s+'.json','JSON')+'</li>' for s in row['services'])}</ul>
 <h2>{escape(msg['k.related'])}</h2>{list_docs(related,lang)}<nav class="actions">{" · ".join(neighbors)}</nav></div>
 <aside class="k-toc">{details(msg['k.toc'],table)}</aside></div>
 <script src="/knowledge-catalog.js" defer></script><script src="/knowledge-engine.js" defer></script><script src="/knowledge.js" defer></script>'''
@@ -373,12 +373,13 @@ def publish(dist, site, services, eco_bundle, origin, version, locales):
         msg = locales[lang]
         names = {s['id']:s['title'][lang] for s in services}
         prefix = '' if lang=='ko' else lang+'/'
+        service_urls = {s['id']: ('/'+prefix+s['url'].lstrip('/') if s['url'].startswith('/') else s['url']) for s in services}
         file = dist / (prefix+'knowledge.html')
         html = file.read_text(encoding='utf-8')
         file.write_text(html.replace('<!-- knowledge:portal -->',portal(rows,lang,msg,publication,version,names)),encoding='utf-8')
         for d in local:
             rendered,toc,_ = renders[d['id']][lang]
-            body = document(d,rows,rendered,toc,lang,msg,version,names,publication)
+            body = document(d,rows,rendered,toc,lang,msg,version,names,service_urls,publication)
             detail = re.sub(r'(<main id="main">).*?(</main>)',lambda m:m[1]+'\n'+body+'\n'+m[2],html,flags=re.S)
             detail = detail.replace('<title>'+escape(msg['knowledgeTitle']),'<title>'+escape(d['title'][lang]),1)
             for code in LANGS:

@@ -1,15 +1,27 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>{{t:indexTitle}}</h1>
+      <h1>MOIP Gateway</h1>
+      <p class="platform-subtitle">Integrated Intelligence Platform</p>
+      <p>{{t:release.slogan}}</p>
       <p>{{t:indexDescription}}</p>
       <div class="actions">
-        <a class="button primary" href="#services">{{t:featured}} <span aria-hidden="true">↓</span></a>
-        <a class="button" href="{{page:navigator}}">{{t:navCTA}} <span aria-hidden="true">→</span></a>
+        <a class="button primary" href="{{page:navigator}}">{{t:navCTA}} <span aria-hidden="true">→</span></a>
+        <a class="button" href="#services">{{t:featured}} <span aria-hidden="true">↓</span></a>
         <a class="button" href="{{page:quality}}">{{t:directory}} <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <img class="hero-image" src="/images/portal_hero.jpg" width="1024" height="640" fetchpriority="high" alt="">
+  </div>
+</section>
+<section class="wrap section gateway-journeys" aria-labelledby="journey-title">
+  <h2 id="journey-title">{{t:release.explore}}</h2>
+  <div class="actions">
+    <a class="button" href="{{page:navigator}}">{{t:navigator}}</a>
+    <a class="button" href="{{page:ecosystem}}">{{t:ecosystem}}</a>
+    <a class="button" href="{{page:status}}">{{t:status}}</a>
+    <a class="button" href="{{page:knowledge}}">{{t:knowledgeNav}}</a>
+    <a class="button" href="{{page:developers}}">{{t:dev.nav}}</a>
   </div>
 </section>
 <section class="wrap section" id="services" aria-labelledby="services-title">

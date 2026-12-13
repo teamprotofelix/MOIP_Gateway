@@ -346,5 +346,9 @@
   "dev.policyText": "API v1 の必須項目と意味を維持します。外部資料はメタデータのみ、観測は HTTP/TLS に限定されます。",
   "dev.usage": "登録された機能は実行権限を付与しません。公開データは参考情報であり、人による確認が必要です。",
   "dev.manifest": "静的 Manifest",
-  "dev.obsManifest": "観測 Manifest"
+  "dev.obsManifest": "観測 Manifest",
+  "release.slogan": "知識と知能をつなぐ統合ゲートウェイ",
+  "release.explore": "統合システムを探索",
+  "release.preview": "Release Candidate · プレビュー環境",
+  "release.production": "本番環境"
 }

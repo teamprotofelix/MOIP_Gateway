@@ -1,9 +1,9 @@
 # MOIP Gateway
 
-**AI Examination Quality Gateway · Connect to Futures**
+**Integrated Intelligence Platform · One Gateway. Connected Intelligence. Trusted Knowledge.**
 
 [![Pages](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml/badge.svg)](https://github.com/teamprotofelix/MOIP_Gateway/actions/workflows/pages.yml)
-![Version](https://img.shields.io/badge/version-0.9.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
 [웹 서비스 접속](https://moip.ai.kr/) · [서비스 디렉터리](resources/SERVICES.md) · [운영 가이드](docs/OPERATIONS.md) · [마이그레이션](docs/MIGRATION.md)
 
@@ -53,7 +53,14 @@ python -m http.server 8000 --directory dist
 - v0.2.0: 레거시 경로 정리, PWA 안정화, 회귀 테스트, 검토 환경 구성
 - v0.3.0: 공통 서비스 카탈로그, JSON Schema 검사, 페이지·문서·JSON 생성
 - v0.4.0: 홈페이지 개편, 공통 반응형 디자인, 테마 및 한·영·일 UI
-- 이후 검토 대상: 기술자료 확충, 링크 상태 검증, 변경 이력 및 기여 가이드 개선
+- v0.5.0: Intelligent Service Navigator
+- v0.6.0: Ecosystem Integration
+- v0.7.0: Service Observatory
+- v0.8.0: Knowledge Center
+- v0.9.0: Open Gateway Interface
+- v1.0.0: 통합 릴리스 후보, 교차 감사 및 호환성 검증
+
+[릴리스 노트 초안](docs/RELEASE_1.0.0.md) · [승인 체크리스트](docs/RELEASE_CHECKLIST.md) · [유지관리](docs/MAINTENANCE.md) · [복구](docs/RECOVERY.md) · [로드맵](ROADMAP.md)
 
 운영 지침과 자료는 점진적으로 추가합니다. 실제 심사자료, 개인정보, 개인 API 키, 내부 인증 정보는 공개 저장소에 올리지 않습니다. 별도의 라이선스는 소유자가 결정하기 전 임의로 부여하지 않습니다.
 

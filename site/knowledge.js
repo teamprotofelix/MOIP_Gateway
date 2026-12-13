@@ -5,7 +5,7 @@ if(!engine||!data||!Array.isArray(data.documents))return;
 const lang=document.documentElement.lang,msg=data.locales[lang],$=id=>document.getElementById(id);
 const portal=$('k-portal'),detail=document.querySelector('[data-k-document]');
 if(!portal&&!detail)return;
-if(portal&&data.publication!==portal.dataset.publication){$('k-results').textContent=msg['k.mismatch'];return;}
+if((portal||detail).dataset.publication!==data.publication){if(portal)$('k-results').textContent=msg['k.mismatch'];return;}
 const docs=data.documents.filter(d=>d.public&&d.status!=='draft'), byId=new Map(docs.map(d=>[d.id,d]));
 let storage;try{storage=localStorage;}catch{}
 const prefs=engine.preferences(storage,[...byId.keys()]);

@@ -108,7 +108,7 @@ def slug(text):
 
 
 def inline_text(token):
-    return ''.join(t.content for t in (token.children or []) if t.type in ('text', 'code_inline', 'softbreak', 'hardbreak', 'image'))
+    return ''.join('\n' if t.type in ('softbreak', 'hardbreak') else t.content for t in (token.children or []) if t.type in ('text', 'code_inline', 'softbreak', 'hardbreak', 'image'))
 
 
 def parser():
@@ -244,7 +244,11 @@ def portal(rows, lang, msg, publication, version, service_names):
         items = []
         for d in group:
             source_type = msg['k.bodySearch'] if d['kind'] == 'local' else msg['k.metadata']
-            items.append(f'<article class="service-card k-card" data-k-id="{d["id"]}"><div class="card-body"><p class="badge">{escape(msg["k.category."+d["category"]])}</p><h3>{doc_link(d,lang)}</h3><p>{escape(d["summary"][lang])}</p><p class="muted">{escape(source_type)} · {escape(d["language"] or msg["k.unknown"])}</p><p class="k-snippet" hidden></p><button type="button" class="button k-favorite" data-k-favorite="{d["id"]}" hidden>{escape(msg["k.favorites"])}</button></div></article>')
+            provenance = ''
+            if d['kind'] == 'external':
+                src = d['source']
+                provenance = details(msg['k.provenance'], f'<p>{escape(msg["k.externalHash"])}</p><dl class="k-provenance"><dt>{escape(msg["k.repo"])}</dt><dd>{escape(src["repository"])}</dd><dt>Commit</dt><dd><code>{src["commit"]}</code></dd><dt>SHA-256</dt><dd><code>{src["sha256"]}</code></dd></dl>')
+            items.append(f'<article class="service-card k-card" data-k-id="{d["id"]}"><div class="card-body"><p class="badge">{escape(msg["k.category."+d["category"]])}</p><h3>{doc_link(d,lang)}</h3><p>{escape(d["summary"][lang])}</p><p class="muted">{escape(source_type)} · {escape(d["language"] or msg["k.unknown"])}</p>{provenance}<p class="k-snippet" hidden></p><button type="button" class="button k-favorite" data-k-favorite="{d["id"]}" hidden>{escape(msg["k.favorites"])}</button></div></article>')
         cards.append(f'<section class="k-group" data-k-group><h2>{escape(msg[label])}</h2><div class="card-grid">{"".join(items)}</div></section>')
     return f'''<section class="wrap section" id="k-portal" data-publication="{publication}">
 <p>{len(local)} {escape(msg['k.count'])} · {escape(msg['k.publication'])} {escape(version)} · {escape(msg['k.noDate'])}</p>
@@ -255,7 +259,7 @@ def portal(rows, lang, msg, publication, version, service_names):
 <script src="/knowledge-index.js" defer></script><script src="/knowledge-engine.js" defer></script><script src="/knowledge.js" defer></script>'''
 
 
-def document(row, rows, rendered, toc, lang, msg, version, service_names):
+def document(row, rows, rendered, toc, lang, msg, version, service_names, publication):
     source = row['source']
     ident = row['id']
     related = [d for d in rows if d['id'] in row['related']]
@@ -268,7 +272,7 @@ def document(row, rows, rendered, toc, lang, msg, version, service_names):
         neighbors.append(link(route(lang,locals_[i+1]['id']),msg['k.next']+' · '+locals_[i+1]['title'][lang]))
     table = '<ul>' + ''.join(f'<li class="k-level-{h["level"]}">{link("#"+quote(h["id"]),h["title"])}</li>' for h in toc) + '</ul>'
     language_note = f'<p class="muted">{escape(msg["k.fallback"])}</p>' if lang != row['language'] else ''
-    return f'''<div class="wrap section k-layout" data-k-document="{ident}">
+    return f'''<div class="wrap section k-layout" data-k-document="{ident}" data-publication="{publication}">
 <aside>{details(msg['k.documents'],list_docs(locals_,lang))}</aside>
 <div class="k-reader">
 <p>{link(route(lang),msg['knowledgeNav'])} / {escape(msg['k.category.'+row['category']])}</p>
@@ -318,10 +322,9 @@ def publish(dist, site, services, eco_bundle, origin, version, locales):
         file.write_text(html.replace('<!-- knowledge:portal -->',portal(rows,lang,msg,publication,version,names)),encoding='utf-8')
         for d in local:
             rendered,toc,_ = renders[d['id']][lang]
-            body = document(d,rows,rendered,toc,lang,msg,version,names)
+            body = document(d,rows,rendered,toc,lang,msg,version,names,publication)
             detail = re.sub(r'(<main id="main">).*?(</main>)',lambda m:m[1]+'\n'+body+'\n'+m[2],html,flags=re.S)
             detail = detail.replace('<title>'+escape(msg['knowledgeTitle']),'<title>'+escape(d['title'][lang]),1)
-            detail = detail.replace('aria-current="page">'+escape(msg['knowledgeNav']), 'aria-current="page">'+escape(msg['knowledgeNav']))
             for code in LANGS:
                 old,new = route(code),route(code,d['id'])
                 detail = detail.replace('content="'+origin+old+'"','content="'+origin+new+'"').replace('href="'+origin+old+'"','href="'+origin+new+'"')
